@@ -49,6 +49,9 @@ export function parseDailyIndex(idx: string): IndexEntry[] {
   return [...out.values()];
 }
 
+/** Symbole boursier exploitable (certaines déclarations portent « NONE » ou « N/A » : société non cotée). */
+export const isTradableTicker = (t: string) => /^[A-Z][A-Z0-9]{0,5}(-[A-Z]{1,2})?$/.test(t) && !/^(NONE|NA|N|NULL|TBD)$/.test(t);
+
 export function dailyIndexUrl(date: string): string {
   const [y, m, d] = date.split("-");
   return `https://www.sec.gov/Archives/edgar/daily-index/${y}/QTR${Math.floor((Number(m) - 1) / 3) + 1}/form.${y}${m}${d}.idx`;
@@ -68,7 +71,7 @@ export function scanDays(now: Date, lookbackDays: number): string[] {
 export function marketSignals(buys: InsiderTx[], asOf: string, windowDays = 30, historyFrom?: string): InsiderSignal[] {
   const by = new Map<string, InsiderTx[]>();
   for (const t of buys) (by.get(t.ticker) ?? by.set(t.ticker, []).get(t.ticker)!).push(t);
-  return [...by].map(([tk, list]) => scoreInsiders(tk, list, asOf, windowDays, historyFrom)).filter(isVisibleSignal).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
+  return [...by].map(([tk, list]) => scoreInsiders(tk, list, asOf, windowDays, historyFrom)).filter((s) => isTradableTicker(s.ticker) && isVisibleSignal(s)).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
 }
 
 export interface MergedInsider {
@@ -101,7 +104,7 @@ export function mergeInsiders(
 /** Signaux de toutes les sociétés avec au moins un achat retenu dans la fenêtre, triés par score. */
 export function insiderBuySignals(merged: Record<string, MergedInsider>, asOf: string, windowDays = 30): InsiderSignal[] {
   return Object.entries(merged).map(([tk, m]) => scoreInsiders(tk, m.transactions, asOf, windowDays, m.historyFrom))
-    .filter(isVisibleSignal).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
+    .filter((s) => isTradableTicker(s.ticker) && isVisibleSignal(s)).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
 }
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -152,7 +155,7 @@ export async function scanMarketInsiders(previous: SourceResult<MarketInsiders> 
         read++;
         for (const t of txs) {
           const k = `${t.accession}|${t.date}|${t.shares}|${t.insider}`;
-          if (!isSignalBuy(t) || !/^[A-Z][A-Z.\-]{0,6}$/.test(t.ticker) || (t.price ?? 0) <= minPrice || (t.valueUsd ?? 0) < minValue || known.has(k)) continue;
+          if (!isSignalBuy(t) || !isTradableTicker(t.ticker.replace(".", "-")) || (t.price ?? 0) <= minPrice || (t.valueUsd ?? 0) < minValue || known.has(k)) continue;
           known.add(k);
           buys.push({ ...t, ticker: t.ticker.replace(".", "-") });
         }

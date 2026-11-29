@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { parseForm4, insiderRole, type InsiderTx } from "./form4";
 import { scoreInsiders, isSignalBuy, fmtUsd, insiderMonthly, insiderSectorSignal, isPennyStock, isVisibleSignal } from "./score";
 import { form4Url, listForm4, parseTickerMap, collectInsiders } from "./edgar";
-import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals, marketSignals } from "./market";
+import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals, marketSignals, isTradableTicker } from "./market";
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8");
 const meta = { accession: "0000000001-26-000001", filedAt: "2026-11-22" };
@@ -175,5 +175,9 @@ describe("EDGAR", () => {
     expect(sig.map((s) => s.ticker).sort()).toEqual(["BIG", "NRM"]); // PNY : 25 k$ sous 1 $ → masqué
     expect(isPennyStock(sig.find((s) => s.ticker === "BIG")!)).toBe(true);
     expect(isVisibleSignal(sig.find((s) => s.ticker === "NRM")!)).toBe(true);
+  });
+  it("symboles : sociétés non cotées exclues", () => {
+    expect(["NVDA", "BRK-B", "X", "HBIA-PK"].every(isTradableTicker)).toBe(true);
+    expect(["NONE", "N-A.", "PORT-U1", "", "123"].some(isTradableTicker)).toBe(false);
   });
 });

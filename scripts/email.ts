@@ -2,10 +2,12 @@
 // - Appelé par collect.ts après la collecte (envoi si SEND_EMAIL=true).
 // - « npm run email:preview » : génère tmp/email-preview.html depuis le dernier snapshot, sans envoyer.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
-import { buildDigest, sendWithResend, type Snapshot } from "@marche-brief/core";
+import { buildDigest, sendWithResend, mergeInsiders, insiderBuySignals, type Snapshot } from "@marche-brief/core";
 
 const root = new URL("../", import.meta.url);
 const path = (p: string) => new URL(p, root);
+
+const readData = (f: string) => (existsSync(path(`data/${f}`)) ? JSON.parse(readFileSync(path(`data/${f}`), "utf8")).data : null);
 
 export async function sendDailyEmail(snap: Snapshot, previous: Snapshot | null): Promise<void> {
   const wl = JSON.parse(readFileSync(path("config/watchlist.json"), "utf8"));
@@ -16,7 +18,8 @@ export async function sendDailyEmail(snap: Snapshot, previous: Snapshot | null):
     names,
     siteUrl: process.env.SITE_URL || undefined,
     vixAlert: Number(process.env.VIX_ALERT || 30),
-    insiders: existsSync(path("data/insiders.json")) ? JSON.parse(readFileSync(path("data/insiders.json"), "utf8")).data?.signals : null,
+    // Tout le marché + actions suivies : les sociétés où des initiés ont acheté (30 jours).
+    insiders: insiderBuySignals(mergeInsiders(readData("insiders.json"), readData("insiders-market.json")), new Date().toISOString().slice(0, 10)),
   });
   mkdirSync(path("tmp"), { recursive: true });
   writeFileSync(path("tmp/email-preview.html"), digest.html);

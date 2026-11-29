@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, existsSync, appendFileSync, readdirSync } 
 import Anthropic from "@anthropic-ai/sdk";
 import { collectSnapshot, evaluateTrackRecord, collectInsiders, type SourceResult, type InsidersData, type Snapshot, type ArchivedDay } from "@marche-brief/core";
 import { sendDailyEmail } from "./email";
+import { runMarketScan } from "./insiders-scan";
 
 const root = new URL("../", import.meta.url);
 const path = (p: string) => new URL(p, root);
@@ -74,6 +75,10 @@ if (ins.data || !insPrev) writeFileSync(insFile, JSON.stringify(ins) + "\n");
 console.log(`\nInitiés : ${ins.status} en ${Math.round((Date.now() - t0) / 1000)} s${ins.error ? ` (${ins.error})` : ""}`);
 for (const s of ins.data?.signals.filter((x) => x.score > 0).slice(0, 5) ?? []) console.log(`  ${s.ticker} ${s.score} ${s.level} : ${s.reason}`);
 if (ins.status !== "ok") appendFileSync(path(`data/logs/${snap.generatedAt.slice(0, 10)}.log`), `${snap.generatedAt} insiders ${ins.status} ${ins.error ?? ""}\n`);
+
+// Achats d'initiés sur tout le marché américain (index quotidien SEC) : la veille d'abord, puis rattrapage.
+const mk = await runMarketScan(Number(process.env.INSIDERS_BUDGET ?? 2500));
+if (mk.status !== "ok") appendFileSync(path(`data/logs/${snap.generatedAt.slice(0, 10)}.log`), `${snap.generatedAt} insiders-market ${mk.status} ${mk.error ?? ""}\n`);
 
 // E-mail de 9h15 (envoyé seulement si SEND_EMAIL=true : job quotidien).
 await sendDailyEmail(snap, previous);

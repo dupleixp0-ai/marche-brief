@@ -20,6 +20,8 @@ export interface InsiderTx {
   /** Numéro de dépôt SEC (lien vers la déclaration). */
   accession: string;
   filedAt: string;
+  /** Nom de la société (émetteur). */
+  company?: string;
 }
 
 const tag = (xml: string, name: string): string | null => {
@@ -61,6 +63,7 @@ export function insiderRole(rel: string | null): { role: string; rank: number } 
 /** Transforme un Form 4 XML en transactions (actions ordinaires seulement, tableau « non dérivés »). */
 export function parseForm4(xml: string, meta: { accession: string; filedAt: string }): InsiderTx[] {
   const ticker = (val(xml, "issuerTradingSymbol") ?? "").toUpperCase();
+  const company = val(xml, "issuerName") ?? undefined;
   const owners = all(xml, "reportingOwner");
   const names = owners.map((o) => val(o, "rptOwnerName") ?? "Inconnu");
   // Plusieurs déclarants possibles : on retient le meilleur rôle (le plus informatif).
@@ -81,7 +84,7 @@ export function parseForm4(xml: string, meta: { accession: string; filedAt: stri
       ticker, insider: names.join(", "), role: best.role, rank: Math.max(0, best.rank),
       date: val(tx, "transactionDate")?.slice(0, 10) ?? meta.filedAt, code, shares, price,
       valueUsd: price != null ? Math.round(shares * price) : null, plan10b51: plan,
-      accession: meta.accession, filedAt: meta.filedAt,
+      accession: meta.accession, filedAt: meta.filedAt, ...(company ? { company } : {}),
     }];
   });
 }

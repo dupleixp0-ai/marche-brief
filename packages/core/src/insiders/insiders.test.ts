@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { parseForm4, insiderRole, type InsiderTx } from "./form4";
 import { scoreInsiders, isSignalBuy, fmtUsd, insiderMonthly, insiderSectorSignal } from "./score";
 import { form4Url, listForm4, parseTickerMap, collectInsiders } from "./edgar";
+import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals } from "./market";
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8");
 const meta = { accession: "0000000001-26-000001", filedAt: "2026-11-22" };
@@ -125,5 +126,47 @@ describe("EDGAR", () => {
     expect(r).toMatchObject({ stocks: 3, withBuys: 2, strong: 1, score: 40, level: "moyen", top: ["A", "B"] });
     expect(insiderSectorSignal([sig("A", 90)], sectorOf, ["*"]).stocks).toBe(1);
     expect(insiderSectorSignal([sig("A", 90)], sectorOf, []).score).toBe(0);
+  });
+  it("scan du marché : index quotidien, achats seulement, rattrapage par budget", async () => {
+    const idx = fx("form.20261125.idx");
+    const entries = parseDailyIndex(idx);
+    expect(entries.map((e) => e.accession)).toEqual(["0000000001-26-000001", "0000000001-26-000002"]);
+    expect(entries[0]).toMatchObject({ filedAt: "2026-11-25", path: "edgar/data/1/0000000001-26-000001.txt" });
+    expect(dailyIndexUrl("2026-11-25")).toBe("https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261125.idx");
+    expect(scanDays(new Date("2026-11-30T08:00:00Z"), 4)).toEqual(["2026-11-27", "2026-11-26"]);
+    // Soumission complète (.txt) : le XML est inclus dans l'enveloppe SGML.
+    const wrap = (xml: string) => `<SEC-DOCUMENT>\n<TYPE>4\n<XML>\n${xml}\n</XML>\n</SEC-DOCUMENT>`;
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url.endsWith("form.20261125.idx")) return new Response(idx);
+      if (url.includes("daily-index")) return new Response("", { status: 404 });
+      if (url.endsWith("000001.txt")) return new Response(wrap(fx("form4-buy.xml")));
+      if (url.endsWith("000002.txt")) return new Response(wrap(fx("form4-sale-plan.xml")));
+      return new Response("non", { status: 404 });
+    }));
+    const now = new Date("2026-11-30T08:00:00Z");
+    const opt = { userAgent: "Test test@example.org", pauseMs: 0, now, lookbackDays: 6 };
+    // Budget de 3 : index du 27 (404), du 26 (404), du 25, puis arrêt au milieu du 25.
+    const r1 = await scanMarketInsiders(null, { ...opt, maxRequests: 3 });
+    expect(r1.data!.partial).toMatchObject({ date: "2026-11-25", seen: [] });
+    expect(r1.status).toBe("fallback");
+    const r2 = await scanMarketInsiders(r1, { ...opt, maxRequests: 10 });
+    expect(r2.data!.daysDone).toContain("2026-11-25");
+    expect(r2.data!.partial).toBeNull();
+    expect(r2.data!.buys).toHaveLength(1); // l'achat P du CEO ; la vente sous plan et la retenue fiscale sont ignorées
+    expect(r2.data!.buys[0]).toMatchObject({ ticker: "EXMP", code: "P", company: "EXEMPLE CORP" });
+    expect(r2.data!.signals[0]).toMatchObject({ ticker: "EXMP", buyers: 1 });
+    // Relance : rien de nouveau, pas de doublon.
+    const r3 = await scanMarketInsiders(r2, { ...opt, maxRequests: 10 });
+    expect(r3.data!.buys).toHaveLength(1);
+    // Fusion avec le suivi détaillé : pas de doublon, historique complet prioritaire.
+    const merged = mergeInsiders({ generatedAt: now.toISOString(), days: 400, tickers: { EXMP: { transactions: r2.data!.buys } } }, r2.data!);
+    expect(merged.EXMP.transactions).toHaveLength(1);
+    expect(merged.EXMP.full).toBe(true);
+    const onlyMarket = mergeInsiders(null, r2.data!);
+    expect(onlyMarket.EXMP).toMatchObject({ full: false, company: "EXEMPLE CORP" });
+    const sig = insiderBuySignals(onlyMarket, "2026-11-30");
+    expect(sig).toHaveLength(1);
+    // Historique trop court : pas de bonus « premier achat » invérifiable.
+    expect(sig[0].reason).not.toContain("premier achat");
   });
 });

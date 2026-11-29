@@ -38,3 +38,4 @@ export * from "./timing/timing";
 export * from "./insiders/form4";
 export * from "./insiders/score";
 export * from "./insiders/edgar";
+export * from "./insiders/market";

@@ -13,6 +13,7 @@
     "backtest": "tsx scripts/backtest.ts",
     "timing": "tsx scripts/timing.ts",
     "insiders:backtest": "tsx scripts/insiders-backtest.ts",
+    "insiders:scan": "tsx scripts/insiders-scan.ts",
     "should-run": "tsx scripts/should-run.ts",
     "email:preview": "tsx scripts/email.ts"
   },

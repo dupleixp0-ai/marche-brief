@@ -2,29 +2,35 @@
 // Menu « Initiés » : achats de dirigeants américains (SEC, Form 4), score par action, lecture par ETF.
 // Les calculs (score, agrégats) viennent de packages/core ; ce composant ne fait qu'afficher.
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { scoreInsiders, insiderMonthly, insiderSectorSignal, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type SourceResult } from "@marche-brief/core";
+import { insiderMonthly, insiderSectorSignal, insiderBuySignals, mergeInsiders, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type MarketInsiders, type MergedInsider, type SourceResult } from "@marche-brief/core";
 import type { WatchItem } from "../lib/types";
 import { StatusDot } from "./Badges";
 import { fmtDateTime, fmtRatio } from "../lib/format";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
-type InsidersFile = SourceResult<InsidersData>;
-let cache: Promise<InsidersFile | null> | null = null;
-/** Lecture unique de data/insiders.json (partagée par le badge de l'accueil et le menu). */
-export function useInsiders(): InsidersFile | null | undefined {
-  const [d, setD] = useState<InsidersFile | null | undefined>(undefined);
+type File<T> = SourceResult<T> | null;
+export interface InsidersBundle {
+  watch: File<InsidersData>;
+  market: File<MarketInsiders>;
+  merged: Record<string, MergedInsider>;
+  /** Date de référence des scores (la plus récente des deux collectes). */
+  asOf: string;
+  updatedAt: string | null;
+}
+let cache: Promise<InsidersBundle> | null = null;
+const get = <T,>(f: string): Promise<File<T>> => fetch(`${BASE}/data/${f}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+/** Lecture unique des données d'initiés (partagée par le badge de l'accueil et le menu). */
+export function useInsiders(): InsidersBundle | undefined {
+  const [d, setD] = useState<InsidersBundle | undefined>(undefined);
   useEffect(() => {
-    cache ??= fetch(`${BASE}/data/insiders.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    cache ??= Promise.all([get<InsidersData>("insiders.json"), get<MarketInsiders>("insiders-market.json")]).then(([watch, market]) => {
+      const dates = [watch?.data?.generatedAt, market?.data?.generatedAt].filter((x): x is string => !!x).sort();
+      return { watch, market, merged: mergeInsiders(watch?.data, market?.data), asOf: (dates.at(-1) ?? new Date().toISOString()).slice(0, 10), updatedAt: dates.at(-1) ?? null };
+    });
     cache.then(setD);
   }, []);
   return d;
-}
-
-const asOfOf = (d: InsidersData) => d.generatedAt.slice(0, 10);
-/** Signaux recalculés sur la fenêtre choisie, triés par score. */
-export function insiderSignals(d: InsidersData, windowDays = 30): InsiderSignal[] {
-  return Object.entries(d.tickers).map(([tk, t]) => scoreInsiders(tk, t.transactions, asOfOf(d), windowDays)).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
 }
 
 const LEVEL_CLS: Record<InsiderLevel, string> = {
@@ -61,9 +67,10 @@ function MonthlyBars({ data }: { data: { month: string; buy: number; sell: numbe
   );
 }
 
-function Detail({ d, ticker, signal }: { d: InsidersData; ticker: string; signal: InsiderSignal }) {
-  const t = d.tickers[ticker];
-  const asOf = asOfOf(d);
+function Detail({ b, ticker, signal }: { b: InsidersBundle; ticker: string; signal: InsiderSignal }) {
+  const t = b.merged[ticker];
+  const w = b.watch?.data?.tickers[ticker];
+  const asOf = b.asOf;
   const since = new Date(Date.parse(asOf) - 365 * 864e5).toISOString().slice(0, 10);
   const rows = t.transactions.filter((x) => x.date >= since && (x.code === "P" || x.code === "S")).slice(0, 25);
   return (
@@ -88,8 +95,9 @@ function Detail({ d, ticker, signal }: { d: InsidersData; ticker: string; signal
         </div>
       ) : <p className="text-slate-500">Aucun achat ni vente sur le marché depuis un an (attributions et exercices d&apos;options ignorés).</p>}
       <p className="text-[10px] text-slate-500">
-        Source : SEC EDGAR, Form 4{t.lastFiling ? ` · dernière déclaration lue le ${frDate(t.lastFiling)}` : ""}{t.cik && <> · <a className="text-blue-600" href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${t.cik}&type=4`} target="_blank" rel="noreferrer">voir sur EDGAR</a></>}
-        {t.error && <span className="text-amber-600"> · {t.error}</span>}
+        Source : SEC EDGAR, Form 4{w?.lastFiling ? ` · dernière déclaration lue le ${frDate(w.lastFiling)}` : ""} · <a className="text-blue-600" href={`https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(w?.cik || ticker)}&type=4`} target="_blank" rel="noreferrer">voir sur EDGAR</a>
+        {!t.full && <span> · scan du marché : achats seulement (ventes non suivies pour cette société)</span>}
+        {w?.error && <span className="text-amber-600"> · {w.error}</span>}
       </p>
     </div>
   );
@@ -134,18 +142,19 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
   const file = useInsiders();
   const [win, setWin] = useState(30);
   const [level, setLevel] = useState<"all" | "medium" | "strong">("all");
-  const [scope, setScope] = useState<"watch" | "all">("watch");
+  const [scope, setScope] = useState<"watch" | "all">("all");
   const [open, setOpen] = useState<string | null>(null);
-  const d = file?.data ?? null;
+  const d = file && Object.keys(file.merged).length ? file : null;
   const watch = useMemo(() => new Set(watchStocks.map((s) => s.ticker)), [watchStocks]);
-  const signals = useMemo(() => (d ? insiderSignals(d, win) : []), [d, win]);
+  // Seulement les sociétés où des initiés ont acheté sur la période.
+  const signals = useMemo(() => (d ? insiderBuySignals(d.merged, d.asOf, win) : []), [d, win]);
   const rows = signals.filter((s) => (scope === "all" || watch.has(s.ticker)) && (level === "all" || (level === "strong" ? s.level === "fort" : s.level !== "faible")));
 
   if (file === undefined) return <div className="h-40 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />;
   if (!d) return (
     <section className={panel}>
       <p className="text-sm">Pas encore de données d&apos;initiés.</p>
-      {file?.error && <p className="mt-1 text-xs text-amber-600">{file.error}</p>}
+      {(file?.market?.error || file?.watch?.error) && <p className="mt-1 text-xs text-amber-600">{file?.market?.error || file?.watch?.error}</p>}
       <p className="mt-2 text-xs text-slate-500">La collecte (SEC EDGAR) tourne avec le job du matin. Elle exige un contact déclaré à la SEC (secret SEC_USER_AGENT).</p>
     </section>
   );
@@ -154,23 +163,23 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
     <div className="space-y-4">
       <section className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs text-slate-500">Mis à jour le {fmtDateTime(d.generatedAt)} <StatusDot status={file!.status} /> · SEC EDGAR (Form 4) · {Object.keys(d.tickers).length} actions américaines</p>
+          <p className="text-xs text-slate-500">Mis à jour le {d.updatedAt ? fmtDateTime(d.updatedAt) : "—"} {d.market && <StatusDot status={d.market.status} />} · SEC EDGAR (Form 4) · tout le marché américain{d.market?.data ? ` · ${d.market.data.daysDone.length} jour${d.market.data.daysDone.length > 1 ? "s" : ""} lu${d.market.data.daysDone.length > 1 ? "s" : ""}` : ""}</p>
         </div>
         <p className="mt-2 text-xs">Seuls les <b>achats sur le marché</b> comptent (attributions, exercices d&apos;options, retenues fiscales et plans programmés 10b5-1 sont exclus). Les déclarations arrivent jusqu&apos;à 2 jours ouvrés après l&apos;achat. Signal d&apos;information, jamais utilisé seul.</p>
-        {file!.error && <p className="mt-1 text-[11px] text-amber-600">{file!.error}</p>}
+        {d.market?.error && <p className="mt-1 text-[11px] text-amber-600">{d.market.error}</p>}
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Période</span>{[7, 30, 90].map((w) => <button key={w} className={btn(win === w)} onClick={() => setWin(w)}>{w} j</button>)}</div>
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Niveau</span>
             {([["all", "Tous"], ["medium", "Moyen +"], ["strong", "Fort"]] as const).map(([k, l]) => <button key={k} className={btn(level === k)} onClick={() => setLevel(k)}>{l}</button>)}
           </div>
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Actions</span>
-            {([["watch", "Suivies"], ["all", "Toutes"]] as const).map(([k, l]) => <button key={k} className={btn(scope === k)} onClick={() => setScope(k)}>{l}</button>)}
+            {([["all", "Toutes"], ["watch", "Mes actions"]] as const).map(([k, l]) => <button key={k} className={btn(scope === k)} onClick={() => setScope(k)}>{l}</button>)}
           </div>
         </div>
       </section>
 
       <section className={panel}>
-        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Actions — par score</h2>
+        <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Achats d&apos;initiés — par score</h2>
         {rows.length ? (
           <div className="-mx-4 overflow-x-auto">
             <table className="w-full text-sm tabular-nums">
@@ -180,19 +189,19 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
                   <Fragment key={s.ticker}>
                     <tr onClick={() => setOpen(open === s.ticker ? null : s.ticker)} aria-expanded={open === s.ticker}
                       className="cursor-pointer border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
-                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{!watch.has(s.ticker) && <span className="ml-1 text-[10px] text-blue-600">hors liste</span>}<span className="block max-w-[9rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker], sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
+                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{watch.has(s.ticker) && <span className="ml-1 rounded bg-blue-100 px-1 text-[10px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">suivie</span>}<span className="block max-w-[10rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker] || d.merged[s.ticker]?.company, sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
                       <td><LevelBadge level={s.level} score={s.score} /></td>
                       <td className="text-right text-xs">{frDate(s.lastBuy)}</td>
                       <td className="text-right text-xs">{s.buyers || "—"}</td>
                       <td className="px-4 text-right text-xs">{s.buyValue ? fmtUsd(s.buyValue) : "—"}</td>
                     </tr>
-                    {open === s.ticker && <tr><td colSpan={5}><Detail d={d} ticker={s.ticker} signal={s} /></td></tr>}
+                    {open === s.ticker && <tr><td colSpan={5}><Detail b={d} ticker={s.ticker} signal={s} /></td></tr>}
                   </Fragment>
                 ))}
               </tbody>
             </table>
           </div>
-        ) : <p className="text-sm text-slate-500">Aucune action pour ces filtres.</p>}
+        ) : <p className="text-sm text-slate-500">Aucun achat d&apos;initié sur la période pour ces filtres.</p>}
         <p className="mt-2 text-[10px] text-slate-500">Score 0–100 : montant acheté (échelle log), achat groupé (3 initiés ou plus), rôle (CEO/CFO &gt; dirigeant &gt; administrateur), premier achat depuis un an ; les ventes retirent peu. Fort ≥ 60, moyen ≥ 30. Toucher une ligne pour le détail.</p>
       </section>
 
@@ -208,14 +217,14 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
             return (
               <li key={e.ticker} className="flex items-center justify-between gap-2 py-2">
                 <span className="min-w-0"><span className="block truncate font-medium">{e.name ?? e.ticker}</span>
-                  <span className="text-[11px] text-slate-500">{sec.includes("*") ? "toutes les actions" : sec.join(", ")} · {r.withBuys}/{r.stocks} avec achats · {r.buyValue ? fmtUsd(r.buyValue) : "0 $"}{r.top.length ? ` · ${r.top.join(", ")}` : ""}</span>
+                  <span className="text-[11px] text-slate-500">{sec.includes("*") ? "toutes les actions" : sec.join(", ")} · {r.withBuys} société{r.withBuys > 1 ? "s" : ""} avec achats · {r.buyValue ? fmtUsd(r.buyValue) : "0 $"}{r.top.length ? ` · ${r.top.join(", ")}` : ""}</span>
                 </span>
                 <LevelBadge level={r.level} score={r.score} />
               </li>
             );
           })}
         </ul>
-        <p className="mt-2 text-[10px] text-slate-500">Moyenne des 3 meilleurs scores des actions américaines du secteur ({scope === "all" ? "toutes" : "suivies"}, {win} jours). Un ETF contient bien plus de valeurs : simple indice d&apos;intérêt des dirigeants pour le thème.</p>
+        <p className="mt-2 text-[10px] text-slate-500">Moyenne des 3 meilleurs scores des sociétés américaines du secteur avec achats ({scope === "all" ? "toutes" : "suivies"}, {win} jours). Un ETF contient bien plus de valeurs : simple indice d&apos;intérêt des dirigeants pour le thème.</p>
       </section>
 
       <section className={panel}>
@@ -229,8 +238,8 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
 /** Badge de l'accueil : « Initiés (N signaux forts) ». */
 export function InsidersBadge({ onClick }: { onClick: () => void }) {
   const file = useInsiders();
-  if (!file?.data) return null;
-  const strong = insiderSignals(file.data).filter((s) => s.level === "fort").length;
+  if (!file || !Object.keys(file.merged).length) return null;
+  const strong = insiderBuySignals(file.merged, file.asOf).filter((s) => s.level === "fort").length;
   return (
     <button onClick={onClick} className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${strong ? "border-green-300 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-900/30 dark:text-green-300" : "border-slate-200 text-slate-600 dark:border-slate-700 dark:text-slate-300"}`}>
       Initiés ({strong} signa{strong > 1 ? "ux" : "l"} fort{strong > 1 ? "s" : ""}) →

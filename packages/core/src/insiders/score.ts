@@ -53,7 +53,11 @@ const frDate = (d: string) => `${d.slice(8, 10)}/${d.slice(5, 7)}`;
 export const isSignalBuy = (t: InsiderTx) => t.code === "P" && !t.plan10b51;
 
 /** Score d'une action à la date `asOf`, à partir de toutes ses transactions connues (historique compris). */
-export function scoreInsiders(ticker: string, txs: InsiderTx[], asOf: string, windowDays = INSIDER_RULES.windowDays): InsiderSignal {
+/**
+ * `historyFrom` : début de l'historique connu. S'il couvre moins d'un an avant la fenêtre,
+ * la règle « premier achat depuis un an » n'est pas vérifiable et ne donne aucun point.
+ */
+export function scoreInsiders(ticker: string, txs: InsiderTx[], asOf: string, windowDays = INSIDER_RULES.windowDays, historyFrom?: string): InsiderSignal {
   const R = INSIDER_RULES;
   // Seules les déclarations déjà publiées à la date du signal (pas de regard vers le futur).
   const known = txs.filter((t) => t.filedAt <= asOf);
@@ -72,7 +76,8 @@ export function scoreInsiders(ticker: string, txs: InsiderTx[], asOf: string, wi
     const top = buys.reduce((a, b) => (b.rank > a.rank || (b.rank === a.rank && (b.valueUsd ?? 0) > (a.valueUsd ?? 0)) ? b : a));
     score += R.role[top.rank] ?? 0;
     // Premier achat depuis au moins un an : aucun achat de cet initié dans l'année précédant la fenêtre.
-    const first = buyers.some((who) => !known.some((t) => {
+    const checkable = !historyFrom || daysBetween(historyFrom, asOf) >= windowDays + R.firstBuyDays;
+    const first = checkable && buyers.some((who) => !known.some((t) => {
       if (t.insider !== who || !isSignalBuy(t)) return false;
       const age = daysBetween(t.date, asOf);
       return age > windowDays && age <= windowDays + R.firstBuyDays;

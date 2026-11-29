@@ -12,10 +12,15 @@ function load<T>(rel: string, fallback: T): T {
 }
 
 export default function Home() {
+  const watchlist = load<DashboardData["watchlist"]>("config/watchlist.json", { stocks: [], etfs: [] });
+  const universe = load<{ items: { ticker: string; name: string; sector: string; type: string }[] }>("config/universe.json", { items: [] }).items.filter((i) => i.type === "stock");
+  const stocks = [...universe, ...watchlist.stocks];
   const data: DashboardData = {
     backtest: load("data/backtest.json", null),
     timing: load("data/timing.json", null),
-    watchlist: load("config/watchlist.json", { stocks: [], etfs: [] }),
+    watchlist,
+    sectorOf: Object.fromEntries(stocks.map((i) => [i.ticker, i.sector ?? ""])),
+    nameOf: Object.fromEntries(stocks.map((i) => [i.ticker, i.name ?? i.ticker])),
     events: load<{ events: DashboardData["events"] }>("config/events.json", { events: [] }).events,
   };
   return <I18nProvider><Dashboard data={data} /></I18nProvider>;

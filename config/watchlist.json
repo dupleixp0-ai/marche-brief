@@ -57,7 +57,10 @@
       "isin": "IE00B4L5Y983",
       "issuer": "iShares (BlackRock)",
       "index": "MSCI World : ~1 400 grandes et moyennes entreprises de 23 pays développés",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": [
+        "*"
+      ]
     },
     {
       "ticker": "IS3N.DE",
@@ -66,7 +69,8 @@
       "isin": "IE00BKM4GZ66",
       "issuer": "iShares (BlackRock)",
       "index": "MSCI Emerging Markets IMI : ~3 000 entreprises de 24 pays émergents, petites capitalisations comprises",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": []
     },
     {
       "ticker": "HNSC.MI",
@@ -75,7 +79,10 @@
       "isin": "IE000YDZG487",
       "issuer": "HSBC Asset Management",
       "index": "NASDAQ Global Semiconductor : 80 plus grands fabricants de semi-conducteurs du monde",
-      "exchange": "Borsa Italiana (cours en €, historique Xetra trop court chez Yahoo)"
+      "exchange": "Borsa Italiana (cours en €, historique Xetra trop court chez Yahoo)",
+      "insiderSectors": [
+        "Semi-conducteurs"
+      ]
     },
     {
       "ticker": "VVSM.DE",
@@ -84,7 +91,10 @@
       "isin": "IE00BMC38736",
       "issuer": "VanEck",
       "index": "MarketVector US Listed Semiconductor 10% Capped : 25 plus grands semi-conducteurs cotés aux États-Unis",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": [
+        "Semi-conducteurs"
+      ]
     },
     {
       "ticker": "L0CK.DE",
@@ -93,7 +103,10 @@
       "isin": "IE00BG0J4C88",
       "issuer": "iShares (BlackRock)",
       "index": "STOXX Global Digital Security : entreprises mondiales de cybersécurité",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": [
+        "Cybersécurité"
+      ]
     },
     {
       "ticker": "V9N.DE",
@@ -102,7 +115,11 @@
       "isin": "IE00BMH5Y327",
       "issuer": "Global X (Mirae Asset)",
       "index": "Solactive Data Center REITs & Digital Infrastructure v2 : 25 à 40 sociétés mondiales tirant ≥ 50 % de leurs revenus des data centers (foncières, tours, réseaux)",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": [
+        "Data centers",
+        "Immobilier"
+      ]
     },
     {
       "ticker": "8PSG.DE",
@@ -111,7 +128,8 @@
       "isin": "IE00B579F325",
       "issuer": "Invesco",
       "index": "Prix de l'once d'or (LBMA)",
-      "exchange": "Xetra"
+      "exchange": "Xetra",
+      "insiderSectors": []
     }
   ],
   "note": "ETF : cotations en euros (Trade Republic). Vérifier l'ISIN dans l'appli du courtier. Aucune position ni montant ici."

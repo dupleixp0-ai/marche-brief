@@ -5,6 +5,7 @@ import { dailyChangePct } from "../indicators/change";
 import { marketSummary } from "../market/summary";
 import { marketOutlook } from "../market/outlook";
 import { dailyPoint } from "../market/dailyPoint";
+import type { InsiderSignal } from "../insiders/score";
 
 export interface Alert { kind: "decision" | "vix"; text: string }
 export interface Digest { subject: string; html: string; text: string; alerts: Alert[] }
@@ -14,6 +15,8 @@ export interface DigestOptions {
   etfs: string[];
   stocks: string[];
   names?: Record<string, string>;
+  /** Signaux d'initiés du jour (data/insiders.json) : les 3 plus forts sont résumés. */
+  insiders?: InsiderSignal[] | null;
 }
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -36,7 +39,15 @@ export function computeAlerts(snap: Snapshot, previous: Snapshot | null, vixAler
   return alerts;
 }
 
+/** Les 3 plus forts signaux d'initiés (score > 0), une ligne chacun. */
+export function insiderLines(signals: InsiderSignal[] | null | undefined): string[] {
+  return (signals ?? []).filter((s) => s.score > 0).sort((a, b) => b.score - a.score).slice(0, 3)
+    .map((s) => `${s.ticker} ${s.score}/100 (${s.level}) : ${s.reason}`);
+}
+
 export function buildDigest(snap: Snapshot, previous: Snapshot | null, opt: DigestOptions): Digest {
+  const ins = insiderLines(opt.insiders);
+  const insUrl = opt.siteUrl ? `${opt.siteUrl.replace(/#.*$/, "")}#insiders` : null;
   const alerts = computeAlerts(snap, previous, opt.vixAlert ?? 30);
   const vixBars = snap.market.vix.data?.bars ?? [], spxBars = snap.market.spx.data?.bars ?? [];
   const fg = snap.market.fearGreed.data;
@@ -106,6 +117,7 @@ export function buildDigest(snap: Snapshot, previous: Snapshot | null, opt: Dige
     <p style="font-size:11px;color:#64748b">Pour un ETF long terme, « Vendre » signifie surtout « tendance dégradée » (lecture : Réduire).</p>
     ${h2("Actions suivies")}${table(stocks)}
     ${disc ? `${h2("Découvertes")}<p style="font-size:13px;margin:0"><b>Actions</b></p><ul style="padding-left:18px;font-size:13px">${discList(disc.stocks)}</ul><p style="font-size:13px;margin:0"><b>ETF</b></p><ul style="padding-left:18px;font-size:13px">${discList(disc.etfs)}</ul>` : ""}
+    ${ins.length ? `${h2("Signaux d'initiés")}<ul style="padding-left:18px;font-size:13px">${ins.map((l) => `<li>${esc(l)}</li>`).join("")}</ul>${insUrl ? `<p style="font-size:12px;margin:0"><a href="${esc(insUrl)}" style="color:#2563eb">Voir le menu Initiés</a> · signal d'information, jamais utilisé seul</p>` : ""}` : ""}
     ${opt.siteUrl ? `<p style="text-align:center;margin:24px 0"><a href="${esc(opt.siteUrl)}" style="background:#2563eb;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:600">Ouvrir le dashboard</a></p>` : ""}
     <p style="font-size:11px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:10px">Information uniquement, pas un conseil en investissement. Les cours datent de la dernière clôture de chaque place.</p>
   </div></body></html>`;
@@ -120,6 +132,7 @@ export function buildDigest(snap: Snapshot, previous: Snapshot | null, opt: Dige
       : fallbackNews.length ? `\nACTUALITÉS DU JOUR\n${fallbackNews.map((n) => `- ${n.title}${n.summary ? ` : ${n.summary}` : ""}`).join("\n")}` : "",
     `\nETF\n${etfs.map((r) => `- ${r.sym} ${r.close != null ? num(r.close) : "—"} (${pct(r.ch)}) ${r.s ? `${r.s.decision} ${r.s.score}` : ""}`).join("\n")}`,
     `\nACTIONS\n${stocks.map((r) => `- ${r.sym} ${r.close != null ? num(r.close) : "—"} (${pct(r.ch)}) ${r.s ? `${r.s.decision} ${r.s.score}` : ""}`).join("\n")}`,
+    ins.length ? `\nSIGNAUX D'INITIÉS\n${ins.map((l) => `- ${l}`).join("\n")}${insUrl ? `\n${insUrl}` : ""}` : "",
     opt.siteUrl ? `\nDashboard : ${opt.siteUrl}` : "",
     "\nInformation uniquement, pas un conseil en investissement.",
   ].filter(Boolean).join("\n");

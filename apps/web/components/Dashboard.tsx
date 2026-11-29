@@ -9,6 +9,7 @@ import { TrackRecord } from "./TrackRecord";
 import { useI18n, type Lang, type TKey } from "../lib/i18n";
 import { usePullToRefresh } from "../lib/usePullToRefresh";
 import { DiscoveriesSection } from "./Discoveries";
+import { InsidersView, InsidersBadge } from "./Insiders";
 import { PortfolioView, heldTickers } from "./Portfolio";
 import { DetailSheet, type DetailTarget } from "./DetailSheet";
 import { FearGreedGauge } from "./FearGreedGauge";
@@ -28,7 +29,7 @@ const AUTO_REFRESH_MS = 5 * 60_000;
 export const APP_NAME = "MarketPulse";
 
 // ---------- Navigation ----------
-const VIEWS = ["overview", "market", "etfs", "stocks", "discoveries", "news", "reliability", "portfolio"] as const;
+const VIEWS = ["overview", "market", "etfs", "stocks", "discoveries", "insiders", "news", "reliability", "portfolio"] as const;
 type View = (typeof VIEWS)[number];
 /** Onglets de la barre du bas (téléphone) ; tout le reste est dans le menu ☰. */
 const TAB_VIEWS: View[] = ["overview", "market", "etfs", "stocks", "portfolio"];
@@ -39,18 +40,19 @@ const ICON: Record<View, string> = {
   etfs: "M12 2a10 10 0 100 20 10 10 0 000-20zm0 0v10l7 5",
   stocks: "M4 20V10m6 10V4m6 16v-7m4 7H2",
   discoveries: "M12 2l2.9 6.6L22 9.3l-5.4 4.8 1.6 7.1L12 17.6 5.8 21.2l1.6-7.1L2 9.3l7.1-.7z",
+  insiders: "M16 11a4 4 0 10-8 0M12 3a4 4 0 110 8M4 21v-1a6 6 0 0112 0v1M17 14l2 2 3-4",
   news: "M4 4h13v16H6a2 2 0 01-2-2V4zm13 4h3v10a2 2 0 01-2 2M8 8h5M8 12h5M8 16h3",
   reliability: "M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6l8-4zm-3 10l2 2 4-4",
 };
 const LABEL_KEY: Record<View, TKey> = {
-  overview: "overview", portfolio: "portfolio", market: "market", etfs: "myEtfs", stocks: "stocks", discoveries: "discoveries", news: "news", reliability: "reliability",
+  overview: "overview", portfolio: "portfolio", market: "market", etfs: "myEtfs", stocks: "stocks", discoveries: "discoveries", insiders: "insiders", news: "news", reliability: "reliability",
 };
 
 // Libellés courts de la barre d'onglets du téléphone.
 const SHORT: Record<Lang, Record<View, string>> = {
-  fr: { overview: "Accueil", portfolio: "Perso", market: "Marché", etfs: "ETF", stocks: "Actions", discoveries: "Découvrir", news: "Actus", reliability: "Fiabilité" },
-  en: { overview: "Home", portfolio: "Mine", market: "Market", etfs: "ETFs", stocks: "Stocks", discoveries: "Discover", news: "News", reliability: "Reliability" },
-  de: { overview: "Start", portfolio: "Depot", market: "Markt", etfs: "ETFs", stocks: "Aktien", discoveries: "Entdecken", news: "News", reliability: "Qualität" },
+  fr: { overview: "Accueil", portfolio: "Perso", market: "Marché", etfs: "ETF", stocks: "Actions", discoveries: "Découvrir", insiders: "Initiés", news: "Actus", reliability: "Fiabilité" },
+  en: { overview: "Home", portfolio: "Mine", market: "Market", etfs: "ETFs", stocks: "Stocks", discoveries: "Discover", insiders: "Insiders", news: "News", reliability: "Reliability" },
+  de: { overview: "Start", portfolio: "Depot", market: "Markt", etfs: "ETFs", stocks: "Aktien", discoveries: "Entdecken", insiders: "Insider", news: "News", reliability: "Qualität" },
 };
 
 function Icon({ d, className = "h-5 w-5" }: { d: string; className?: string }) {
@@ -451,6 +453,7 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
           <Kpi label="S&P 500" value={market.summary.spx != null ? fmtNum(market.summary.spx, 0) : "—"} sub={<span className={(market.spxDay ?? 0) >= 0 ? "text-green-600" : "text-red-600"}>{fmtPct(market.spxDay)} ({fmtSignedAmount(market.spxDayPts, "pts", 0)}) · {market.summary.spx != null && market.summary.spxMa125 != null ? (market.summary.spx > market.summary.spxMa125 ? "au-dessus de la MM125" : "sous la MM125") : ""}</span>} onClick={() => setMarketOpen("spx")} />
           <Kpi label="Signaux du jour" value={<span><span className="text-green-600">{signals.Acheter}</span> · <span className="text-slate-500">{signals.Attendre}</span> · <span className="text-red-600">{signals.Vendre}</span></span>} sub="Acheter · Attendre · Vendre" onClick={() => setView("stocks")} />
         </div>
+        <div className="-mb-1 flex justify-end"><InsidersBadge onClick={() => setView("insiders")} /></div>
         <div className={`${panel} cursor-pointer text-sm transition hover:border-blue-400`} onClick={() => setView("market")}>
           <div className="mb-1.5 flex items-center gap-2"><span className="text-[11px] font-medium uppercase tracking-wide text-slate-500">Impression générale</span><BiasBadge bias={market.outlook.bias} /><span className="ml-auto text-[10px] text-blue-600">Détails →</span></div>
           {market.summary.sentence}
@@ -516,6 +519,7 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
       </div>
     ),
     discoveries: <DiscoveriesSection res={snap?.discoveries} onOpen={openDiscovery} timingFor={discTiming} />,
+    insiders: <InsidersView etfs={data.watchlist.etfs} watchStocks={data.watchlist.stocks} sectorOf={data.sectorOf} nameOf={data.nameOf} panel={panel} />,
     news: (
       <div className="grid gap-4 lg:grid-cols-3">
         <Panel title={t("brief")} className="lg:col-span-2">

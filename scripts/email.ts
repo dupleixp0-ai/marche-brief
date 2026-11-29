@@ -16,6 +16,7 @@ export async function sendDailyEmail(snap: Snapshot, previous: Snapshot | null):
     names,
     siteUrl: process.env.SITE_URL || undefined,
     vixAlert: Number(process.env.VIX_ALERT || 30),
+    insiders: existsSync(path("data/insiders.json")) ? JSON.parse(readFileSync(path("data/insiders.json"), "utf8")).data?.signals : null,
   });
   mkdirSync(path("tmp"), { recursive: true });
   writeFileSync(path("tmp/email-preview.html"), digest.html);

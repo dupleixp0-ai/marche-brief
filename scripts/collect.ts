@@ -2,7 +2,7 @@
 // Usage : npm run collect
 import { readFileSync, writeFileSync, existsSync, appendFileSync, readdirSync } from "node:fs";
 import Anthropic from "@anthropic-ai/sdk";
-import { collectSnapshot, evaluateTrackRecord, type Snapshot, type ArchivedDay } from "@marche-brief/core";
+import { collectSnapshot, evaluateTrackRecord, collectInsiders, type SourceResult, type InsidersData, type Snapshot, type ArchivedDay } from "@marche-brief/core";
 import { sendDailyEmail } from "./email";
 
 const root = new URL("../", import.meta.url);
@@ -59,6 +59,21 @@ if (snap.discoveries?.data) {
   console.log(`  ETF     : ${d.etfs.slice(0, 5).map((x) => `${x.ticker} ${x.score}`).join(", ")}`);
   for (const e of d.excluded) console.log(`  exclue ${e.ticker} : ${e.reason}`);
 }
+
+// Signaux d'initiés (SEC EDGAR, Form 4) : actions américaines suivies uniquement (pas de « . » dans le symbole).
+// Le contact exigé par la SEC est lu dans SEC_USER_AGENT (GitHub Secrets). Sans lui : données précédentes, état « erreur ».
+const insFile = path("data/insiders.json");
+const insPrev: SourceResult<InsidersData> | null = existsSync(insFile) ? JSON.parse(readFileSync(insFile, "utf8")) : null;
+// Watchlist d'abord (prioritaire dans le budget de requêtes), puis les actions américaines de l'univers des découvertes.
+const universeUs: string[] = JSON.parse(readFileSync(path("config/universe.json"), "utf8")).items
+  .filter((i: { type: string; country: string }) => i.type === "stock" && i.country === "US").map((i: { ticker: string }) => i.ticker);
+const usStocks: string[] = [...new Set([...watchlist.stocks.map((v: { ticker: string }) => v.ticker), ...universeUs])].filter((t) => !t.includes("."));
+const t0 = Date.now();
+const ins = await collectInsiders(usStocks, insPrev, { userAgent: process.env.SEC_USER_AGENT ?? "" });
+if (ins.data || !insPrev) writeFileSync(insFile, JSON.stringify(ins) + "\n");
+console.log(`\nInitiés : ${ins.status} en ${Math.round((Date.now() - t0) / 1000)} s${ins.error ? ` (${ins.error})` : ""}`);
+for (const s of ins.data?.signals.filter((x) => x.score > 0).slice(0, 5) ?? []) console.log(`  ${s.ticker} ${s.score} ${s.level} : ${s.reason}`);
+if (ins.status !== "ok") appendFileSync(path(`data/logs/${snap.generatedAt.slice(0, 10)}.log`), `${snap.generatedAt} insiders ${ins.status} ${ins.error ?? ""}\n`);
 
 // E-mail de 9h15 (envoyé seulement si SEND_EMAIL=true : job quotidien).
 await sendDailyEmail(snap, previous);

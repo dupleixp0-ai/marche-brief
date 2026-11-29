@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildDigest, computeAlerts } from "./digest";
+import { buildDigest, computeAlerts, insiderLines } from "./digest";
 import type { Snapshot } from "../collect";
 
 const bars = (closes: number[]) => closes.map((close, i) => ({ date: `2026-11-${String(10 + i).padStart(2, "0")}`, close }));
@@ -41,5 +41,16 @@ describe("buildDigest", () => {
     expect(d.html).not.toContain("<holds>");
     expect(d.html).toContain("https://exemple.github.io/marche-brief/");
     expect(d.text).toContain("NVDA : Attendre → Vendre");
+  });
+  it("signaux d'initiés : 3 lignes au plus, score > 0, lien vers le menu", () => {
+    const sig = (ticker: string, score: number) => ({ ticker, score, level: score >= 60 ? "fort" as const : "moyen" as const, reason: `raison ${ticker}.`, windowDays: 30, buyers: 1, buyValue: 1e6, sellValue: 0, lastBuy: "2026-11-20", buys: [] });
+    const lines = insiderLines([sig("A", 40), sig("B", 80), sig("C", 0), sig("D", 55), sig("E", 31)]);
+    expect(lines).toHaveLength(3);
+    expect(lines[0]).toMatch(/^B 80\/100 \(fort\)/);
+    const di = buildDigest(snap(32, "Vendre"), null, { etfs: [], stocks: [], siteUrl: "https://exemple.github.io/marche-brief/", insiders: [sig("B", 80)] });
+    expect(di.html).toContain("Signaux d'initiés");
+    expect(di.html).toContain("https://exemple.github.io/marche-brief/#insiders");
+    expect(di.text).toContain("SIGNAUX D'INITIÉS");
+    expect(buildDigest(snap(32, "Vendre"), null, { etfs: [], stocks: [], insiders: [sig("C", 0)] }).text).not.toContain("INITIÉS");
   });
 });

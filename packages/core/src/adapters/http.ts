@@ -11,10 +11,10 @@ export function setHttpRoute(r: HttpRoute | null): void {
   route = r;
 }
 
-export async function fetchText(url: string, timeoutMs = 10_000): Promise<string> {
+export async function fetchText(url: string, timeoutMs = 10_000, headers: Record<string, string> = {}): Promise<string> {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  const target = route ? route(url) : { url, headers: { "User-Agent": USER_AGENT } };
+  const target = route ? route(url) : { url, headers: { "User-Agent": USER_AGENT, ...headers } };
   try {
     const res = await fetch(target.url, { headers: target.headers, signal: ctrl.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

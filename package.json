@@ -12,6 +12,7 @@
     "collect": "tsx scripts/collect.ts",
     "backtest": "tsx scripts/backtest.ts",
     "timing": "tsx scripts/timing.ts",
+    "insiders:backtest": "tsx scripts/insiders-backtest.ts",
     "should-run": "tsx scripts/should-run.ts",
     "email:preview": "tsx scripts/email.ts"
   },

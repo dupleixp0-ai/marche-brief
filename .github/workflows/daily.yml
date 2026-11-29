@@ -35,6 +35,8 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
           SITE_URL: ${{ vars.SITE_URL }}
+          # Contact exigé par la SEC pour EDGAR (« Nom e-mail ») : secret, jamais dans le dépôt.
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
       # Backtest : chaque lundi, ou sur demande.
       - if: steps.guard.outputs.run == 'true' && (inputs.backtest || github.event_name == 'schedule')
         run: |

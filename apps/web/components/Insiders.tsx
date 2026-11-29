@@ -2,7 +2,7 @@
 // Menu « Initiés » : achats de dirigeants américains (SEC, Form 4), score par action, lecture par ETF.
 // Les calculs (score, agrégats) viennent de packages/core ; ce composant ne fait qu'afficher.
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { insiderMonthly, insiderSectorSignal, insiderBuySignals, mergeInsiders, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type MarketInsiders, type MergedInsider, type SourceResult } from "@marche-brief/core";
+import { insiderMonthly, insiderSectorSignal, insiderBuySignals, isPennyStock, mergeInsiders, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type MarketInsiders, type MergedInsider, type SourceResult } from "@marche-brief/core";
 import type { WatchItem } from "../lib/types";
 import { StatusDot } from "./Badges";
 import { fmtDateTime, fmtRatio } from "../lib/format";
@@ -189,7 +189,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
                   <Fragment key={s.ticker}>
                     <tr onClick={() => setOpen(open === s.ticker ? null : s.ticker)} aria-expanded={open === s.ticker}
                       className="cursor-pointer border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
-                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{watch.has(s.ticker) && <span className="ml-1 rounded bg-blue-100 px-1 text-[10px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">suivie</span>}<span className="block max-w-[10rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker] || d.merged[s.ticker]?.company, sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
+                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{isPennyStock(s) && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" title="Action cotée sous 1 $ : très spéculative">&lt; 1 $</span>}{watch.has(s.ticker) && <span className="ml-1 rounded bg-blue-100 px-1 text-[10px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">suivie</span>}<span className="block max-w-[10rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker] || d.merged[s.ticker]?.company, sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
                       <td><LevelBadge level={s.level} score={s.score} /></td>
                       <td className="text-right text-xs">{frDate(s.lastBuy)}</td>
                       <td className="text-right text-xs">{s.buyers || "—"}</td>
@@ -202,7 +202,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
             </table>
           </div>
         ) : <p className="text-sm text-slate-500">Aucun achat d&apos;initié sur la période pour ces filtres.</p>}
-        <p className="mt-2 text-[10px] text-slate-500">Score 0–100 : montant acheté (échelle log), achat groupé (3 initiés ou plus), rôle (CEO/CFO &gt; dirigeant &gt; administrateur), premier achat depuis un an ; les ventes retirent peu. Fort ≥ 60, moyen ≥ 30. Toucher une ligne pour le détail.</p>
+        <p className="mt-2 text-[10px] text-slate-500">Score 0–100 : montant acheté (échelle log), achat groupé (3 initiés ou plus), rôle (CEO/CFO &gt; dirigeant &gt; administrateur), premier achat depuis un an ; les ventes retirent peu. Fort ≥ 60, moyen ≥ 30. Actions sous 1 $ (« &lt; 1 $ ») : affichées seulement à partir de 100 k$ achetés, car très spéculatives. Toucher une ligne pour le détail.</p>
       </section>
 
       <section className={panel}>

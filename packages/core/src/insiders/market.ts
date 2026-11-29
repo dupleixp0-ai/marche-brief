@@ -5,7 +5,7 @@
 import { fetchText } from "../adapters/http";
 import type { SourceResult } from "../types";
 import { parseForm4, type InsiderTx } from "./form4";
-import { isSignalBuy, scoreInsiders, type InsiderSignal } from "./score";
+import { isSignalBuy, isVisibleSignal, scoreInsiders, type InsiderSignal } from "./score";
 
 export interface MarketInsiders {
   generatedAt: string;
@@ -29,7 +29,7 @@ export interface MarketScanOptions {
   pauseMs?: number;
   /** Montant minimum d'un achat pour être gardé (bruit des micro-achats). */
   minValue?: number;
-  /** Cours minimum (exclut les actions à quelques centimes). */
+  /** Cours minimum (0 : les actions sous 1 $ sont gardées, puis filtrées à l'affichage par montant). */
   minPrice?: number;
   now?: Date;
 }
@@ -68,7 +68,7 @@ export function scanDays(now: Date, lookbackDays: number): string[] {
 export function marketSignals(buys: InsiderTx[], asOf: string, windowDays = 30, historyFrom?: string): InsiderSignal[] {
   const by = new Map<string, InsiderTx[]>();
   for (const t of buys) (by.get(t.ticker) ?? by.set(t.ticker, []).get(t.ticker)!).push(t);
-  return [...by].map(([tk, list]) => scoreInsiders(tk, list, asOf, windowDays, historyFrom)).filter((s) => s.buys.length).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
+  return [...by].map(([tk, list]) => scoreInsiders(tk, list, asOf, windowDays, historyFrom)).filter(isVisibleSignal).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
 }
 
 export interface MergedInsider {
@@ -101,7 +101,7 @@ export function mergeInsiders(
 /** Signaux de toutes les sociétés avec au moins un achat retenu dans la fenêtre, triés par score. */
 export function insiderBuySignals(merged: Record<string, MergedInsider>, asOf: string, windowDays = 30): InsiderSignal[] {
   return Object.entries(merged).map(([tk, m]) => scoreInsiders(tk, m.transactions, asOf, windowDays, m.historyFrom))
-    .filter((s) => s.buys.length).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
+    .filter(isVisibleSignal).sort((a, b) => b.score - a.score || b.buyValue - a.buyValue);
 }
 
 const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -110,7 +110,7 @@ const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export async function scanMarketInsiders(previous: SourceResult<MarketInsiders> | null | undefined, opt: MarketScanOptions): Promise<SourceResult<MarketInsiders>> {
   const now = opt.now ?? new Date();
   const lookback = opt.lookbackDays ?? 90, keep = opt.keepDays ?? 120, pauseMs = opt.pauseMs ?? 125;
-  const minValue = opt.minValue ?? 10_000, minPrice = opt.minPrice ?? 1;
+  const minValue = opt.minValue ?? 10_000, minPrice = opt.minPrice ?? 0;
   const headers = { "User-Agent": opt.userAgent, Accept: "text/plain, text/xml, */*" };
   let budget = opt.maxRequests ?? 2500;
   const prev = previous?.data;
@@ -152,7 +152,7 @@ export async function scanMarketInsiders(previous: SourceResult<MarketInsiders> 
         read++;
         for (const t of txs) {
           const k = `${t.accession}|${t.date}|${t.shares}|${t.insider}`;
-          if (!isSignalBuy(t) || !/^[A-Z][A-Z.\-]{0,6}$/.test(t.ticker) || (t.price ?? 0) < minPrice || (t.valueUsd ?? 0) < minValue || known.has(k)) continue;
+          if (!isSignalBuy(t) || !/^[A-Z][A-Z.\-]{0,6}$/.test(t.ticker) || (t.price ?? 0) <= minPrice || (t.valueUsd ?? 0) < minValue || known.has(k)) continue;
           known.add(k);
           buys.push({ ...t, ticker: t.ticker.replace(".", "-") });
         }

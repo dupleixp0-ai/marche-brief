@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { parseForm4, insiderRole, type InsiderTx } from "./form4";
-import { scoreInsiders, isSignalBuy, fmtUsd, insiderMonthly, insiderSectorSignal } from "./score";
+import { scoreInsiders, isSignalBuy, fmtUsd, insiderMonthly, insiderSectorSignal, isPennyStock, isVisibleSignal } from "./score";
 import { form4Url, listForm4, parseTickerMap, collectInsiders } from "./edgar";
-import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals } from "./market";
+import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals, marketSignals } from "./market";
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8");
 const meta = { accession: "0000000001-26-000001", filedAt: "2026-11-22" };
@@ -168,5 +168,12 @@ describe("EDGAR", () => {
     expect(sig).toHaveLength(1);
     // Historique trop court : pas de bonus « premier achat » invérifiable.
     expect(sig[0].reason).not.toContain("premier achat");
+  });
+  it("actions sous 1 $ : affichées seulement si l'achat est conséquent", () => {
+    const tx = (ticker: string, shares: number, price: number) => ({ ticker, insider: "A", role: "CEO", rank: 3, date: "2026-11-20", code: "P", shares, price, valueUsd: shares * price, plan10b51: false, accession: ticker, filedAt: "2026-11-20" });
+    const sig = marketSignals([tx("PNY", 50_000, 0.5), tx("BIG", 400_000, 0.5), tx("NRM", 1_000, 20)], "2026-11-28");
+    expect(sig.map((s) => s.ticker).sort()).toEqual(["BIG", "NRM"]); // PNY : 25 k$ sous 1 $ → masqué
+    expect(isPennyStock(sig.find((s) => s.ticker === "BIG")!)).toBe(true);
+    expect(isVisibleSignal(sig.find((s) => s.ticker === "NRM")!)).toBe(true);
   });
 });

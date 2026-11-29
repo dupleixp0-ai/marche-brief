@@ -19,6 +19,8 @@ export const INSIDER_RULES = {
   salesMax: 10,
   /** Niveaux. */
   strong: 60, medium: 30,
+  /** Actions à moins de 1 $ : affichées seulement si les achats de la fenêtre atteignent 100 k$. */
+  pennyPrice: 1, pennyMinValue: 100_000,
 };
 
 export type InsiderLevel = "fort" | "moyen" | "faible";
@@ -145,3 +147,9 @@ export function insiderSectorSignal(signals: InsiderSignal[], sectorOf: Record<s
     top: best.filter((s) => s.score > 0).map((s) => s.ticker),
   };
 }
+
+/** Action cotée sous 1 $ au dernier achat (très spéculative). */
+export const isPennyStock = (s: InsiderSignal) => (s.buys[0]?.price ?? Infinity) < INSIDER_RULES.pennyPrice;
+
+/** Un signal est affiché s'il contient un achat ; sous 1 $, seulement si le montant acheté est conséquent. */
+export const isVisibleSignal = (s: InsiderSignal) => s.buys.length > 0 && (!isPennyStock(s) || s.buyValue >= INSIDER_RULES.pennyMinValue);

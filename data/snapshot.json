@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T17:02:45.636Z",
+ "generatedAt": "2026-11-29T15:03:21.870Z",
  "marketNote": "Marché fermé (week-end) : cours du vendredi 27/11.",
  "market": {
   "vix": {
@@ -1282,7 +1282,7 @@
     "venue": "Cboe Indices"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.165Z",
+   "fetchedAt": "2026-11-29T15:03:14.058Z",
    "status": "ok"
   },
   "spx": {
@@ -3795,7 +3795,7 @@
     "venue": "SNP"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.187Z",
+   "fetchedAt": "2026-11-29T15:03:14.116Z",
    "status": "ok"
   },
   "fearGreed": {
@@ -3804,10 +3804,6 @@
     "label": "Peur extrême",
     "homemade": false,
     "history": [
-     {
-      "date": "2025-11-28",
-      "value": 22
-     },
      {
       "date": "2025-12-01",
       "value": 22
@@ -4811,7 +4807,7 @@
     ]
    },
    "source": "CNN",
-   "fetchedAt": "2026-11-28T17:02:36.355Z",
+   "fetchedAt": "2026-11-29T15:03:14.177Z",
    "status": "ok"
   }
  },
@@ -7358,7 +7354,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.828Z",
+   "fetchedAt": "2026-11-29T15:03:14.469Z",
    "status": "ok"
   },
   "IS3N.DE": {
@@ -9903,7 +9899,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:37.219Z",
+   "fetchedAt": "2026-11-29T15:03:14.826Z",
    "status": "ok"
   },
   "HNSC.MI": {
@@ -12443,7 +12439,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:37.642Z",
+   "fetchedAt": "2026-11-29T15:03:15.182Z",
    "status": "ok"
   },
   "VVSM.DE": {
@@ -14988,7 +14984,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:38.034Z",
+   "fetchedAt": "2026-11-29T15:03:15.566Z",
    "status": "ok"
   },
   "L0CK.DE": {
@@ -17533,7 +17529,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:38.429Z",
+   "fetchedAt": "2026-11-29T15:03:15.926Z",
    "status": "ok"
   },
   "V9N.DE": {
@@ -20078,7 +20074,7 @@
     }
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:38.855Z",
+   "fetchedAt": "2026-11-29T15:03:16.281Z",
    "status": "ok"
   },
   "8PSG.DE": {
@@ -22621,7 +22617,7 @@
     "venue": "XETRA"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:39.347Z",
+   "fetchedAt": "2026-11-29T15:03:16.634Z",
    "status": "ok"
   },
   "NVDA": {
@@ -25134,7 +25130,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:39.790Z",
+   "fetchedAt": "2026-11-29T15:03:17.024Z",
    "status": "ok"
   },
   "AVGO": {
@@ -27647,7 +27643,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:40.221Z",
+   "fetchedAt": "2026-11-29T15:03:17.463Z",
    "status": "ok"
   },
   "AMD": {
@@ -30160,7 +30156,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:40.618Z",
+   "fetchedAt": "2026-11-29T15:03:17.815Z",
    "status": "ok"
   },
   "MU": {
@@ -32673,7 +32669,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:41.064Z",
+   "fetchedAt": "2026-11-29T15:03:18.230Z",
    "status": "ok"
   },
   "MSFT": {
@@ -35186,7 +35182,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:41.497Z",
+   "fetchedAt": "2026-11-29T15:03:18.619Z",
    "status": "ok"
   },
   "GOOGL": {
@@ -37699,7 +37695,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:41.994Z",
+   "fetchedAt": "2026-11-29T15:03:18.981Z",
    "status": "ok"
   },
   "AMZN": {
@@ -40212,7 +40208,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:42.389Z",
+   "fetchedAt": "2026-11-29T15:03:19.338Z",
    "status": "ok"
   },
   "META": {
@@ -42725,7 +42721,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:42.809Z",
+   "fetchedAt": "2026-11-29T15:03:19.700Z",
    "status": "ok"
   },
   "PANW": {
@@ -45238,7 +45234,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:43.204Z",
+   "fetchedAt": "2026-11-29T15:03:20.068Z",
    "status": "ok"
   },
   "CRWD": {
@@ -47751,7 +47747,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:43.621Z",
+   "fetchedAt": "2026-11-29T15:03:20.424Z",
    "status": "ok"
   },
   "EQIX": {
@@ -50264,7 +50260,7 @@
     "venue": "NasdaqGS"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:44.130Z",
+   "fetchedAt": "2026-11-29T15:03:20.789Z",
    "status": "ok"
   },
   "DLR": {
@@ -52777,7 +52773,7 @@
     "venue": "NYSE"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:44.559Z",
+   "fetchedAt": "2026-11-29T15:03:21.159Z",
    "status": "ok"
   }
  },
@@ -53294,7 +53290,7 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 40,
+     "score": 35,
      "weight": 0.1,
      "reason": "Sentiment des actualités négatif"
     },
@@ -53327,7 +53323,7 @@
    }
   },
   "AVGO": {
-   "score": 11,
+   "score": 10,
    "decision": "Vendre",
    "confidence": "élevée",
    "factors": [
@@ -53362,9 +53358,9 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 50,
+     "score": 40,
      "weight": 0.1,
-     "reason": "Sentiment des actualités positif"
+     "reason": "Sentiment des actualités négatif"
     },
     {
      "key": "market",
@@ -53395,7 +53391,7 @@
    }
   },
   "AMD": {
-   "score": 23,
+   "score": 22,
    "decision": "Vendre",
    "confidence": "élevée",
    "factors": [
@@ -53430,7 +53426,7 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 65,
+     "score": 55,
      "weight": 0.1,
      "reason": "Sentiment des actualités positif"
     },
@@ -53463,7 +53459,7 @@
    }
   },
   "MU": {
-   "score": 10,
+   "score": 8,
    "decision": "Vendre",
    "confidence": "élevée",
    "factors": [
@@ -53498,9 +53494,9 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 60,
+     "score": 40,
      "weight": 0.1,
-     "reason": "Sentiment des actualités positif"
+     "reason": "Sentiment des actualités négatif"
     },
     {
      "key": "market",
@@ -53531,9 +53527,9 @@
    }
   },
   "MSFT": {
-   "score": 55,
+   "score": 54,
    "decision": "Attendre",
-   "confidence": "moyenne",
+   "confidence": "élevée",
    "factors": [
     {
      "key": "trend",
@@ -53566,9 +53562,9 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 50,
+     "score": 40,
      "weight": 0.1,
-     "reason": "Sentiment des actualités positif"
+     "reason": "Sentiment des actualités négatif"
     },
     {
      "key": "market",
@@ -53582,7 +53578,7 @@
     "Tendance : Cours au-dessus de 2 moyenne(s) mobile(s) sur 3 (MM200 : +10,7 %), MM50 en hausse",
     "Force relative : Fait mieux que le S&P 500 sur 3 mois (+1,3 %)",
     "Momentum : Rendement 3 mois -4,0 %, 6 mois +9,5 %, RSI 40",
-    "Contexte de marché : S&P 500 en dessous de sa MM200, Fear & Greed 25"
+    "Actualité : Sentiment des actualités négatif"
    ],
    "asOf": "2026-11-27",
    "timing": {
@@ -53667,9 +53663,9 @@
    }
   },
   "AMZN": {
-   "score": 50,
-   "decision": "Acheter",
-   "confidence": "élevée",
+   "score": 49,
+   "decision": "Attendre",
+   "confidence": "moyenne",
    "factors": [
     {
      "key": "trend",
@@ -53702,9 +53698,9 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 60,
+     "score": 50,
      "weight": 0.1,
-     "reason": "Sentiment des actualités positif"
+     "reason": "Pas encore d'analyse d'actualité (neutre)"
     },
     {
      "key": "market",
@@ -53717,8 +53713,8 @@
    "reasons": [
     "Momentum : Rendement 3 mois -4,6 %, 6 mois -6,1 %, RSI 49",
     "Tendance : Cours au-dessus de 2 moyenne(s) mobile(s) sur 3 (MM200 : +3,3 %), MM50 en hausse",
-    "Actualité : Sentiment des actualités positif",
-    "Contexte de marché : S&P 500 en dessous de sa MM200, Fear & Greed 25"
+    "Contexte de marché : S&P 500 en dessous de sa MM200, Fear & Greed 25",
+    "Force relative : Fait mieux que le S&P 500 sur 3 mois (+0,8 %)"
    ],
    "asOf": "2026-11-27",
    "timing": {
@@ -53735,7 +53731,7 @@
    }
   },
   "META": {
-   "score": 54,
+   "score": 55,
    "decision": "Attendre",
    "confidence": "élevée",
    "factors": [
@@ -53770,7 +53766,7 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 55,
+     "score": 60,
      "weight": 0.1,
      "reason": "Sentiment des actualités positif"
     },
@@ -53803,7 +53799,7 @@
    }
   },
   "PANW": {
-   "score": 57,
+   "score": 60,
    "decision": "Attendre",
    "confidence": "moyenne",
    "factors": [
@@ -53838,9 +53834,9 @@
     {
      "key": "news",
      "label": "Actualité",
-     "score": 35,
+     "score": 70,
      "weight": 0.1,
-     "reason": "Sentiment des actualités négatif"
+     "reason": "Sentiment des actualités positif"
     },
     {
      "key": "market",
@@ -54078,248 +54074,544 @@
  "news": {
   "data": [
    {
-    "title": "The Big Long? Michael Burry Closes Nasdaq-100 Short, Says His Portfolio Is Now Almost Entirely Long",
-    "url": "https://finnhub.io/api/news?id=6f2c111af251459b472d174eeca63c017a35acd9add0c4abd4a5104e5b82ce02",
+    "title": "Dow Jones Futures Due After Big Market Rally; Nvidia CEO Jensen Huang Heads To Congress",
+    "url": "https://finnhub.io/api/news?id=ba72457d916e3750ca75d930e51c9411a421a07bd9a5d2ec2b3183b2fc613f3e",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:55:02.000Z",
+    "publishedAt": "2026-11-29T13:49:16.000Z",
     "symbols": [
      "NVDA"
     ],
-    "summary": "Michael Burry, the Scion Asset Management founder made famous by The Big Short, spent much of the past year placed against the AI trade. He has now closed most of those placed. Bloomberg reported that Burry dropped his put options on the Nasdaq 100 and now holds more long equity positions than shor…"
+    "summary": "In a wild, powerful market week, Tesla stock leads new buys. Nvidia's Jensen Huang is heading to Capitol Hill."
    },
    {
-    "title": "History Says the Smartest Investing Move Is Also the Easiest. Here's Why.",
-    "url": "https://finnhub.io/api/news?id=d8c6a596294b15202737399f7d88c2d452894db1588894673876fa7f2e322a2c",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:35:01.000Z",
-    "symbols": [
-     "NVDA"
-    ],
-    "summary": "Simply staying invested is the best move you can make."
-   },
-   {
-    "title": "Carnival's Comeback From Pandemic Debt Is Nearly Complete",
-    "url": "https://finnhub.io/api/news?id=9527ad2f2cd11f1638ab4167dac57f41de5f719804b57ef99593ee83cea85f22",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:29:02.000Z",
-    "symbols": [
-     "NVDA"
-    ],
-    "summary": "Since the worst days of the COVID-19 pandemic, the cruise line operator has continued to improve its financial profile."
-   },
-   {
-    "title": "Gemini Neon Names the Year Bitcoin Could Reclaim Its $126,000 All-Time High",
-    "url": "https://finnhub.io/api/news?id=d3d75e7a1004f67d9e5954fffb351aef725aae8d65ac50aac82b790db374755b",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:27:02.000Z",
-    "symbols": [
-     "GOOGL"
-    ],
-    "summary": "Google's newest AI model put a date on Bitcoin's comeback, but it also sees a painful slide first. What has to go right with the Fed, ETF flows, and a key moving-average signal before the rebound can begin?"
-   },
-   {
-    "title": "Bloom Energy Rose Nearly 7% as AI Stocks Rebounded. Here’s the Oracle Number That Matters",
-    "url": "https://finnhub.io/api/news?id=f68dc69e911569cd24bf590b95c3294a650dfac53d7cec417a681e1679172bcb",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:20:19.000Z",
-    "symbols": [
-     "AMD"
-    ],
-    "summary": "Key TakeawaysBloom Energy shares rose 6. 63% on Nov."
-   },
-   {
-    "title": "“AI Does Not Exist as We Know It Without Reddit”: So Why Is Reddit Down 11% in a Week?",
-    "url": "https://finnhub.io/api/news?id=49efdf036c19b79f64a4cc3f8873b8840986098056671a89cf36dff4030c0e3b",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:20:16.000Z",
-    "symbols": [
-     "GOOGL"
-    ],
-    "summary": "Key TakeawaysReddit stock is down 11% in the past week after a report that its traffic fell 13% from a year earlier, blamed on Google’s AI Overviews. CEO Steve Huffman says AI depends on Reddit’s content, but Alphabet’s Google can use it without sending visitors."
-   },
-   {
-    "title": "This Dividend King Has Raised Its Payout 54 Straight Years. It's My Top Pick for December.",
-    "url": "https://finnhub.io/api/news?id=c9bc588357d5b030c4c2c0e59d32e404ec0b0d0210750dbc220a458c7cc4e0cf",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:20:02.000Z",
-    "symbols": [
-     "NVDA"
-    ],
-    "summary": "Investors and analysts alike are skeptical at best. This skepticism, however, only bolsters the contrarian argument."
-   },
-   {
-    "title": "Is Microsoft Office's Moat In Trouble?",
-    "url": "https://finnhub.io/api/news?id=35e6da873fa64dca3392ad27356e2a53e989e345dad32da49506739ecd3b7d37",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:20:02.000Z",
-    "symbols": [
-     "NVDA"
-    ],
-    "summary": "Anthropic’s new productivity tools are taking aim at Microsoft Office, but can they break Microsoft’s grip on enterprise customers?"
-   },
-   {
-    "title": "Why Is Advanced Micro Devices (AMD) Powering A New U.S. AI Factory?",
-    "url": "https://finnhub.io/api/news?id=862b90265c501c6d4614567dad7f83b28a358202dc3e7666eed8ae81a6512506",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T15:11:09.000Z",
-    "symbols": [
-     "AMD"
-    ],
-    "summary": "Advanced Micro Devices (NasdaqGS:AMD) hardware now powers the Lux SI + HPC supercomputer at Oak Ridge National Laboratory. Lux is described as the first dedicated U.S. AI Factory for the Department of Energy's Genesis Mission. The system combines AMD EPYC CPUs, Instinct GPUs, Pensando networking, a…"
-   },
-   {
-    "title": "MSF charity condemns Israeli strike that killed two staff outside Gaza clinic - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSlN6bWNCajEzSzJDU0o3Qk5qQnJiS3Zxb2VaUnFjM05vM0hkZ2E3NnJNeXlVdEVVMkNwdGRXcmRaTGF3bHI4emRsaVhaTHVtV3dmNDJlWUFGY1YzTTFxNlNkaFViN1FYdlo3WVM4SUJlaTZkc1AyVE9MdmZkMDdYeE1wR3RzRXFzeTVvY0lrczh4N1ZGXzM4NWR2MmF6NkRYeDBWNEtMOEswT3BxU2dxYllRcmM?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-28T14:54:35.000Z",
+    "title": "I’m a psychologist who studies couples: People in the happiest relationships avoid 4 types of apologies that make things worse—and do this instead",
+    "url": "https://www.cnbc.com/make-it/2026/11/29/relationship-apology-mistakes.html",
+    "source": "CNBC",
+    "publishedAt": "2026-11-29T13:48:01.000Z",
     "symbols": [],
-    "summary": "MSF charity condemns Israeli strike that killed two staff outside Gaza clinic Reuters"
+    "summary": "Psychologist Mark Travers says a good apology is unconditional, comes without justification, centers your partner and is followed by real behavior change."
    },
    {
-    "title": "Shopify Says AI Shopping Agents Are Selling 3.3x More Than Last Black Friday",
-    "url": "https://finnhub.io/api/news?id=6f70e3bb06af4772aa79c92f9cda7cd8c0f852709b978f46f5e9d9820d3f93fc",
+    "title": "Barron’s Jack Hough Says the AI Boom Has a Playbook: the Dot-Com Bubble",
+    "url": "https://finnhub.io/api/news?id=207d5b7fcce2f6b0cbb69a8b2acf6dd18a1a1f393be0a6baabea98a5e04f4673",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T14:52:02.000Z",
+    "publishedAt": "2026-11-29T13:47:57.000Z",
+    "symbols": [
+     "NVDA"
+    ],
+    "summary": "Wall Street has seen this movie before, and the ending was brutal for anyone who needed their money. Barron's Jack Hough says the AI boom follows a familiar script, and retirees hold far more of the risk than they did in 2000."
+   },
+   {
+    "title": "Musk Says Superintelligent AI Erases Software Moats. What That Means for Nvidia’s CUDA Edge.",
+    "url": "https://finnhub.io/api/news?id=44ae2e7fed8ca3e1bbc4db8b2578ca7b749fdedd70a6e9d8c779c86fcf546af5",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T13:46:53.000Z",
+    "symbols": [
+     "NVDA"
+    ],
+    "summary": "Elon Musk says a smart enough AI wipes out any company's software advantage, and Nvidia's most valuable lock-in sits squarely in the crosshairs. The real danger may arrive in a number Wall Street watches far less than sales."
+   },
+   {
+    "title": "Great News for Tesla Investors (and Why Its Robotaxi Service Could Hugely Scale Up in 2027)",
+    "url": "https://finnhub.io/api/news?id=2c01d527ae3e813554e27ed44227fc7b4c1cf390aa623df15ed949cc93f43546",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T13:35:02.000Z",
+    "symbols": [
+     "NVDA"
+    ],
+    "summary": "The early release of its v15 full self-driving software to consumers is a major win for Tesla and signals that the software is in place for a robotaxi ramp-up."
+   },
+   {
+    "title": "Disney Just Raised Its Dividend 33%. Here’s How Many Shares It Now Takes to Cover Your Disney+ Subscription.",
+    "url": "https://finnhub.io/api/news?id=07c4af5aae8919cfe70c61bdc889975c644418e2e3a96a79f5ac12909006c691",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T13:28:02.000Z",
+    "symbols": [
+     "NVDA"
+    ],
+    "summary": "Disney raised both the price of Disney+ and its dividend this fall. Here is how much stock it takes to let one pay for the other."
+   },
+   {
+    "title": "Democrats target ’GRATs’ tax loophole favored by US tech billionaires, FT reports",
+    "url": "https://finnhub.io/api/news?id=a07dec7758cc321e7f9a6aa5bbb6d0a6054a5a412b99bfe9762f70ea04977d4d",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T13:22:19.000Z",
+    "symbols": [
+     "AMD"
+    ],
+    "summary": "Investing.com - U.S. Democratic Senator Ron Wyden has vowed to close a lucrative estate-tax loophole widely used by technology billionaires as Democrats prepare to take control of Congress in January, the Financial Times reported on Sunday."
+   },
+   {
+    "title": "GoodRx settlement claim deadline is coming up. How to file for money",
+    "url": "https://finnhub.io/api/news?id=63ac2252d9d3f37ff538aaa3eba53127dd5e413e85a40b8837ee191ed1100664",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T13:00:52.000Z",
+    "symbols": [
+     "GOOGL"
+    ],
+    "summary": "GoodRx users may be eligible for money from a class-action settlement, and the deadline to file is coming up. Here's what to know."
+   },
+   {
+    "title": "Netflix's gaming strategy is maturing. Will it pay off?",
+    "url": "https://www.cnbc.com/2026/11/29/netflix-gaming-strategy.html",
+    "source": "CNBC",
+    "publishedAt": "2026-11-29T13:00:01.000Z",
+    "symbols": [],
+    "summary": "Netflix has narrowed its gaming push to four areas as it seeks stronger engagement, retention and a clearer payoff from games."
+   },
+   {
+    "title": "How to limit kids’ smartphone use at home—and raise happier, more successful children, from a psychiatrist",
+    "url": "https://www.cnbc.com/make-it/2026/11/29/limit-kids-smartphone-use-home.html",
+    "source": "CNBC",
+    "publishedAt": "2026-11-29T13:00:01.000Z",
+    "symbols": [],
+    "summary": "Parents may stress over what age to give their kids a smartphone. How much screen time they get should be just as concerning, says an Ivy League psychiatrist."
+   },
+   {
+    "title": "TCL Highlights Holiday Travel Deals on NXTPAPER Smartphones and CrystalClip Open-Ear Earbuds",
+    "url": "https://finnhub.io/api/news?id=950329b6d2dcbdcc619cc7d5e0a46a83922d729fe7df4a803b6be67e6eb604db",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T12:43:00.000Z",
     "symbols": [
      "AMZN"
     ],
-    "summary": "Shopify's president says this is the first real Black Friday for AI shopping agents, and the stock jumped on it. But nobody has put a dollar figure on the channel, and the valuation already assumes Shopify wins it."
+    "summary": "NEW YORK, USA, Nov. 29, 2026 (GLOBE NEWSWIRE) -- TCL is highlighting a selection of smartphone and audio offers during Amazon's November 19–30 Black Friday event, giving consumers an opportunity to explore mobile devices and open-ear audio products ahead of the holiday travel season. The featured o…"
    },
    {
-    "title": "Armed individuals exit ship off Yemen with crew safe, says UK agency - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPSmJza0RDY1R0YmlvRDBuNkxHYkRHc012MDVlS0stTzcwTVZuNGpTZ3dHZFI4UlFXekZlek1VbE1rYTV2OXhJRUdkLWZDa0dUX0NxNWVUb3FCY3dBSlc0T1Y5d0NHdjhmeXVvSTA4Sk1EamlUaTdYMXJoMHRNWm5TQXJTcWYxRi1qTy1mNzk5NkxQNlhyTTlsYzJNVExXNHBoamlfNTVGbXlkbWwwTkZYcFVpOWVRdXJZZEE?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-28T14:35:47.000Z",
-    "symbols": [],
-    "summary": "Armed individuals exit ship off Yemen with crew safe, says UK agency Reuters"
-   },
-   {
-    "title": "Intel Is Up 56% in a Year but 59% Off Its June High: Sell, or Load Up?",
-    "url": "https://finnhub.io/api/news?id=a11f3d4b1870f03b353b2a9301ed4c606e32ed2d62de9fc86b28b7e65aeb72bc",
+    "title": "Nomura Lifts Its 2027 Nvidia Rack Forecast to 75,000, Mostly on SpaceX. Can SpaceX Pay for 10 More Gigawatts?",
+    "url": "https://finnhub.io/api/news?id=e2265b2f3f3d21e4d528fb79918211ce18e1e951defee93b275c5b3c04ec94b7",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T14:34:48.000Z",
+    "publishedAt": "2026-11-29T12:35:19.000Z",
+    "symbols": [
+     "GOOGL"
+    ],
+    "summary": "Key TakeawaysNomura raised its 2027 forecast for Nvidia racks to 75,000 from 66,000, mainly on SpaceX’s plan to reach 13 gigawatts or more of AI compute by the end of 2027. SpaceX’s rentals to Alphabet and Anthropic bring in about $2."
+   },
+   {
+    "title": "California Waymos Drove Empty 47.9% of the Time in Q3. That’s Good News for Uber",
+    "url": "https://finnhub.io/api/news?id=b8fa7162ebf14bf24f4b8a5a9125d640825232b3f90f216b5c10f178938d7bd9",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T12:35:17.000Z",
+    "symbols": [
+     "GOOGL"
+    ],
+    "summary": "Key TakeawaysAlphabet’s Waymo robotaxis in California drove 47. 9% of their third-quarter miles with no passenger aboard, up from 41."
+   },
+   {
+    "title": "Once Upon a Time, Google Helped Create SpaceX Starlink. Google's Next Move: Use Blue Origin to Put AI in Space.",
+    "url": "https://finnhub.io/api/news?id=94847c72bee971c9fae0af2d9e23929c590e230d2c73cd5cf0b9fa331c6c4f0b",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T12:27:02.000Z",
+    "symbols": [
+     "GOOGL"
+    ],
+    "summary": "The enemy of Alphabet's enemy could soon become Alphabet's friend."
+   },
+   {
+    "title": "Should You Buy SentinelOne Stock Before Dec. 3? Palo Alto Networks Just Gave You a Big Hint.",
+    "url": "https://finnhub.io/api/news?id=71f65e95f9586534a17c3d7af729654af25577427a1062f21696d87f6c71ec7c",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T12:25:02.000Z",
+    "symbols": [
+     "PANW"
+    ],
+    "summary": "Cybersecurity demand is soaring as artificial intelligence transforms the threat landscape."
+   },
+   {
+    "title": "Iran's supreme leader orders intelligence ministry overhaul - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNem0tdVpsLUNBOTdVUXdSV181V05pSkgxNVl5eGp6M3luUnAwRlc4SXMxWkNSV0NrYWJqQmZsOHg2Ui1GYVBRVGJUY0JfcHVtaDV0eGhGSFN5VHN0M2VBZktyeHJ0Mk1kMkJHSDZQVWlDNmdVMF9WNkFCS0JkeHhZTWJuQUxCaHA2NExpbi1ldnZkM0dPNW5WZ3d2U2RGZ3BOa25XSTM5RVBiWEZEdGQwT253?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T12:22:31.000Z",
+    "symbols": [],
+    "summary": "Iran's supreme leader orders intelligence ministry overhaul Reuters"
+   },
+   {
+    "title": "Musk: Super Intelligent AI “Eliminates Any Company’s Software Advantage.” That’s a Warning for Nvidia’s CUDA Moat",
+    "url": "https://finnhub.io/api/news?id=1ead9489a5b5f501712f09ee4886b14dd43875af10f6d388b6fa6a852bd015e4",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T11:36:08.000Z",
     "symbols": [
      "AMD"
     ],
-    "summary": "Key TakeawaysIntel stock is up 56% in a year but sits 59% below its June 30 closing high, after a fourth-quarter outlook that came in about $1. 6 billion under consensus."
+    "summary": "Key TakeawaysElon Musk said super intelligent AI “eliminates any company’s software advantage,” after benchmarks showed Amazon’s chips beating NVIDIA’s GPUs on performance per dollar. If AI can move the code that ties buyers to NVIDIA’s CUDA software, AMD’s chips and custom accelerators can compete…"
    },
    {
-    "title": "Morningstar vs. Toast: Which Financial Stock Is a Better Buy for 2027?",
-    "url": "https://finnhub.io/api/news?id=b6cc0e92a88eb79bb70b7eab5ddf9cf4f41438e98175aa4d94b5b8e2eae4a975",
+    "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVd0djVRVUhUenVMUUhzbUtiV1JDbEozenJyMTNwUHRuMFdQdi16bGVrT0Y4SFN2UmFIcG1YSC0tYWRTVWdKLThRUUY3dGFHano0XzlLeUNmelIxS0pGR0xHdVpKVXIwTVNPdTByQ3M5MjFGMDV2VngySXJzM3ZoTG1tOWFaeDdyRTJJcUtHMUxHNFNvcVhqa2hxZHZtaUNsZWRRcFRlbTlMVVgtUEQ5Sm9xRHpCYl92Ync?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T11:29:17.000Z",
+    "symbols": [],
+    "summary": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist Reuters"
+   },
+   {
+    "title": "‘You Can Tell They’re Lying If Their Mouth Is Moving’: Ramsey Tells Amazon Driver to Settle $24,000 in Debt for Pennies",
+    "url": "https://finnhub.io/api/news?id=6ee5d8bd63de6ab9d5ac209498c53bfa21446f0cf8f8d1e18726218a688bca7f",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T14:32:02.000Z",
+    "publishedAt": "2026-11-29T11:19:06.000Z",
+    "symbols": [
+     "AMZN"
+    ],
+    "summary": "Jake drives for Amazon, has $300 in the bank and a new teaching job a month away. Dave Ramsey's plan to shrink his debt sounds like a win, but one overlooked detail could turn it into an April surprise."
+   },
+   {
+    "title": "Houthis threaten Saudi Red Sea ports as coalition mounts 'military response' - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T11:05:42.000Z",
+    "symbols": [],
+    "summary": "Houthis threaten Saudi Red Sea ports as coalition mounts 'military response' Reuters"
+   },
+   {
+    "title": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI”",
+    "url": "https://finnhub.io/api/news?id=a0f6d7dbb3db8b906a8b41093fe77cbd982f0c5f55212c705bc05171fa1e117b",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T11:05:27.000Z",
+    "symbols": [
+     "AVGO"
+    ],
+    "summary": "Key TakeawaysSteve Eisman says 70% of Microsoft, Amazon and Alphabet’s AI revenue comes from Anthropic and OpenAI. That makes the hyperscalers’ AI growth a concentrated bet on whether two customers can keep raising money."
+   },
+   {
+    "title": "Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPV21PbzhmclNPajRGeHd3Rk9BekIwOHMzREY2RERTT3V5d0JOZmdsM0NXVzM5YWljUXJvaHFLbG5Eck1hc1RjUUtrVGpWb3Fqei1RTmJ3RlgtR21zZFhaZUJhR01oRVBSVUNCXzZwQkd6MFhnWTRkbXdqNUlWS3ppVjdLQmZTZHFRcF90bDBNaXlHMU5SeTZnUkU4M25aT3RKWE9Wc3RrdlE1anVNUU9fMEFaaElnRWR5NFRLYWJNcG9QeFNRWUR1dDNMMA?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T10:44:12.000Z",
+    "symbols": [],
+    "summary": "Yemen war can end 'tomorrow' if Houthis come to the table, Saudi-led coalition official says Reuters"
+   },
+   {
+    "title": "Dan Ives Says SpaceX Could Become the Biggest AI Hyperscaler. A $10,000 Investment Could Be Worth This Much if He's Right.",
+    "url": "https://finnhub.io/api/news?id=7aa2984a5a0f7d2cc9b402eb3fce7ecb87e3024519f17174af75db8a2eddec1f",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T10:20:02.000Z",
     "symbols": [
      "MSFT"
     ],
-    "summary": "Morningstar's steady data business faces off against Toast's fast-growing restaurant software, and the valuation gap may tilt the decision."
+    "summary": "SpaceX investors will be thrilled if Ives is correct."
    },
    {
-    "title": "Satya Nadella: “If Amazon Doesn’t, Shop Will.” Shopify Just Gained 15% in a Week. Time to Buy?",
-    "url": "https://finnhub.io/api/news?id=193205b782c247309c4251a8e411ffc2cd0c648969e4fef5267c565363854a0b",
+    "title": "Shots Fired: Musk Calls Hyperscalers “an Arena of Slowpokes.” SpaceX’s Texas Site Went From Dirt to Buildings in 83 Days",
+    "url": "https://finnhub.io/api/news?id=aaf1c75ffd1ec8c0c2124bd1dceb7b9b207027798f3c7d8259b9cf1b62f488f2",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T14:30:45.000Z",
+    "publishedAt": "2026-11-29T10:05:24.000Z",
     "symbols": [
      "MSFT"
     ],
-    "summary": "Key TakeawaysShopify shares gained 15% in the past week as tech rebounded with Nvidia and DZ Bank upgraded Shopify to Buy. Microsoft CEO Satya Nadella says if Amazon won’t accept shoppers’ AI agents, someone else will, and Shopify is set up to be that someone."
+    "summary": "Key TakeawaysElon Musk called the cloud giants “an arena of slowpokes” after aerial photos showed SpaceX’s 444-acre Texas data center site go from bare dirt to rows of buildings in 83 days. SpaceX’s Super Intelligence segment, which holds its compute rentals, nearly tripled its revenue to $7."
    },
    {
-    "title": "Sandisk Is Still Up 188% in 2026, 71% Below Its June High. Is a Flash Bust Priced In?",
-    "url": "https://finnhub.io/api/news?id=edc882eae82dc2c3daf0abdc90261314d8cb9f91f5b3e1c3c8bac00998682138",
+    "title": "Billionaire Stanley Druckenmiller Sells Alphabet Stock and Buys an AI Storage Stock That Could Soar 112% (Hint: Not Micron)",
+    "url": "https://finnhub.io/api/news?id=853e19b576ba5b273f318b8e9bf43646c0603dd59ca2daf66727c1b96f956bf5",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T14:29:42.000Z",
+    "publishedAt": "2026-11-29T09:32:02.000Z",
     "symbols": [
      "MU"
     ],
-    "summary": "Key TakeawaysSandisk stock is up 188% in 2026 but 71% below its June high, and Micron fell on the same fears about memory prices. Sales kept setting records, but price gains have cooled, and TrendForce expects NAND contract prices to start falling in early 2027."
+    "summary": "Wall Street see substantial upside in Western Digital Stock as artificial intelligence spending drives demand for data storage."
    },
    {
-    "title": "AI Earnings Week to Test Growth Premiums After Broad Selloff",
-    "url": "https://finnhub.io/api/news?id=a07e471772bea1f0f7e7a4e805911d60586009af3b4829b04f7fd77a8ce8ed63",
-    "source": "ChartMill",
-    "publishedAt": "2026-11-28T13:35:52.000Z",
-    "symbols": [
-     "AMD"
-    ],
-    "summary": "AI stock earnings week tests AMD, Palantir, Salesforce and Snowflake as investors weigh growth, margins and valuation after a sharp selloff."
-   },
-   {
-    "title": "Marvell Stock Heads Into Tuesday’s Earnings on Pace for Its Worst November Since 2000",
-    "url": "https://finnhub.io/api/news?id=a07ebdc17e3755f3dbe43eba68c6fba15af933038dba58ac6bb777badc8cec29",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T13:17:29.000Z",
-    "symbols": [
-     "AVGO"
-    ],
-    "summary": "Wall Street keeps raising its estimates while Marvell's shares keep sinking, and Tuesday's earnings report could decide which side is wrong. One piece of guidance may matter more than the quarter itself."
-   },
-   {
-    "title": "Intel (INTC) Expands Foundry Deal With A Major Cloud Customer",
-    "url": "https://finnhub.io/api/news?id=896893544f7f93a3d592b00080419bece5d599f4b1bdd067852df500ada2ac86",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T13:08:53.000Z",
+    "title": "Cyber Monday 2026: Amazon, Alphabet, Shopify, Visa Could Win From AI Shopping Shift, Says Luke Lango",
+    "url": "https://finnhub.io/api/news?id=e645cefdd85e0b8c7c4a195947237f1df671b3ee819a7633adb3fc6c7982a5a4",
+    "source": "Benzinga",
+    "publishedAt": "2026-11-29T09:30:07.000Z",
     "symbols": [
      "MSFT"
     ],
-    "summary": "Intel (NasdaqGS: INTC) expanded its alliance with Microsoft, making Azure the first adopter of Intel Foundry advanced packaging technology. The agreement includes the use of Intel EMIB packaging and custom Intel Xeon chips tailored for Microsoft Azure cloud and AI workloads. The multi-year arrangem…"
+    "summary": "Luke Lango sees Amazon, Alphabet, Shopify and Visa benefiting from AI shopping this Cyber Monday as consumer spending risks loom."
    },
    {
-    "title": "Jensen Huang’s reported affairs rattled Nvidia, echoing scandals that hit Bill Gates and Jeff Bezos",
-    "url": "https://finnhub.io/api/news?id=359a48dc000daa63d028a5c933d761b46373606887d745d5ea4b7ff90261d790",
+    "title": "Stock Market Correction: History Says Investors Who Make This 1 Decision Will Win.",
+    "url": "https://finnhub.io/api/news?id=caa2526dcf06d8f1dd1298c770b887740de2aeb6ec26f77a9184d8cef85f8b8b",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T13:06:00.000Z",
+    "publishedAt": "2026-11-29T09:22:02.000Z",
     "symbols": [
      "META"
     ],
-    "summary": "Nvidia's board reinstated Jensen Huang 11 days after he resigned over reported affairs. Gates, Bezos and Musk show how founders' private lives reach the boardroom."
+    "summary": "The major benchmarks have slipped into correction territory."
    },
    {
-    "title": "The doctor, the patient and the smartwatch: What physicians think of the third voice at your appointment",
-    "url": "https://www.cnbc.com/make-it/2026/11/28/wearable-health-trackers-doctors.html",
-    "source": "CNBC",
-    "publishedAt": "2026-11-28T13:00:02.000Z",
-    "symbols": [],
-    "summary": "Many Americans use a smartwatch or fitness tracker to collect their health data, and doctors say the devices are increasingly becoming part of annual checkups."
-   },
-   {
-    "title": "3 Tech Stocks to Buy and Hold for 10 Years",
-    "url": "https://finnhub.io/api/news?id=53356c63e7fe0bc4a0bfbac63558cdf0df78ea73cd1e8ab3a62665eb33adbfe5",
+    "title": "Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.",
+    "url": "https://finnhub.io/api/news?id=c22eb59456a510b9b1b8d523ab23ba049b7362be30ec870a3910d01758826c0a",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T12:55:02.000Z",
+    "publishedAt": "2026-11-29T09:07:02.000Z",
     "symbols": [
-     "GOOGL"
+     "MU"
     ],
-    "summary": "Alphabet, Amazon, and Penguin Solutions are investments you can set and forget."
+    "summary": "My estimate for the memory chipmaker already assumes a slump before 2030."
    },
    {
-    "title": "Bad News for Anthropic: OpenAI Nearly Matches Claude Opus 5.5 at “Under a Fifth of the Cost,” per SemiAnalysis",
-    "url": "https://finnhub.io/api/news?id=8c08fe2915ddda9cfdf2334fe47c99301ebe1c5e863508f1298ccc5740556b8c",
+    "title": "Anthropic’s Run Rate Is “Plausibly Approaching $1T” by 2027’s End, per Leopold Aschenbrenner. The Stock Just Reclaimed Its IPO Price",
+    "url": "https://finnhub.io/api/news?id=f5709e5564288f3bc93ec86297f1bd42366b369e569b33107c70a7842039c9a3",
     "source": "Yahoo",
-    "publishedAt": "2026-11-28T12:05:26.000Z",
-    "symbols": [
-     "MSFT"
-    ],
-    "summary": "Key TakeawaysOn SemiAnalysis’s GDPx benchmark, OpenAI’s GPT-6. 2 Sol scored within half a point of Anthropic’s Claude Opus 5."
-   },
-   {
-    "title": "Amazon may owe you money. Some Arizonans need to act soon",
-    "url": "https://finnhub.io/api/news?id=2c642dc829ed62fc24108ad1dba9adb497541d51782348d0e037fa4012ae4fa9",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T12:03:14.000Z",
-    "symbols": [
-     "AMZN"
-    ],
-    "summary": "Amazon customers who have had problems with returns or refunds may be entitled to receive a portion of a $309.5 million class-action settlement."
-   },
-   {
-    "title": "The Dow Jones Just Had Its Best Week Since October 2022",
-    "url": "https://finnhub.io/api/news?id=c3eb66b0dac186335da85e7a0f568f17fa8961c41122edc9a055c048097a7757",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T12:02:32.000Z",
+    "publishedAt": "2026-11-29T09:05:20.000Z",
     "symbols": [
      "AVGO"
     ],
-    "summary": "One week after the Dow's worst stretch since 2020, a violent rebound has investors cheering. Thin holiday volume, a lingering November loss, and one last trading day on Monday could decide whether the bounce is real or a mirage."
+    "summary": "Key TakeawaysAnthropic jumped 11% on Nov. 27, back above its $83 IPO price, as AI stocks rallied and a letter from Leopold Aschenbrenner’s hedge fund made the rounds, putting its run rate at $420 billion to $1."
+   },
+   {
+    "title": "Feast After Famine",
+    "url": "https://finnhub.io/api/news?id=a08875c201db0c04eb315f5df1e98213082a6131f543bac64575a0aafe6a300c",
+    "source": "SeekingAlpha",
+    "publishedAt": "2026-11-29T09:00:00.000Z",
+    "symbols": [
+     "EQIX"
+    ],
+    "summary": "US stocks rebounded 5.3% this week after NVIDIA reinstated Jensen Huang as CEO, easing AI-trade fears; the Nasdaq 100 gained 6%."
+   },
+   {
+    "title": "Pakistan deploys troops in Saudi Arabia, army says - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNd3Z0bW5iUVByZVRfSHNfMU9MOEVWX09fU2w3akw1LV9fYWlib1ZGa21ka0pEbXlPcHdpSlFabS0tc1NYVUtoYUdObWRiYUJ3NjRueWpEVEV5SnBzZFNBT0lENzRTWWhrUHVkTVp0S3gyNmpjY3p2bTdMMGh6V0NrZGFNckZzSnpTNkVEQmR3OURaOFBQUTNWSVQ1TEx2QzlvMExJ?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T08:59:43.000Z",
+    "symbols": [],
+    "summary": "Pakistan deploys troops in Saudi Arabia, army says Reuters"
+   },
+   {
+    "title": "Myanmar military strikes kill dozens in Rakhine and Kayah states, residents say - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQRjlkX0JTWGVEOG80WjBPTnBfR2paWDluRWFjcWtuYjI3dnFjQlpjRFZEeHM4enZJNEM0a0V6STVLMlpTdV9wUXRPWnlLT1RxYXBLd3VsRXFlU2dVVGR4Z1FXVWdueXdvZUtFbEEtWGlqbFVYdEtVZ0Q1WkUxbjhqUGlrYmVIbmR5b1dDVmtkUXB6M2lZZmtwRGhBZWplcDR0VzJCbDhRdWVQY2dpZ1kzMjM1c04yMllVQzFIRmIzQkFKaGlB?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T08:21:50.000Z",
+    "symbols": [],
+    "summary": "Myanmar military strikes kill dozens in Rakhine and Kayah states, residents say Reuters"
+   },
+   {
+    "title": "3 Cybersecurity Stocks to Watch as Energy Infrastructure Threats Rise",
+    "url": "https://finnhub.io/api/news?id=60135f73dfe267460c72f894229e021b3de746eb1858a02986b9c564ec6a5fbd",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T08:08:47.000Z",
+    "symbols": [
+     "CRWD"
+    ],
+    "summary": "Energy security is back on the front page, with a harsh European winter risk, higher UK energy bills and a surge in cyberattacks on critical infrastructure all hitting at once. That mix puts fresh attention on companies working to secure the pipes, grids and control systems that keep the real econo…"
+   },
+   {
+    "title": "AMD Versus NVDA Stock: AMD Is Coming For Nvidia’s AI Crown In 2027, Says Beth Kindig — Analyst Sees Two Chipmakers Heading For A Showdown",
+    "url": "https://finnhub.io/api/news?id=f6229cbc64c0d9ea7760f823a8b830eb0eedb33513d3194a6516aeaac697165d",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T07:33:13.000Z",
+    "symbols": [
+     "AMD"
+    ],
+    "summary": "The analyst said in a recent note that 2027 could mark a turning point for both chipmakers as their next-generation GPU and CPU platforms prepare to ramp up."
+   },
+   {
+    "title": "Stanley Druckenmiller and 8 Other Big Funds Sold Equinix Last Quarter, While 8 Bought. Who’s Right?",
+    "url": "https://finnhub.io/api/news?id=2dae6c27be16e57d768dc932b8196abfdd6696df754f1938c8d7128f6ea493ee",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T06:34:39.000Z",
+    "symbols": [
+     "EQIX"
+    ],
+    "summary": "Key TakeawaysAmong 460 tracked big funds with 13Fs for the quarter ended Sept. 30, 8 bought Equinix and 9 sold, including Stanley Druckenmiller’s Duquesne Family Office."
+   },
+   {
+    "title": "Cathie Wood, George Soros and Another Famous Investor Own Advanced Micro Devices. Here’s Who Sold Recently",
+    "url": "https://finnhub.io/api/news?id=cdbea382706dc5805633c0c5fddd26d6f48c1b31ccd0bd0e8feaf99d90b606c9",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T06:07:39.000Z",
+    "symbols": [
+     "AMD"
+    ],
+    "summary": "Key TakeawaysCathie Wood’s ARK Invest cut its Advanced Micro Devices stake 52% in the third quarter, while David Tepper’s Appaloosa and Stanley Druckenmiller’s Duquesne Family Office sold all their shares. George Soros’ fund and Ken Fisher’s Fisher Investments still held AMD on Sept."
+   },
+   {
+    "title": "OpenAI Countersues Apple, Saying It Pushed Suppliers to Shun Its Jony Ive Devices. Here’s What’s at Stake",
+    "url": "https://finnhub.io/api/news?id=01767151954acc9779a2d83806643d675c59eb4a1be7d478a994c5b96f503b5c",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T04:12:40.000Z",
+    "symbols": [
+     "AVGO"
+    ],
+    "summary": "Key TakeawaysOpenAI filed counterclaims against Apple on Friday, Nov. 27, saying it pressured suppliers to shun OpenAI’s upcoming devices."
+   },
+   {
+    "title": "Nvidia “Cannot Survive in Its Current Form,” Warns Leopold Aschenbrenner. Rising Component Costs Are His Reason",
+    "url": "https://finnhub.io/api/news?id=5d5a70199d8b7933897dac63473374664ad95b878dc5bc404605d47c47ece10c",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T04:11:36.000Z",
+    "symbols": [
+     "MU"
+    ],
+    "summary": "Key TakeawaysLeopold Aschenbrenner’s latest fund letter argues that AI labs such as Anthropic will bid up component prices until NVIDIA can’t build chips profitably. Management has guided NVIDIA’s gross margin to a 71% to 72% bottom in the January quarter as memory prices climb, then a recovery to…"
+   },
+   {
+    "title": "Bernie Sanders Says AI Is 'Greatest Threat' to US Financial System, Urges Policymakers to 'Hit The Brakes'",
+    "url": "https://finnhub.io/api/news?id=63fe80e65850936081a7155a443682aba8c219c5f9e82631273e1a7efecbf0ea",
+    "source": "Benzinga",
+    "publishedAt": "2026-11-29T02:56:42.000Z",
+    "symbols": [
+     "META"
+    ],
+    "summary": "Sanders cited the Fed’s AI risk warning, calling AI a major threat to the financial system and urging policymakers to slow its expansion."
+   },
+   {
+    "title": "Brazil police arrest former Banco Master CEO, sources say - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQTGpuamo3SW5sUWdGT3lmMndWbDlaaDRTazVhbF9ZcGh3MUc4b0h2dnpqMWV3U0RySklGdkptQ25yRC1zcDhpT2V0UGxaQmU5SGd2SVc1T0FsWWZxUjZhNTZZMU04NXo5UVhLWi1YUkVkTTZIRUhya1VKcC1wOTJpb19RRlhPX3dfaXdySVJOdkt0aHlDcEhuWloxckZrLXdISDktVjN0WFZMamxNOGc?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-29T01:06:00.000Z",
+    "symbols": [],
+    "summary": "Brazil police arrest former Banco Master CEO, sources say Reuters"
+   },
+   {
+    "title": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+    "url": "https://finnhub.io/api/news?id=5a9804941f3d7c3d3eb1462b2ac12bd2f8731971ce904424906411955bd71205",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-29T00:57:02.000Z",
+    "symbols": [
+     "MU"
+    ],
+    "summary": "The quarter looks set to be strong. The forecast for the next one is where the questions are."
+   },
+   {
+    "title": "Iran used Starlink in attacks on US forces, Washington Post reports - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNSWhOWHdINlBUX094WDdOdUVpSTF6LXEyUW5aZGt6bUtSMktOUlBzZWZQWjU1RHFLc0llSDlIMlV0WWhseVN1bnExQlROaUtFTndaUTAzenN0cFRTM0tyNW56aC1sTFAtQm5hb0RzZFFlOXBpcjh5dnlrcXQ1cTlOa2pLcklEd0JJX0dSZVlUakRYR1FvRUREUjhLekVtUEZYX3JXZHVvVEJkMWhyeHJZUDhPM1ExVzg2NkZj?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T23:27:00.000Z",
+    "symbols": [],
+    "summary": "Iran used Starlink in attacks on US forces, Washington Post reports Reuters"
+   },
+   {
+    "title": "Kevin O'Leary Says Democrats Should Focus On AI, Data Centers Instead Of Fighting Trump: 'Follow The Money'",
+    "url": "https://finnhub.io/api/news?id=2e9e1da7eb99106a7d8369a2b8d2258aa40463365e4d644094e154e4c4e4c766",
+    "source": "Benzinga",
+    "publishedAt": "2026-11-28T23:13:13.000Z",
+    "symbols": [
+     "META"
+    ],
+    "summary": "Kevin O’Leary urged Democrats to prioritize AI and data center investments over political battles with Trump."
+   },
+   {
+    "title": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T22:43:55.000Z",
+    "symbols": [],
+    "summary": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites Reuters"
+   },
+   {
+    "title": "UN rapporteur Albanese arrives in Mexico after Costa Rica barred her entry - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNOEc2MTE4aHNhMGczT0FVRUtLLWRQYU5PMGJLeHJaRXM4c1B3emJqS0c5Y1VfQXlwZ2haOV92dl9sbEF3bTRRWXN4dWJjUkpOcUl2QXA4TXN6Vm01T0s1aTFYSVU2N05YZU1mZ0xSRjVTUkR2X2stYkFoY3F5bmd0NTNTemVRZFAxOHIwY1FVYWpsY21IMHpLdGd2UDFvS0FNVDdHaklDT3JSYWdzTkFhWURvNnpJdTh0T3lJTWxjOA?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T20:31:27.000Z",
+    "symbols": [],
+    "summary": "UN rapporteur Albanese arrives in Mexico after Costa Rica barred her entry Reuters"
+   },
+   {
+    "title": "Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock.",
+    "url": "https://finnhub.io/api/news?id=5a66dc75f6e92f5af88681fb84fb19b139cac542fa59ece75d55d33f19e5333e",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-28T19:55:40.000Z",
+    "symbols": [
+     "AVGO"
+    ],
+    "summary": "Huang is back at Nvidia, but his $500 billion AI financing plan hasn't funded a single deal, and making it work may mean taking on more risk."
+   },
+   {
+    "title": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOVlV3UUQ5MlRjNWZ3b0VrRGVEa05LYXA4NEtwUjMyMTZlZlVLdWZtZWpkdUViLWNvem9QZU5kN2JuNnhwWHhCNmVuRU1xcllPV2FqZGlhbVRwVHItZ1BsMkNZR25FMXFnVXFrR1hVS0hVLUw4c3lleFp1NlM4RU5lTHRoUldFVE4zbllNbmtadFhuOEJ0ZmwxR09ob3pmY0VOWWF0MTYzdTNFUDB0Ml9HSXhDUllEd0g2c0hr?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T19:34:42.000Z",
+    "symbols": [],
+    "summary": "Iran rial hits record low near 3 million per dollar as inflation, sanctions bite Reuters"
+   },
+   {
+    "title": "Iran urges Iraq to reject US interference in cross-border trade - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRE1NMHRUbmFQa3FDWHFrSEZ0X3N6cldaeS1XU0lJaHV4c2prYnZqaTJicnpxZkNHbHdXWXFjUG9GTkRFYjdjTG9ENTNuX253QUZRSXNFN3l0SjZUZlhLTm8xSmJIVWhSM1h0anhNcERKbllCalhvWkZYREpZQ0VrbjZybkpDTkpkSWtEQ3B2V0RHMDA3TjB6MmQtMnc1OFVhV1cyMHdpVzhwN3Blc2RYSg?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T19:33:26.000Z",
+    "symbols": [],
+    "summary": "Iran urges Iraq to reject US interference in cross-border trade Reuters"
+   },
+   {
+    "title": "Eight countries urge Palestinian Authority to hold elections by early 2027 - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQdW5WWDBYMTVYNE5hYUdseDZ5U09jbmFVd2JUMFhHbXdKeGpnR0RwMWNidG83MEg2dkpWc1p1T25nVzdDQnNCNUc2TGFsUlh3STB0dDJfdU1KU1M2MnhfQlpKMUhPVXZKQUVsWEoxRnJRUkVNRnRhSUJFTEU4Z01ET0ljWGFvb3JVVlFUcjJGVURaNW5TWkRhc2ZLTS1RNFY1OGMxXzVyWEI5NkJYaWQ5TnRlZUtYWUtXMUxlaWRFZ1lDUjlL?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T19:30:30.000Z",
+    "symbols": [],
+    "summary": "Eight countries urge Palestinian Authority to hold elections by early 2027 Reuters"
+   },
+   {
+    "title": "Turnout down sharply at largely peaceful marches across France - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNNHZ0cXB1X2pldzlTQS1zX3BkMkM0V1hheTcxSHd6dnhzOEdxMG9OQXlWREl5dXY5cjRGLWVqZUxzS0hZWkRRUFdOU0t0U3JGdmpFSy1sQWNhaVplcDhqZk5MYkhaTHlSSEI1NENYNVNDZm1rWVduR0dBcm1EcV9PMWNkSkZiZVFCYi1BcEFnSjJ1ZzZELWZXc085U2p0UjV6WWgw?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T18:50:53.000Z",
+    "symbols": [],
+    "summary": "Turnout down sharply at largely peaceful marches across France Reuters"
+   },
+   {
+    "title": "Indian police disperse protest outside Meta offices with water cannon - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPT1FMamFEdzdHVi1acTN1REVHV0NBNmwtTENMZm5rRmdPZHU5ekxQWDBldzZyVHdlRmVtMXEyY1RoWjRrWVRmQ3ZDTzRFeExQWVJ2WFZ4SEU2TDI5NWhrUTlmYXZHQTB3YVZtSlVOdzQ2Mko0VEdHZHlFa1JNYnlobG9EZTJpYUFabjhNd1M3V2lPOVNrSGF1RWxpOHVtR2QwT01TSmxycVQ4ZVFvM0ttVHVBQUt0ejJz?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T18:49:20.000Z",
+    "symbols": [],
+    "summary": "Indian police disperse protest outside Meta offices with water cannon Reuters"
+   },
+   {
+    "title": "2 Stocks to Buy in the AI Chip Stock Sell-Off and Hold for 5 Years",
+    "url": "https://finnhub.io/api/news?id=269aec1a5d24aaec2e7409023fd9df01b47434605ec5aa9acd90b57c31dbee8a",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-28T18:20:02.000Z",
+    "symbols": [
+     "AVGO"
+    ],
+    "summary": "The sell-off has dragged down two leaders with years of growth still ahead."
+   },
+   {
+    "title": "UK pensions department says cyberattack hit services, payments unaffected - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYWlNYkdOM3dDWG9jLXJ2ZmI2LUZKSXBnQkUwWklmQzVhQzVNZVVicnBnbFNhMHQ0UHB6M2VodzFoOXpzWklDbGQxT2lJWXhhSzRHMEdDN0xkcHZhNG92OVI0NU9ncUtEMjhRUW9aa2xKSTczYlpKZnBoa3d1YXZQNTZmMm1fQUc5Y3BLOXNqLWtSRXVhWm5JcUhRTmQ4bjItWnc1MVNzTG5LcDJw?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T17:22:34.000Z",
+    "symbols": [],
+    "summary": "UK pensions department says cyberattack hit services, payments unaffected Reuters"
+   },
+   {
+    "title": "At risk of losing power, Netanyahu makes unity appeal to rival Eisenkot - Reuters",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNNldPM3Z2QVFKbkFuXzFyT29KandURVRPMzFEYXkyWkRaNWxXRTlXRGpsOTBsc3JOTXQ3WWtIcnhBSHM4bkRUVHBfMWFzVERwQUFBWHZ4MWFrME5IekZtMWpndXZZTERLYmc3NDY3LUx0Njh6Q3oyTHZRS0RTMUpLc0dyQm9DQUZfZG4yU0RVdkhuLTloeXpoODZqdXNWc0tMRTFMdlZLdzNTa2FZSktpd2RsbFJxZWJnWnR6Z3ZHbzZZRmc?oc=5",
+    "source": "Reuters",
+    "publishedAt": "2026-11-28T17:21:00.000Z",
+    "symbols": [],
+    "summary": "At risk of losing power, Netanyahu makes unity appeal to rival Eisenkot Reuters"
+   },
+   {
+    "title": "Does Retailer Deals Change The Bull Case For Meta (META)?",
+    "url": "https://finnhub.io/api/news?id=f9970cb43cb8988a80cf76bf9ae7ae626d846b948dc265ec49cfe455c6769d23",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-28T17:09:36.000Z",
+    "symbols": [
+     "META"
+    ],
+    "summary": "JD Sports Fashion plc recently announced a partnership with Meta Platforms to plug its Muse AI shopping agent into JD’s UK ecommerce, letting users discover, compare and buy products directly through Muse’s personalised assistants. The rollout of Muse across partners like JD Sports, Walmart and pot…"
+   },
+   {
+    "title": "Benzinga Bulls and Bears: Nvidia, Dell, Micron",
+    "url": "https://finnhub.io/api/news?id=d2e3c75c3d55acb32809b89fc967c38baffde92caf2b07f58ce7cd3d155bd215",
+    "source": "Benzinga",
+    "publishedAt": "2026-11-28T16:03:03.000Z",
+    "symbols": [
+     "PANW"
+    ],
+    "summary": "Benzinga examined the prospects for many investors’ favorite stocks over the last week — here’s a look at some of our top stories. U.S. stocks rebounded for the week despite sharp swings in technology shares and"
+   },
+   {
+    "title": "Consumer Tech (Nov 23-27): Palantir Wins Polish Defense Deal, Nvidia Faces China Curbs & More",
+    "url": "https://finnhub.io/api/news?id=d9b5b0d6785e07ee76583c3c3413e65a596f58ce11b3cf7b29d3ac3672da2424",
+    "source": "Benzinga",
+    "publishedAt": "2026-11-28T15:53:11.000Z",
+    "symbols": [
+     "CRWD"
+    ],
+    "summary": "SpaceX faces scrutiny over Mexican airspace, while Nvidia, ASML and TSMC navigate escalating U.S. trade restrictions, geopolitical tensions and policy uncertainty."
+   },
+   {
+    "title": "MarketBeat Week in Review - Nov. 23 - Nov. 27",
+    "url": "https://finnhub.io/api/news?id=b43595c1a3f1de460b9f046dc08c2466c4ca168e1d76af2428036ac725d76708",
+    "source": "Yahoo",
+    "publishedAt": "2026-11-28T12:00:00.000Z",
+    "symbols": [
+     "CRWD"
+    ],
+    "summary": "A volatile holiday week saw the Dow top 50,000 and AI stocks swing sharply, as MarketBeat recaps its top stories on earnings, dividends, M&A deals, and analyst calls across multiple sectors."
    },
    {
     "title": "3 Firms Downgraded Zscaler in Two Days. Is There Any Upside Left?",
@@ -54332,143 +54624,11 @@
     "summary": "Key TakeawaysB. Riley, Daiwa and Macquarie cut Zscaler to Neutral after CrowdStrike agreed to buy it in an all-stock deal valued at about $43."
    },
    {
-    "title": "SemiAnalysis’s Dylan Patel Thinks Anthropic Could “Beat the $300 Billion” Run Rate by 2027’s End. Here’s What That’s Worth",
-    "url": "https://finnhub.io/api/news?id=2c27d8218e9bd49ce663fa9a69849db7a4d8428e979d7a5af06a25c09c6e558a",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T11:21:09.000Z",
-    "symbols": [
-     "AVGO"
-    ],
-    "summary": "Key TakeawaysSemiAnalysis’s Dylan Patel thinks Anthropic could top a $300 billion revenue run rate by the end of 2027. At $91."
-   },
-   {
-    "title": "CoreWeave Can Borrow at About 7% Against Meta’s Contract. Its Unsecured Bonds Yield Nearly 18%",
-    "url": "https://finnhub.io/api/news?id=0c2b7d0e74bc43684aeaa2848b4b5303f64ecdcb7b146c0d181e5191284cb245",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T11:19:11.000Z",
-    "symbols": [
-     "META"
-    ],
-    "summary": "Key TakeawaysCoreWeave’s banks are reportedly getting ready to sell a $4. 5 billion loan secured by the GPUs for its Meta contract, with early pricing talk of 7% to 7."
-   },
-   {
-    "title": "The Best 3 Dividend-Raising Stocks to Own Until 2030",
-    "url": "https://finnhub.io/api/news?id=f1b3b0c2415bb61734b91b59654ab1c00861f2a86fc292825d85e5daaeb4145b",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T11:12:02.000Z",
-    "symbols": [
-     "AVGO"
-    ],
-    "summary": "Two of these dividend raisers sit well below their records. The one near a record spends the largest share of its cash on its payout."
-   },
-   {
-    "title": "Salesforce, Marvell To Headline Earnings Next Week",
-    "url": "https://finnhub.io/api/news?id=e6ae31c03f78de5ab79498215c628db7e3b4e609ef91455e2b912a9083551390",
-    "source": "SeekingAlpha",
-    "publishedAt": "2026-11-28T11:00:00.000Z",
-    "symbols": [
-     "MU"
-    ],
-    "summary": "The U.S. economic calendar has November payrolls and unemployment data due Friday, plus ISM reports and earnings from Salesforce, Marvell, and Rubrik."
-   },
-   {
-    "title": "Elon Musk, In An X Post Saturday, Said \"Not Sure Who Will Buy More, But Google Has Expressed Interest In Renting More Compute From Us\"",
-    "url": "https://finnhub.io/api/news?id=f8eafa63f587c984d4afbf0d25d9998a17f57867f99b278e7688c5bd2b069459",
-    "source": "Benzinga",
-    "publishedAt": "2026-11-28T09:34:17.000Z",
-    "symbols": [
-     "GOOGL"
-    ],
-    "summary": "https://x.com/elonmusk/status/2126569877221621795?s=20"
-   },
-   {
-    "title": "How Is Broadcom’s Stock Performance Compared to Other Semiconductor Stocks?",
-    "url": "https://finnhub.io/api/news?id=c8b95ff3e32ae9f32088d0819b41895574a8f009a3eebb2af1371350139d79a3",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T09:26:10.000Z",
-    "symbols": [
-     "AVGO"
-    ],
-    "summary": "Broadcom stock has lagged behind other semiconductor stocks over the past year, but analysts are still bullish about its prospects."
-   },
-   {
-    "title": "Micron: Wall Street Is Calling The Peak Too Early",
-    "url": "https://finnhub.io/api/news?id=d180041ae78505fff56065ae030a14315f4e841c5e366aefd93b260a558f7fd7",
-    "source": "SeekingAlpha",
-    "publishedAt": "2026-11-28T09:00:00.000Z",
-    "symbols": [
-     "MU"
-    ],
-    "summary": "Micron (MU) stock is a strong buy, as the $800 base-case target implies 23% upside, as over 75% of FY2027 shipments are committed, bolstering earnings."
-   },
-   {
-    "title": "Explosion reported at school in Afghanistan, official says - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcVRKa09nUTkyZHR6Tnp6aTFwNzFYOHd0WGRtWjFEU2Z4RmFvRzVETWJwbEF4WHROdnpCVU9NMVBYYUJtbVU5NzVqNEVkaEVhNUtmMHFrbFE0cW5OQmdXYkpiV0JvbGoteXRYamR6Mjl0clR1cmp2elB5LU9IOUFjZzcwSXFjTXVxcy1XbmJHdGQwbjZMREhfNzRwS29Jck8zbURsQkdoTXMtZw?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-28T08:05:25.000Z",
-    "symbols": [],
-    "summary": "Explosion reported at school in Afghanistan, official says Reuters"
-   },
-   {
     "title": "Boris Vujčić: Interview with Kurier",
     "url": "https://www.ecb.europa.eu//press/inter/date/2026/html/ecb.in261128~10e11f78f1.en.html",
     "source": "BCE",
     "publishedAt": "2026-11-28T08:00:00.000Z",
     "symbols": []
-   },
-   {
-    "title": "Iran's flogging of singer was warning from anxious hardliners, insiders say - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPdHEwNVJXaUs1bXFUR0FoQUQ2TTJWNThDakwyUkMxZk41VlYwYUthWVdNck1vT3pIY1BZdjQ4S3RIOFZuUlRjRUZoRUxxTmRaOVI1ZjU2RURfVzJMSGo0RVpnZ29XTmlXeV9zbExvOWMwdEZ6a0ozQzBZNkhsQWpsamFrTnlLMUgwTnpHd2htUTdrRUw3a0F5V1lTUDI2dDRTbjQ1UjBObzdKUm50N2hfTHNzVE1hSDNGMng0?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-28T07:14:00.000Z",
-    "symbols": [],
-    "summary": "Iran's flogging of singer was warning from anxious hardliners, insiders say Reuters"
-   },
-   {
-    "title": "Micron Trades at “Two and a Half Times EBITDA.” Its Buyback Window Opens December 9",
-    "url": "https://finnhub.io/api/news?id=7afee53d257de429214831e0fd24e413daf58e83996e8440cb7e295d29efdb10",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T06:33:25.000Z",
-    "symbols": [
-     "MU"
-    ],
-    "summary": "Key TakeawaysMicron trades at about 3. 7x forward earnings and can start buying back up to $35."
-   },
-   {
-    "title": "AXT Inc. (AXTI) Joins the Market’s Biggest Winners",
-    "url": "https://finnhub.io/api/news?id=c1f62b05c7b645f080ca71062c8348b6f34c8486b793a6ec4afe8860a49eaa77",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T06:23:50.000Z",
-    "symbols": [
-     "META"
-    ],
-    "summary": "AXT Inc. (NASDAQ:AXTI) is one of the 10 Stocks Outshining Wall Street’s Biggest Winners. AXT soared by 13.73 percent on Friday to finish at $36.37 as investor funds poured back into technology stocks amid renewed optimism for AI. The stock rallied alongside the broader market, with the tech-heavy N…"
-   },
-   {
-    "title": "US military repelled drones at UK airbase this month, FT reports - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPLVBLa19DdUlDcGg5RVY2bjFfYS1QYXJRQmE0Z1ZfNm02WmI5RnBhcEhKSGdRR01XdUJhandJSzQ0SEF5bWRlZlBUbUJPbVJLbjROSUozYnJseGhLekl6bEhTTU5tbEVQMWtCU3Z1YzJiTTZNcnBrdVNYQ3ZudHpLVFREbWhkcUNWSVQ0bHdCVUF5RU0?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-28T05:18:00.000Z",
-    "symbols": [],
-    "summary": "US military repelled drones at UK airbase this month, FT reports Reuters"
-   },
-   {
-    "title": "Jim Cramer's says another chip stock down 56% is \"comically cheap\"",
-    "url": "https://finnhub.io/api/news?id=ca0040e8e15f845831fda0e899e3bfbe47713a1a9eca387757c73f1736c4ab47",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-28T03:33:00.000Z",
-    "symbols": [
-     "MU"
-    ],
-    "summary": "Cramer sees an unusually attractive valuation in the memory chipmaker as investors weigh its growth prospects."
-   },
-   {
-    "title": "Son of Hamas chief survives Israeli strike, Hamas says - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQQXhxUTlzbVROVWJBME9JOGtIQnZUczNMMXdBTUV0QlByWWRCWThyeXlfcDA0T2MyaHlVbFlFSW0wbkpjbGd1WXVjQkZQaDNuZFM1VFkxaU9fN2lXUGtwa0xmQ0xHZHVaYko0M3FfVmdmd0l1LUpJOVhrNF9vTzk2OUJ0bVB4MU9JNnFCWFdESncyd0NBbHJodGpyUlRLNXRRRjhDYXJTRQ?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T23:26:36.000Z",
-    "symbols": [],
-    "summary": "Son of Hamas chief survives Israeli strike, Hamas says Reuters"
    },
    {
     "title": "Your Palo Alto Networks Thesis Has One Loose End",
@@ -54481,14 +54641,6 @@
     "summary": "Today's big story: Anthropic Broke Its $83 IPO Price. What Did Facebook Do Next."
    },
    {
-    "title": "US disables ship trying to leave Iran, as Tehran vows to confront blockade - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPbzhtZElCdnJJN0hCYkdsQ1lTWHc5UDRtNGE4cF9sWE14dlpacmk2blU5cXJMTHp0MGNaMElaQzdSem91dXNpNVRtd1k4ekZza09jVEpubTh3cjlpbE9CNWdMSU1seV9vNDFEeGQ1aDZBY1J1R0JoNVdlcjJaQnlWcU5Ib3ZISHVmNHA4eklQclI2WDIzR0VtNVp0NEJjaDZfcTlKNHRNbW54bGF2TExrR1NaSFJvLUxRcnc?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T20:06:57.000Z",
-    "symbols": [],
-    "summary": "US disables ship trying to leave Iran, as Tehran vows to confront blockade Reuters"
-   },
-   {
     "title": "5 Stocks That Should Double in 3 Years",
     "url": "https://finnhub.io/api/news?id=f1620a6557353ba4390300bbbfe8bbba66956fb3369bc5067c15549fb26e93f8",
     "source": "Yahoo",
@@ -54499,42 +54651,6 @@
     "summary": "A stock can nearly double in three years without tapping into huge market hype. If investors are still willing to pay a similar price for each dollar of profit at the end, the business can deliver nearly the entire return through earnings growth. That route sounds simple enough until the sources of…"
    },
    {
-    "title": "Jensen Huang's return did little to ease AI jitters. We used the weakness to buy",
-    "url": "https://www.cnbc.com/investingclub/2026/11/27/jensen-huangs-return-did-little-to-ease-ai-jitters-we-bought-on-weakness.html",
-    "source": "CNBC",
-    "publishedAt": "2026-11-27T18:46:20.000Z",
-    "symbols": [],
-    "summary": "Jensen Huang's return sparked a fleeting AI rally, but persistent market volatility gave us another opportunity to put cash to work."
-   },
-   {
-    "title": "Investing.com’s stocks of the week",
-    "url": "https://finnhub.io/api/news?id=d32b7026cacbeba80b130021bd0767a2cd7ff60aa9e1cae5e163eb62e400e93b",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-27T18:29:10.000Z",
-    "symbols": [
-     "CRWD"
-    ],
-    "summary": "Investing.com -- A U-turn in the Nvidia saga and a blockbuster cybersecurity deal drove a volatile but holiday-shortened week, with the S&P 500 on course for a strong weekly gain."
-   },
-   {
-    "title": "Kenyan starvation cult leader guilty of manslaughter for 123 deaths in latest conviction - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQM0xwNFVEWnAyNUxEdzNWcUR2X2tPbDZtLTZyTUNKMFY0VlpIaHFMV2ZuT2ZfeEJCcHpjQk9JU1dyeEpRZDZQSnJIbWRGWEZqZEJfQnZyYmNadGJneDNhUnVoUVFYOC1PZXVydXFQOFVvdFVDTjN4QjhhRU5WbTdEZzZCTkFfd2ZtdmZTVWw0YWhhYTFLU05iZUpNMFR3dk9uUXZnLTQxUUxrYW1rM1RBZDBwYk9FWFJscWF2MS1CN2xjY3FYWHc?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T18:26:56.000Z",
-    "symbols": [],
-    "summary": "Kenyan starvation cult leader guilty of manslaughter for 123 deaths in latest conviction Reuters"
-   },
-   {
-    "title": "CrowdStrike Stocks Climb 1.86% as $43.9 Billion Zscaler Deal Value Slips",
-    "url": "https://finnhub.io/api/news?id=8eaf963ed2a676ac8026fe2404ad7df39b8c4db24892ab00bb5dcee8929861c7",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-27T18:03:26.000Z",
-    "symbols": [
-     "CRWD"
-    ],
-    "summary": "The all-stock offer now implies about $242 per Zscaler share, down from $260.41 at signing, as CrowdStrike's own shares trade lower."
-   },
-   {
     "title": "Palo Alto Networks hit with fraud claims after blowout quarter",
     "url": "https://finnhub.io/api/news?id=efc7ab3feaeb692049e477f717443d639af49c89e633e176c2f3225ee554a587",
     "source": "Yahoo",
@@ -54543,48 +54659,6 @@
      "PANW"
     ],
     "summary": "A former Palo Alto Networks insider says the timing of certain deals was no accident. The company calls his claims meritless and plans to fight."
-   },
-   {
-    "title": "Palantir Raised Its 2026 Growth Outlook to 91%. Could the Stock Have More Room to Run?",
-    "url": "https://finnhub.io/api/news?id=b6fc544dd60fd5b0a7d7ad749c53b5d8215a032fbff490bb9b05fa05e1968222",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-27T17:33:36.000Z",
-    "symbols": [
-     "CRWD"
-    ],
-    "summary": "Palantir just posted the fastest growth of its public life, yet the stock sank more than 20% in a month. A hidden weak spot in its bookings may explain why Wall Street is split on what comes next."
-   },
-   {
-    "title": "Britain's FTSE 100 posts biggest weekly gain in eight months as miners, banks rally - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNSFRCSGhuNWlueUFObDgwZDBGenpUODhVdkhrQWtra2lxOWdNVldJZXNLVnRQNldMVTdaTmtRNUNjM3hndjJRYmtUNXE5c2p1TmMyaVVZY1M1a2dSX1Bfbm00ck8zamF0SkVUc0p2ZkM0Z0pfVVIyU0VzeU5vYklZRkxDUnBxZ3cwbktSQmROQVVacnlWekpNY3hLS2IyampaZEJPMFJ0X2dIQQ?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T17:16:14.000Z",
-    "symbols": [],
-    "summary": "Britain's FTSE 100 posts biggest weekly gain in eight months as miners, banks rally Reuters"
-   },
-   {
-    "title": "Mexico files complaint with US over DEA tip line on alleged traffickers, official corruption - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOd2lSdWtGZDVPZzFmZWxiRm9aZ2ZkcDhYV2lDUHRfRjhpcVpyNk80a2JRSUdhUXBMT0MyUUFZUDFpUi1LRzVDLTBrTTZaYjhyeDh6OVNmSUhKWlZNdUhQZmZ1U2NBcWhoSE1VSFNRMTRlR2VHa1Zwbm9jcDJPdzRMMEJSSFdsaXVfOGZwRjkxOFp6d1YxdXlJZUdza3oyM21fMnQtTE1SZ01xS094NS1TY1pRRXFmMFE1b1VoN2c5cWI4dw?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T16:48:09.000Z",
-    "symbols": [],
-    "summary": "Mexico files complaint with US over DEA tip line on alleged traffickers, official corruption Reuters"
-   },
-   {
-    "title": "Fourteen found dead on migrant boat off Spain's Canary Islands - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOFg3b1hQNEFySWI3WEZRY21RRGFIQndWTWhVZkdpYUlVczFmR2hiSnZaemxZTzFqYU1uSThFbEVMSkgyVFR1SXE3UEpBd09jOWNzcW9IaXl0TXZIS3k2VXlEUDBVcEJjc25UOHBEXzhJcFBCX2YtdXpqLVVMN1lmVFliYWJ0QnY0YUhOOWJGblFRaXlmbFFpMUZ0aWdvRHRWQ0E4RFd3?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T16:08:00.000Z",
-    "symbols": [],
-    "summary": "Fourteen found dead on migrant boat off Spain's Canary Islands Reuters"
-   },
-   {
-    "title": "'The Traitors' ended with a $246,300 prize—here's who won and what they told us about spending it",
-    "url": "https://www.cnbc.com/make-it/2026/11/27/the-traitors-ends-with-246300-prize-heres-how-much-goes-to-taxes.html",
-    "source": "CNBC",
-    "publishedAt": "2026-11-27T15:49:29.000Z",
-    "symbols": [],
-    "summary": "Winning prize money can come with some big financial decisions, including how much to set aside for taxes."
    },
    {
     "title": "Why Is Equinix (EQIX) Down 5.6% Since Last Earnings Report?",
@@ -54607,79 +54681,11 @@
     "summary": "Palo Alto Networks has delivered strong multi year gains for shareholders, and the recent share price around US$356 raises a simple question for anyone looking at the stock today: Are the cash flows that the business is expected to generate enough to support that kind of valuation? Over the past 5…"
    },
    {
-    "title": "Chip stocks lead a Black Friday rally, but Nvidia misses out: AlphaCheck",
-    "url": "https://finnhub.io/api/news?id=00f041207782412a959d2841b9a6467797afedac8c7e0e93fcaf0c44c8659a0c",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-27T14:57:27.000Z",
-    "symbols": [
-     "PANW"
-    ],
-    "summary": "Stocks rose on Friday as the AI trade rebounded amid a low-volume trading day."
-   },
-   {
-    "title": "Content Filtering Market Report 2026: Global Forecast to 2030 | Capitalize on AI and Zero Trust as Cisco, Palo Alto Networks, Fortinet, and Zscaler Drive 12.2% CAGR",
-    "url": "https://finnhub.io/api/news?id=4ca5a1cc0611308b212edcb009e96cd8927f6f344d9381bb4dde689d9c300d6e",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-27T14:33:00.000Z",
-    "symbols": [
-     "PANW"
-    ],
-    "summary": "Leading players: Alphabet, Microsoft, Accenture, Cisco and Palo Alto Networks. Profiles cover content-filtering offerings, innovations, acquisitions, security capabilities and reach.Dublin, Nov. 27, 2026 (GLOBE NEWSWIRE) -- \"Content Filtering Market Report 2026\" has been added to ResearchAndMarkets…"
-   },
-   {
-    "title": "Top 10 things to watch in the stock market on Black Friday",
-    "url": "https://www.cnbc.com/investingclub/2026/11/27/top-10-things-to-watch-in-the-stock-market-on-black-friday.html",
-    "source": "CNBC",
-    "publishedAt": "2026-11-27T14:28:36.000Z",
-    "symbols": [],
-    "summary": "Stocks are on pace for a record Black Friday as Anthropic tries to regain its IPO price."
-   },
-   {
     "title": "Decisions taken by the Governing Council of the ECB (in addition to decisions setting interest rates)",
     "url": "https://www.ecb.europa.eu//press/govcdec/otherdec/2026/html/ecb.gc261127~13ecadc0f2.en.html",
     "source": "BCE",
     "publishedAt": "2026-11-27T14:00:00.000Z",
     "symbols": []
-   },
-   {
-    "title": "Czech lower house approves windfall tax on refineries, will hit Orlen - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOUZlQzhOdlJaT2pkWWdHWm9wbFE3UVFYOURGS3Q5R2NpTEZyMmRLY3cxZHRSa3pwNHVSWXlTTkYweDZ5V1NMcDNqNHhjZkZ6MjNVbHJIREpBdkhna2hOUTZVNFZ6SDJOdmNxR1RscDhaNURwZFpvc0dqeF94eUxFeWV3TWF3R05OM1RjeFpIbXFZWmhYdF8wVTNtbC1oVEV2cjY5UA?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T13:37:42.000Z",
-    "symbols": [],
-    "summary": "Czech lower house approves windfall tax on refineries, will hit Orlen Reuters"
-   },
-   {
-    "title": "Airline Norse Atlantic's Norwegian operating unit declares bankruptcy - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOZjF6SXBzRmpCeHczaU9VZnNGczNjcWtlMXNCMUFrTUxfbUViN3cxUXpPbFU0YVRTQzU0aEY5MGdLY1hnU2I1R21jd2tYNnIyLVVLeEtoSEY2WjZKNTE0QkdLWWFzcmkySGFYUWE4Vmh3OVpzLWJ3V25LX18zSUJ4TS1TcExrVFFoUUVvOS13NmF1dUZJWVo1S2hLRlZaNmMzTWh1dDFsTHpXUzlzN2lWQ01sc1VVR0hOUzlZSTJ3?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T13:37:31.000Z",
-    "symbols": [],
-    "summary": "Airline Norse Atlantic's Norwegian operating unit declares bankruptcy Reuters"
-   },
-   {
-    "title": "India's Adani Group targets capex of nearly $24 billion in FY27, CFO Singh says - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPOHlTQnpYYzNEZjVsMG9Yb3ViN2hTZEFtNmh0M1cwSktEaTRRdUpJY0owNkZoN1VZeUY0WUdGLUU0dXRCRnJ6NzExTHk3MEpRbUhKQ0Z1QkdocDVYUnowY0JFMFZ3VzZJLUVzSUlYUjMtaGNPelNYVVdvV2xKVFExNG10NXRJbHRKaWpBUVNGRm1fekVseXVqXzlsRUNoZkZqU2hQTGNwQXlEZFJCMHFiSm51MzAtZnZ0c2c?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T13:25:37.000Z",
-    "symbols": [],
-    "summary": "India's Adani Group targets capex of nearly $24 billion in FY27, CFO Singh says Reuters"
-   },
-   {
-    "title": "Trump backs Iraqi leader's efforts to assert more state authority - Reuters",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdE9aRmVNN0dTb3V4aExjamVrY0F0X3hVb3g5ZWZZY1B1bVNzb2wwQkFXdi1ka3d2RFk1M1FDVGdUSXkwLTlRU3p0Q0RsRHM4cUsxcm5JOVFUN1U5bF9hYWtBVzZRYmhSVHEyaW8tZExhLVhfZmhZWHRXZzRTTXlONm9wTjRwNkxfY2MxVjZUUExpTGdqMU1jSDVxNXRNclIxa1hsRXcxTzhycGcxbW9vRDV0czJ4dw?oc=5",
-    "source": "Reuters",
-    "publishedAt": "2026-11-27T13:11:44.000Z",
-    "symbols": [],
-    "summary": "Trump backs Iraqi leader's efforts to assert more state authority Reuters"
-   },
-   {
-    "title": "It’s not just you: Durable goods are getting less reliable, from sputtering cars to glitching smart TVs",
-    "url": "https://www.cnbc.com/make-it/2026/11/27/durable-goods-reliability-cars-appliances-tvs.html",
-    "source": "CNBC",
-    "publishedAt": "2026-11-27T13:05:02.000Z",
-    "symbols": [],
-    "summary": "A wide swath of consumer products are becoming less reliable and durable, even as their prices rise, research shows."
    },
    {
     "title": "ECB Consumer Expectations Survey results – October 2026",
@@ -54707,26 +54713,6 @@
      "EQIX"
     ],
     "summary": "Equinix (NasdaqGS:EQIX) is highlighted as a key beneficiary in a global data centre market forecast to reach $284.27b by 2035. The projection ties expected industry expansion to rising AI workloads and broader cloud computing adoption through 2035. Analysts point to Equinix's role in supporting hig…"
-   },
-   {
-    "title": "How Investors May Respond To Equinix (EQIX) Raised Guidance",
-    "url": "https://finnhub.io/api/news?id=8d1f2489b4507acde473d4227e0c57be0aa146525b7b16eb84a51164d176f313",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-26T14:18:02.000Z",
-    "symbols": [
-     "EQIX"
-    ],
-    "summary": "Equinix reported strong Q3 2026 fundamentals, with revenue up 11% year over year, adjusted EBITDA up 15%, and full year guidance raised for the third consecutive quarter as demand for specialized data center capacity and pricing power remained firm. The firm is leaning into tight supply and robust…"
-   },
-   {
-    "title": "Equinix (EQIX) Could Be 42% Undervalued On Conflicting Fair Value Views",
-    "url": "https://finnhub.io/api/news?id=2247f5e96eb951bb1180ef666b88d7a1f4a77eacd06afee02f5e73603503bc1e",
-    "source": "Yahoo",
-    "publishedAt": "2026-11-26T13:08:14.000Z",
-    "symbols": [
-     "EQIX"
-    ],
-    "summary": "ETF flows around Equinix (EQIX) changed direction on November 24 when the Invesco S&P 500 Low Volatility ETF exited its position, selling 62,859 shares worth about US$61.8 million. Equinix shares have cooled off in the short term, with the price down 5.6% over the past week and 9.1% over 90 days. H…"
    },
    {
     "title": "Meeting of 28-29 October 2026",
@@ -54802,205 +54788,222 @@
     "source": "BCE",
     "publishedAt": "2026-11-23T10:00:00.000Z",
     "symbols": []
+   },
+   {
+    "title": "Federal Reserve announces College Fed Challenge winners",
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/other20261120b.htm",
+    "source": "Réserve fédérale",
+    "publishedAt": "2026-11-20T21:15:00.000Z",
+    "symbols": [],
+    "summary": "Federal Reserve announces College Fed Challenge winners"
    }
   ],
   "source": "Réserve fédérale, BCE, Finnhub",
-  "fetchedAt": "2026-11-28T17:02:45.636Z",
+  "fetchedAt": "2026-11-29T15:03:21.870Z",
   "status": "ok"
  },
  "brief": {
   "data": {
-   "generatedAt": "2026-11-28T17:02:45.636Z",
+   "generatedAt": "2026-11-29T15:03:21.870Z",
    "model": "claude-sonnet-5-5",
-   "newsHash": "bd8b57b1",
+   "newsHash": "66c0bc02",
    "bullets": [
     {
-     "text": "Les actions américaines ont fortement rebondi : le S&P 500 gagne 1,6 % à 7 297 points et le Dow Jones signe sa meilleure semaine depuis octobre 2022, après sa pire séquence depuis 2020. Les volumes étaient minces (jour férié) et le VIX, indice de la peur, reste élevé à 23,8 : le rebond reste fragile.",
+     "text": "Les actions américaines ont rebondi d'environ 5,3 % sur la semaine (Nasdaq 100 : +6 %), après la réintégration de Jensen Huang comme PDG de Nvidia, qui a apaisé les craintes autour des valeurs d'IA. Malgré ce rebond, le S&P 500 reste sous sa moyenne 6 mois et la peur reste élevée (indice Fear & Greed à 25/100).",
      "links": [
       {
-       "title": "The Dow Jones Just Had Its Best Week Since October 2022",
-       "url": "https://finnhub.io/api/news?id=c3eb66b0dac186335da85e7a0f568f17fa8961c41122edc9a055c048097a7757"
+       "title": "Feast After Famine",
+       "url": "https://finnhub.io/api/news?id=a08875c201db0c04eb315f5df1e98213082a6131f543bac64575a0aafe6a300c"
       },
       {
-       "title": "Chip stocks lead a Black Friday rally, but Nvidia misses out: AlphaCheck",
-       "url": "https://finnhub.io/api/news?id=00f041207782412a959d2841b9a6467797afedac8c7e0e93fcaf0c44c8659a0c"
+       "title": "Dow Jones Futures Due After Big Market Rally; Nvidia CEO Jensen Huang Heads To Congress",
+       "url": "https://finnhub.io/api/news?id=ba72457d916e3750ca75d930e51c9411a421a07bd9a5d2ec2b3183b2fc613f3e"
       },
       {
-       "title": "Investing.com’s stocks of the week",
-       "url": "https://finnhub.io/api/news?id=d32b7026cacbeba80b130021bd0767a2cd7ff60aa9e1cae5e163eb62e400e93b"
+       "title": "Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock.",
+       "url": "https://finnhub.io/api/news?id=5a66dc75f6e92f5af88681fb84fb19b139cac542fa59ece75d55d33f19e5333e"
       }
      ]
     },
     {
-     "text": "Les semi-conducteurs ont mené la hausse du Black Friday avec le retour de l'optimisme sur l'IA, mais Nvidia est resté à l'écart. Le retour de Jensen Huang à la tête de Nvidia, onze jours après sa démission, n'a que brièvement calmé les inquiétudes. Cela compte pour les ETF semi-conducteurs, encore très loin de leurs plus hauts.",
+     "text": "Plusieurs analyses relancent le débat sur une bulle de l'IA : Barron's la compare à celle des années 2000, et Steve Eisman estime que 70 % des revenus d'IA de Microsoft, Amazon et Alphabet viennent de deux clients, Anthropic et OpenAI. Cela signifie que la croissance des géants du cloud dépend de la capacité de ces deux sociétés à continuer à lever des fonds.",
      "links": [
       {
-       "title": "Chip stocks lead a Black Friday rally, but Nvidia misses out: AlphaCheck",
-       "url": "https://finnhub.io/api/news?id=00f041207782412a959d2841b9a6467797afedac8c7e0e93fcaf0c44c8659a0c"
+       "title": "Barron’s Jack Hough Says the AI Boom Has a Playbook: the Dot-Com Bubble",
+       "url": "https://finnhub.io/api/news?id=207d5b7fcce2f6b0cbb69a8b2acf6dd18a1a1f393be0a6baabea98a5e04f4673"
       },
       {
-       "title": "Jensen Huang’s reported affairs rattled Nvidia, echoing scandals that hit Bill Gates and Jeff Bezos",
-       "url": "https://finnhub.io/api/news?id=359a48dc000daa63d028a5c933d761b46373606887d745d5ea4b7ff90261d790"
-      },
-      {
-       "title": "Jensen Huang's return did little to ease AI jitters. We used the weakness to buy",
-       "url": "https://www.cnbc.com/investingclub/2026/11/27/jensen-huangs-return-did-little-to-ease-ai-jitters-we-bought-on-weakness.html"
+       "title": "Big Short’s Steve Eisman: 70% of Microsoft, Amazon and Google’s AI Revenue Is From “Just Anthropic and OpenAI”",
+       "url": "https://finnhub.io/api/news?id=a0f6d7dbb3db8b906a8b41093fe77cbd982f0c5f55212c705bc05171fa1e117b"
       }
      ]
     },
     {
-     "text": "Michael Burry, connu pour avoir parié contre la crise de 2008, a clôturé ses options de vente (paris à la baisse) sur le Nasdaq 100 et se dit presque entièrement acheteur. C'est un signal de sentiment, pas une preuve que la baisse est terminée.",
+     "text": "Nvidia fait face à des doutes sur ses marges et son avance logicielle : un fonds avertit que la hausse du prix des composants (mémoire) pèse sur sa rentabilité, la direction prévoyant une marge brute de 71-72 % au plus bas en janvier. Elon Musk estime aussi qu'une IA très avancée efface les avantages logiciels, ce qui menace le verrou CUDA (logiciel qui lie les clients aux puces Nvidia) au profit d'AMD ou de puces maison.",
      "links": [
       {
-       "title": "The Big Long? Michael Burry Closes Nasdaq-100 Short, Says His Portfolio Is Now Almost Entirely Long",
-       "url": "https://finnhub.io/api/news?id=6f2c111af251459b472d174eeca63c017a35acd9add0c4abd4a5104e5b82ce02"
+       "title": "Nvidia “Cannot Survive in Its Current Form,” Warns Leopold Aschenbrenner. Rising Component Costs Are His Reason",
+       "url": "https://finnhub.io/api/news?id=5d5a70199d8b7933897dac63473374664ad95b878dc5bc404605d47c47ece10c"
+      },
+      {
+       "title": "Musk Says Superintelligent AI Erases Software Moats. What That Means for Nvidia’s CUDA Edge.",
+       "url": "https://finnhub.io/api/news?id=44ae2e7fed8ca3e1bbc4db8b2578ca7b749fdedd70a6e9d8c779c86fcf546af5"
+      },
+      {
+       "title": "Musk: Super Intelligent AI “Eliminates Any Company’s Software Advantage.” That’s a Warning for Nvidia’s CUDA Moat",
+       "url": "https://finnhub.io/api/news?id=1ead9489a5b5f501712f09ee4886b14dd43875af10f6d388b6fa6a852bd015e4"
       }
      ]
     },
     {
-     "text": "Le secteur de la mémoire est sous pression : Sandisk est à -71 % de son plus haut de juin et Micron a reculé, car TrendForce prévoit une baisse des prix des puces NAND (mémoire flash) début 2027. Des analystes jugent pourtant Micron très peu cher et citent un rachat d'actions possible dès le 9 décembre.",
+     "text": "Le plan de financement de 500 milliards de dollars de Jensen Huang pour l'IA n'a pas encore financé la moindre opération, et Nvidia fait face à de nouvelles restrictions commerciales américaines et chinoises. C'est un point de vigilance pour tout le secteur des semi-conducteurs.",
      "links": [
       {
-       "title": "Sandisk Is Still Up 188% in 2026, 71% Below Its June High. Is a Flash Bust Priced In?",
-       "url": "https://finnhub.io/api/news?id=edc882eae82dc2c3daf0abdc90261314d8cb9f91f5b3e1c3c8bac00998682138"
+       "title": "Jensen Huang Is Back as Nvidia CEO. His $500 Billion AI Financing Plan Still Hasn’t Deployed a Single Dollar. What It Means for NVDA Stock.",
+       "url": "https://finnhub.io/api/news?id=5a66dc75f6e92f5af88681fb84fb19b139cac542fa59ece75d55d33f19e5333e"
       },
       {
-       "title": "Micron: Wall Street Is Calling The Peak Too Early",
-       "url": "https://finnhub.io/api/news?id=d180041ae78505fff56065ae030a14315f4e841c5e366aefd93b260a558f7fd7"
-      },
-      {
-       "title": "Micron Trades at “Two and a Half Times EBITDA.” Its Buyback Window Opens December 9",
-       "url": "https://finnhub.io/api/news?id=7afee53d257de429214831e0fd24e413daf58e83996e8440cb7e295d29efdb10"
+       "title": "Consumer Tech (Nov 23-27): Palantir Wins Polish Defense Deal, Nvidia Faces China Curbs & More",
+       "url": "https://finnhub.io/api/news?id=d9b5b0d6785e07ee76583c3c3413e65a596f58ce11b3cf7b29d3ac3672da2424"
       }
      ]
     },
     {
-     "text": "Dans la cybersécurité, CrowdStrike rachète Zscaler en actions pour environ 43,9 milliards de dollars ; la valeur de l'offre a baissé avec le cours de CrowdStrike, et trois courtiers ont dégradé Zscaler à Neutre. Palo Alto Networks fait face à des accusations de fraude d'un ancien employé, que l'entreprise juge sans fondement.",
+     "text": "SpaceX monte en puissance dans le calcul d'IA : Nomura relève sa prévision 2027 de racks (armoires de serveurs) Nvidia à 75 000 contre 66 000, surtout grâce à SpaceX. Cela soutient la demande en puces et en data centers, mais Musk critique aussi les géants du cloud, jugés trop lents.",
      "links": [
+      {
+       "title": "Nomura Lifts Its 2027 Nvidia Rack Forecast to 75,000, Mostly on SpaceX. Can SpaceX Pay for 10 More Gigawatts?",
+       "url": "https://finnhub.io/api/news?id=e2265b2f3f3d21e4d528fb79918211ce18e1e951defee93b275c5b3c04ec94b7"
+      },
+      {
+       "title": "Shots Fired: Musk Calls Hyperscalers “an Arena of Slowpokes.” SpaceX’s Texas Site Went From Dirt to Buildings in 83 Days",
+       "url": "https://finnhub.io/api/news?id=aaf1c75ffd1ec8c0c2124bd1dceb7b9b207027798f3c7d8259b9cf1b62f488f2"
+      },
+      {
+       "title": "Dan Ives Says SpaceX Could Become the Biggest AI Hyperscaler. A $10,000 Investment Could Be Worth This Much if He's Right.",
+       "url": "https://finnhub.io/api/news?id=7aa2984a5a0f7d2cc9b402eb3fce7ecb87e3024519f17174af75db8a2eddec1f"
+      }
+     ]
+    },
+    {
+     "text": "Micron, fabricant de mémoire, a perdu environ 47 % depuis juin ; son rapport du 17 décembre sera surveillé surtout pour ses prévisions du trimestre suivant. La mémoire est au cœur des coûts de l'IA, donc ce rendez-vous peut peser sur tout le secteur.",
+     "links": [
+      {
+       "title": "Micron Stock Has Fallen About 47% Since June. Here's My Price Target for the End of 2030.",
+       "url": "https://finnhub.io/api/news?id=c22eb59456a510b9b1b8d523ab23ba049b7362be30ec870a3910d01758826c0a"
+      },
+      {
+       "title": "Micron's Dec. 17 Report Matters Less Than Its Forecast for the Next Quarter",
+       "url": "https://finnhub.io/api/news?id=5a9804941f3d7c3d3eb1462b2ac12bd2f8731971ce904424906411955bd71205"
+      }
+     ]
+    },
+    {
+     "text": "La cybersécurité reste soutenue : la demande augmente avec l'IA et les attaques sur les infrastructures critiques. CrowdStrike a accepté de racheter Zscaler en tout-actions ; trois analystes ont abaissé Zscaler à « Neutre ».",
+     "links": [
+      {
+       "title": "Should You Buy SentinelOne Stock Before Dec. 3? Palo Alto Networks Just Gave You a Big Hint.",
+       "url": "https://finnhub.io/api/news?id=71f65e95f9586534a17c3d7af729654af25577427a1062f21696d87f6c71ec7c"
+      },
+      {
+       "title": "3 Cybersecurity Stocks to Watch as Energy Infrastructure Threats Rise",
+       "url": "https://finnhub.io/api/news?id=60135f73dfe267460c72f894229e021b3de746eb1858a02986b9c564ec6a5fbd"
+      },
       {
        "title": "3 Firms Downgraded Zscaler in Two Days. Is There Any Upside Left?",
        "url": "https://finnhub.io/api/news?id=fb705e1168ba61a724bb41b05ced4835b0af67244415e42284b0285c315cbd7f"
-      },
-      {
-       "title": "CrowdStrike Stocks Climb 1.86% as $43.9 Billion Zscaler Deal Value Slips",
-       "url": "https://finnhub.io/api/news?id=8eaf963ed2a676ac8026fe2404ad7df39b8c4db24892ab00bb5dcee8929861c7"
-      },
-      {
-       "title": "Palo Alto Networks hit with fraud claims after blowout quarter",
-       "url": "https://finnhub.io/api/news?id=efc7ab3feaeb692049e477f717443d639af49c89e633e176c2f3225ee554a587"
       }
      ]
     },
     {
-     "text": "L'IA bouscule les acteurs du logiciel et du commerce : Shopify dit que les agents d'achat IA vendent 3,3 fois plus qu'au dernier Black Friday, et l'action a gagné 15 % en une semaine. Reddit recule de 11 % après une baisse de trafic de 13 % attribuée aux résumés IA de Google, et Anthropic vise Microsoft Office.",
+     "text": "Les tensions au Moyen-Orient continuent : les Houthis ont revendiqué des attaques sur l'aéroport de Riyadh et des sites énergétiques saoudiens, et l'OPEC+ devrait maintenir sa production de pétrole. Cela entretient le risque sur les prix de l'énergie et la nervosité des marchés.",
      "links": [
       {
-       "title": "Shopify Says AI Shopping Agents Are Selling 3.3x More Than Last Black Friday",
-       "url": "https://finnhub.io/api/news?id=6f70e3bb06af4772aa79c92f9cda7cd8c0f852709b978f46f5e9d9820d3f93fc"
+       "title": "Saudi Arabia intercepts missiles as Houthis claim attacks on Riyadh airport, energy sites - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNdFJJZFV6OVpvVUVSUTJKRkYySFFhV3VQU3FsNGtBQVF3NG5LMUlfS0VPMXl1d2U1eU9uN1lMclhvVlozWjl1bkNiY3UxQ1ZOT2l0ZzJMS1pEOWFUay1jbEdOUFdVaWZFSFZCTkFYd20yMVRSdDZMZVpXcXRDYkpLaFhqZGoyMHhyUHB3Q0FQOS1qeTYxSzU0M1ZqNlBNREhJSzNUQVA2UUZPWU1OWmRyeG5VNFdCLVJkN0dhbG9JTEZXR0lYV29Zd253?oc=5"
       },
       {
-       "title": "Satya Nadella: “If Amazon Doesn’t, Shop Will.” Shopify Just Gained 15% in a Week. Time to Buy?",
-       "url": "https://finnhub.io/api/news?id=193205b782c247309c4251a8e411ffc2cd0c648969e4fef5267c565363854a0b"
+       "title": "Houthis threaten Saudi Red Sea ports as coalition mounts 'military response' - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOTlZHa0o4YTdXZkgwYlJwQ2lmQ3ZvQ3FGOHZxcVZ5T281WGl5YUI1RE83NExhSmxEOVM2UEpjakoxWDhhMkdFY205VjNycnZuSGVKTlhJcjFsTXpvblVWRnJVVmF0ankyQXFQY0NiNU13aVU1cks5WFZNS2x4clpxZ1VzRmVuWVhUSElHT1JqZV94MjMwcGpwaF9QamRXRWtKRE41T19yQnVRZzVsR292NUZTbFl0NjNsMzItS0N0QWlVQUoxc3dJeFJRSQ?oc=5"
       },
       {
-       "title": "“AI Does Not Exist as We Know It Without Reddit”: So Why Is Reddit Down 11% in a Week?",
-       "url": "https://finnhub.io/api/news?id=49efdf036c19b79f64a4cc3f8873b8840986098056671a89cf36dff4030c0e3b"
-      }
-     ]
-    },
-    {
-     "text": "Intel élargit son partenariat avec Microsoft, Azure étant le premier à adopter son packaging avancé de puces. AMD équipe le supercalculateur Lux du laboratoire d'Oak Ridge. Des résultats très suivis arrivent la semaine prochaine (Marvell, Salesforce, Palantir, Snowflake), avec l'emploi américain vendredi, qui peuvent faire bouger les attentes de taux.",
-     "links": [
-      {
-       "title": "Intel (INTC) Expands Foundry Deal With A Major Cloud Customer",
-       "url": "https://finnhub.io/api/news?id=896893544f7f93a3d592b00080419bece5d599f4b1bdd067852df500ada2ac86"
-      },
-      {
-       "title": "Why Is Advanced Micro Devices (AMD) Powering A New U.S. AI Factory?",
-       "url": "https://finnhub.io/api/news?id=862b90265c501c6d4614567dad7f83b28a358202dc3e7666eed8ae81a6512506"
-      },
-      {
-       "title": "AI Earnings Week to Test Growth Premiums After Broad Selloff",
-       "url": "https://finnhub.io/api/news?id=a07e471772bea1f0f7e7a4e805911d60586009af3b4829b04f7fd77a8ce8ed63"
+       "title": "OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist - Reuters",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNLVd0djVRVUhUenVMUUhzbUtiV1JDbEozenJyMTNwUHRuMFdQdi16bGVrT0Y4SFN2UmFIcG1YSC0tYWRTVWdKLThRUUY3dGFHano0XzlLeUNmelIxS0pGR0xHdVpKVXIwTVNPdTByQ3M5MjFGMDV2VngySXJzM3ZoTG1tOWFaeDdyRTJJcUtHMUxHNFNvcVhqa2hxZHZtaUNsZWRRcFRlbTlMVVgtUEQ5Sm9xRHpCYl92Ync?oc=5"
       }
      ]
     }
    ],
    "sentiments": {
     "NVDA": {
+     "value": -0.3,
+     "reason": "Rebond avec le retour de Huang, mais doutes sur les marges, le moat CUDA et le plan de financement."
+    },
+    "AMD": {
+     "value": 0.1,
+     "reason": "Perçu comme concurrent possible de Nvidia en 2027, mais des fonds ont vendu."
+    },
+    "MU": {
      "value": -0.2,
-     "reason": "Retour de Jensen Huang qui n'a pas apaisé les craintes ; Nvidia absent du rebond des puces."
+     "reason": "Forte baisse depuis juin et incertitude sur les prévisions du prochain trimestre."
     },
     "GOOGL": {
      "value": 0.1,
-     "reason": "Google serait intéressé à louer plus de puissance de calcul, mais ses résumés IA pèsent sur le trafic de sites comme Reddit."
-    },
-    "AMD": {
-     "value": 0.3,
-     "reason": "Son matériel équipe le supercalculateur Lux ; résultats IA attendus."
-    },
-    "MU": {
-     "value": 0.2,
-     "reason": "Valorisation jugée basse et rachat d'actions possible, mais baisse des prix de la mémoire attendue en 2027."
+     "reason": "Revenus d'IA concentrés sur deux clients, mais loue de la capacité à SpaceX et reste actif dans les robotaxis."
     },
     "MSFT": {
-     "value": 0,
-     "reason": "Concurrence d'Anthropic sur Office, mais alliance renforcée avec Intel pour Azure."
-    },
-    "AMZN": {
-     "value": 0.2,
-     "reason": "Les agents d'achat IA progressent fortement, mais Amazon est mis en concurrence avec Shopify."
+     "value": -0.2,
+     "reason": "Dépendance de l'IA à Anthropic et OpenAI, et concurrence de SpaceX comme hyperscaler."
     },
     "AVGO": {
-     "value": 0,
-     "reason": "Retard sur les autres semi-conducteurs, analystes toujours positifs ; Marvell publie bientôt."
+     "value": -0.2,
+     "reason": "Secteur des puces d'IA en repli, bulle de l'IA débattue."
+    },
+    "PANW": {
+     "value": 0.4,
+     "reason": "Demande de cybersécurité en hausse avec l'IA."
     },
     "CRWD": {
      "value": 0.2,
-     "reason": "Rachat de Zscaler en actions, valeur de l'offre en baisse mais titre en hausse."
-    },
-    "PANW": {
-     "value": -0.3,
-     "reason": "Accusations de fraude d'un ancien employé et titre jugé pleinement valorisé."
-    },
-    "META": {
-     "value": 0.1,
-     "reason": "Son contrat sert de garantie à un prêt de 4,5 milliards de dollars de CoreWeave."
+     "reason": "Rachat de Zscaler et menaces croissantes sur les infrastructures."
     },
     "EQIX": {
      "value": -0.2,
-     "reason": "Recul de 5,6 % depuis ses derniers résultats."
+     "reason": "Plusieurs grands fonds ont vendu le titre au dernier trimestre."
+    },
+    "META": {
+     "value": 0.2,
+     "reason": "Partenariats de l'assistant d'achat IA Muse avec des distributeurs, mais régulation de l'IA en débat."
     }
    },
    "explanations": {
-    "EUNL.DE": "Le fonds monde reste au-dessus de sa moyenne de long terme, mais il a fait un peu moins bien que le S&P 500. Avec la peur élevée sur les marchés, la prudence l'emporte.",
-    "IS3N.DE": "Les émergents sont sous leur moyenne de long terme, en baisse sur 3 et 6 mois et nettement moins bons que le S&P 500. La tendance est clairement négative.",
-    "HNSC.MI": "Les semi-conducteurs sont à plus de 36 % de leur plus haut, sous leurs moyennes mobiles, avec un fort recul récent et une volatilité très élevée.",
-    "VVSM.DE": "Même constat que pour l'autre ETF semi-conducteurs : forte baisse, tendance dégradée et très grande volatilité.",
-    "L0CK.DE": "La cybersécurité reste bien orientée : au-dessus de ses moyennes, meilleure que le S&P 500 et en hausse sur 3 et 6 mois.",
-    "V9N.DE": "Les data centers sont sous leur moyenne de long terme, en recul marqué et plus faibles que le marché depuis trois mois.",
-    "8PSG.DE": "L'or est à plus de 26 % de son plus haut, sous ses moyennes mobiles et en retrait sur 3 et 6 mois, avec une tendance négative.",
-    "NVDA": "Nvidia est loin sous sa moyenne de long terme, en forte baisse sur 3 mois et très volatile. Le retour de son dirigeant n'a pas suffi à rassurer.",
-    "AVGO": "Broadcom est sous ses moyennes, en baisse sur 6 mois et à plus de 35 % de son plus haut, avec un retard sur le secteur.",
-    "AMD": "AMD est proche de sa moyenne de long terme mais en recul sur 3 et 6 mois, avec une volatilité très forte. La tendance reste négative malgré les bonnes nouvelles IA.",
-    "MU": "Micron est à presque 47 % de son plus haut, en forte baisse et très volatile. Les craintes sur les prix de la mémoire pèsent, malgré une valorisation jugée basse.",
-    "MSFT": "Microsoft garde une tendance de fond positive et fait mieux que le marché sur 3 mois, mais son rendement récent est négatif et le contexte est fragile.",
-    "GOOGL": "Alphabet est nettement sous sa moyenne de long terme, en baisse sur 3 et 6 mois et plus faible que le S&P 500.",
-    "AMZN": "Amazon reste au-dessus de ses moyennes et un peu meilleure que le marché, mais son rendement est négatif et le contexte général est prudent.",
-    "META": "Meta fait nettement mieux que le marché sur 3 mois, mais elle est à peine au-dessus de sa moyenne de long terme et loin de son plus haut.",
-    "PANW": "Palo Alto est bien au-dessus de sa moyenne de long terme et surperforme, mais sa moyenne à 50 jours baisse et l'actualité est moins favorable.",
-    "CRWD": "CrowdStrike a une tendance solide et fait mieux que le marché, mais le titre est à 22 % de son plus haut et le contexte de marché reste fragile.",
-    "EQIX": "Equinix est sous sa moyenne de long terme, en recul sur 3 et 6 mois, dans un marché encore fragile.",
-    "DLR": "Digital Realty est sous ses moyennes, en baisse sur 3 et 6 mois et plus faible que le S&P 500."
+    "EUNL.DE": "Le fonds monde reste au-dessus de sa moyenne long terme, mais la volatilité et la peur du marché invitent à la prudence.",
+    "IS3N.DE": "Les marchés émergents sont sous leur moyenne long terme, en baisse sur 3 et 6 mois et plus faibles que le S&P 500.",
+    "HNSC.MI": "Les semi-conducteurs ont fortement reculé, sont très volatils et loin de leur plus haut, avec une tendance baissière.",
+    "VVSM.DE": "Même constat : forte baisse sur 6 mois, sous les moyennes mobiles et sous-performance face au S&P 500.",
+    "L0CK.DE": "La cybersécurité est en tendance haussière, au-dessus de ses moyennes et plus forte que le marché.",
+    "V9N.DE": "Les data centers sont en recul net, sous leurs moyennes et en retard sur le marché.",
+    "8PSG.DE": "L'or est sous ses moyennes mobiles et en baisse sur 3 et 6 mois, avec une tendance dégradée.",
+    "NVDA": "Nvidia est nettement sous ses moyennes, en forte baisse et très volatile ; les doutes sur ses marges et son avance logicielle s'ajoutent.",
+    "AVGO": "Broadcom est en tendance baissière, nettement sous sa moyenne 200 jours et en retard sur le marché.",
+    "AMD": "AMD est proche de sa moyenne long terme mais en baisse, très volatile et en retard sur le marché.",
+    "MU": "Micron a perdu près de la moitié de sa valeur depuis son plus haut, avec une tendance fortement baissière.",
+    "MSFT": "Microsoft garde une tendance de fond positive, mais le momentum faiblit et le contexte de marché reste fragile.",
+    "GOOGL": "Alphabet est bien sous ses moyennes, en forte baisse sur 3 et 6 mois et plus faible que le marché.",
+    "AMZN": "Amazon est au-dessus de ses moyennes et résiste mieux que le marché, mais le momentum est négatif et le contexte incertain.",
+    "META": "Meta surperforme nettement le marché avec une tendance positive, mais reste en retrait de son plus haut et assez volatile.",
+    "PANW": "Palo Alto est bien au-dessus de ses moyennes, mais la moyenne 50 jours fléchit, d'où une position d'attente.",
+    "CRWD": "CrowdStrike a une tendance solide et surperforme, mais est en retrait de son plus haut et le contexte de marché reste fragile.",
+    "EQIX": "Equinix est sous ses moyennes et en repli, dans un contexte de marché peu favorable.",
+    "DLR": "Digital Realty est sous ses moyennes, en baisse et plus faible que le marché."
    }
   },
   "source": "Claude",
-  "fetchedAt": "2026-11-28T17:02:45.636Z",
+  "fetchedAt": "2026-11-29T15:03:21.870Z",
   "status": "ok"
  },
  "discoveries": {
   "data": {
-   "generatedAt": "2026-11-28T17:02:45.636Z",
+   "generatedAt": "2026-11-29T15:03:21.870Z",
    "regions": [
     "Amérique",
     "Europe",
@@ -70380,7 +70383,7 @@
    ]
   },
   "source": "Yahoo Finance",
-  "fetchedAt": "2026-11-28T17:02:45.636Z",
+  "fetchedAt": "2026-11-29T15:03:21.870Z",
   "status": "ok",
   "error": "1 valeur(s) exclue(s) (données incomplètes ou illiquides)"
  },
@@ -72981,11 +72984,11 @@
       "volume": 0
      }
     ],
-    "quoteTime": "2026-11-27T22:29:46.000Z",
+    "quoteTime": "2026-11-27T22:29:00.000Z",
     "venue": "CCY"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.479Z",
+   "fetchedAt": "2026-11-29T15:03:14.258Z",
    "status": "ok"
   },
   "GBP": {
@@ -75584,11 +75587,11 @@
       "volume": 0
      }
     ],
-    "quoteTime": "2026-11-27T22:29:46.000Z",
+    "quoteTime": "2026-11-27T22:28:00.000Z",
     "venue": "CCY"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.609Z",
+   "fetchedAt": "2026-11-29T15:03:14.319Z",
    "status": "ok"
   },
   "CHF": {
@@ -78187,11 +78190,11 @@
       "volume": 0
      }
     ],
-    "quoteTime": "2026-11-27T22:29:46.000Z",
+    "quoteTime": "2026-11-27T22:28:00.000Z",
     "venue": "CCY"
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:02:36.737Z",
+   "fetchedAt": "2026-11-29T15:03:14.388Z",
    "status": "ok"
   }
  },
@@ -78681,7 +78684,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:12.601Z",
+   "fetchedAt": "2026-11-29T15:04:38.026Z",
    "status": "ok"
   },
   "^VIX": {
@@ -79617,7 +79620,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:12.993Z",
+   "fetchedAt": "2026-11-29T15:04:38.385Z",
    "status": "ok"
   },
   "EUNL.DE": {
@@ -80000,7 +80003,7 @@
      },
      {
       "t": 1795616100,
-      "close": 123.15
+      "close": 123.12
      },
      {
       "t": 1795617000,
@@ -80313,7 +80316,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:13.387Z",
+   "fetchedAt": "2026-11-29T15:04:38.739Z",
    "status": "ok"
   },
   "IS3N.DE": {
@@ -81005,7 +81008,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:13.886Z",
+   "fetchedAt": "2026-11-29T15:04:39.094Z",
    "status": "ok"
   },
   "HNSC.MI": {
@@ -81016,7 +81019,7 @@
     "points": [
      {
       "t": 1795420800,
-      "close": 27.14
+      "close": 27.145
      },
      {
       "t": 1795421700,
@@ -81413,7 +81416,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:14.346Z",
+   "fetchedAt": "2026-11-29T15:04:39.448Z",
    "status": "ok"
   },
   "VVSM.DE": {
@@ -82097,7 +82100,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:14.741Z",
+   "fetchedAt": "2026-11-29T15:04:39.804Z",
    "status": "ok"
   },
   "L0CK.DE": {
@@ -82777,7 +82780,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:15.132Z",
+   "fetchedAt": "2026-11-29T15:04:40.161Z",
    "status": "ok"
   },
   "V9N.DE": {
@@ -82896,7 +82899,7 @@
      },
      {
       "t": 1795450500,
-      "close": 19.696
+      "close": 19.694
      },
      {
       "t": 1795507200,
@@ -83269,7 +83272,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:15.522Z",
+   "fetchedAt": "2026-11-29T15:04:40.514Z",
    "status": "ok"
   },
   "8PSG.DE": {
@@ -83957,7 +83960,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:15.925Z",
+   "fetchedAt": "2026-11-29T15:04:40.875Z",
    "status": "ok"
   },
   "NVDA": {
@@ -84040,7 +84043,7 @@
      },
      {
       "t": 1795201200,
-      "close": 133
+      "close": 132.995
      },
      {
       "t": 1795202100,
@@ -84076,7 +84079,7 @@
      },
      {
       "t": 1795445100,
-      "close": 168.555
+      "close": 168.553
      },
      {
       "t": 1795446000,
@@ -84180,7 +84183,7 @@
      },
      {
       "t": 1795531500,
-      "close": 156.22
+      "close": 156.24
      },
      {
       "t": 1795532400,
@@ -84276,7 +84279,7 @@
      },
      {
       "t": 1795553100,
-      "close": 155.47
+      "close": 155.48
      },
      {
       "t": 1795617000,
@@ -84380,7 +84383,7 @@
      },
      {
       "t": 1795639500,
-      "close": 149.29
+      "close": 149.27
      },
      {
       "t": 1795789800,
@@ -84445,7 +84448,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:16.323Z",
+   "fetchedAt": "2026-11-29T15:04:41.229Z",
    "status": "ok"
   },
   "AVGO": {
@@ -84656,7 +84659,7 @@
      },
      {
       "t": 1795465800,
-      "close": 313.26
+      "close": 313.267
      },
      {
       "t": 1795466700,
@@ -84868,7 +84871,7 @@
      },
      {
       "t": 1795639500,
-      "close": 300.49
+      "close": 300.555
      },
      {
       "t": 1795789800,
@@ -84924,7 +84927,7 @@
      },
      {
       "t": 1795801500,
-      "close": 312.24
+      "close": 312.33
      },
      {
       "t": 1795802400,
@@ -84933,7 +84936,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:16.716Z",
+   "fetchedAt": "2026-11-29T15:04:41.585Z",
    "status": "ok"
   },
   "AMD": {
@@ -84976,7 +84979,7 @@
      },
      {
       "t": 1795192200,
-      "close": 433.8
+      "close": 433.82
      },
      {
       "t": 1795193100,
@@ -85068,7 +85071,7 @@
      },
      {
       "t": 1795448700,
-      "close": 458.3
+      "close": 458.36
      },
      {
       "t": 1795449600,
@@ -85148,7 +85151,7 @@
      },
      {
       "t": 1795466700,
-      "close": 454.07
+      "close": 454.01
      },
      {
       "t": 1795530600,
@@ -85288,7 +85291,7 @@
      },
      {
       "t": 1795624200,
-      "close": 371.045
+      "close": 371.04
      },
      {
       "t": 1795625100,
@@ -85356,7 +85359,7 @@
      },
      {
       "t": 1795639500,
-      "close": 406.835
+      "close": 406.78
      },
      {
       "t": 1795789800,
@@ -85421,7 +85424,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:17.183Z",
+   "fetchedAt": "2026-11-29T15:04:41.939Z",
    "status": "ok"
   },
   "MU": {
@@ -85480,7 +85483,7 @@
      },
      {
       "t": 1795195800,
-      "close": 606
+      "close": 605.84
      },
      {
       "t": 1795196700,
@@ -85628,7 +85631,7 @@
      },
      {
       "t": 1795464900,
-      "close": 709.74
+      "close": 709.87
      },
      {
       "t": 1795465800,
@@ -85708,7 +85711,7 @@
      },
      {
       "t": 1795545900,
-      "close": 629.715
+      "close": 629.765
      },
      {
       "t": 1795546800,
@@ -85900,16 +85903,16 @@
      },
      {
       "t": 1795801500,
-      "close": 645.37
+      "close": 645.76
      },
      {
       "t": 1795802400,
-      "close": 646.5
+      "close": 646.501
      }
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:17.576Z",
+   "fetchedAt": "2026-11-29T15:04:42.345Z",
    "status": "ok"
   },
   "MSFT": {
@@ -86397,7 +86400,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:17.966Z",
+   "fetchedAt": "2026-11-29T15:04:42.712Z",
    "status": "ok"
   },
   "GOOGL": {
@@ -86488,7 +86491,7 @@
      },
      {
       "t": 1795203000,
-      "close": 271.51
+      "close": 271.5
      },
      {
       "t": 1795203900,
@@ -86512,7 +86515,7 @@
      },
      {
       "t": 1795444200,
-      "close": 277.51
+      "close": 277.5
      },
      {
       "t": 1795445100,
@@ -86820,7 +86823,7 @@
      },
      {
       "t": 1795639500,
-      "close": 272.95
+      "close": 272.975
      },
      {
       "t": 1795789800,
@@ -86885,7 +86888,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:18.363Z",
+   "fetchedAt": "2026-11-29T15:04:43.068Z",
    "status": "ok"
   },
   "AMZN": {
@@ -87212,7 +87215,7 @@
      },
      {
       "t": 1795617900,
-      "close": 240.91
+      "close": 240.93
      },
      {
       "t": 1795618800,
@@ -87373,7 +87376,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:18.771Z",
+   "fetchedAt": "2026-11-29T15:04:43.423Z",
    "status": "ok"
   },
   "META": {
@@ -87596,7 +87599,7 @@
      },
      {
       "t": 1795531500,
-      "close": 598.82
+      "close": 598.895
      },
      {
       "t": 1795532400,
@@ -87861,7 +87864,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:19.165Z",
+   "fetchedAt": "2026-11-29T15:04:43.776Z",
    "status": "ok"
   },
   "PANW": {
@@ -88180,7 +88183,7 @@
      },
      {
       "t": 1795553100,
-      "close": 353.14
+      "close": 353.06
      },
      {
       "t": 1795617000,
@@ -88284,7 +88287,7 @@
      },
      {
       "t": 1795639500,
-      "close": 356.19
+      "close": 356.185
      },
      {
       "t": 1795789800,
@@ -88349,7 +88352,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:19.567Z",
+   "fetchedAt": "2026-11-29T15:04:44.134Z",
    "status": "ok"
   },
   "CRWD": {
@@ -88837,7 +88840,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:19.967Z",
+   "fetchedAt": "2026-11-29T15:04:44.487Z",
    "status": "ok"
   },
   "EQIX": {
@@ -89325,7 +89328,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:20.357Z",
+   "fetchedAt": "2026-11-29T15:04:44.840Z",
    "status": "ok"
   },
   "DLR": {
@@ -89436,7 +89439,7 @@
      },
      {
       "t": 1795207500,
-      "close": 162.51
+      "close": 162.47
      },
      {
       "t": 1795444200,
@@ -89813,7 +89816,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:20.750Z",
+   "fetchedAt": "2026-11-29T15:04:45.194Z",
    "status": "ok"
   },
   "AI.PA": {
@@ -89880,7 +89883,7 @@
      },
      {
       "t": 1795433400,
-      "close": 186.5
+      "close": 186.48
      },
      {
       "t": 1795434300,
@@ -90232,7 +90235,7 @@
      },
      {
       "t": 1795680000,
-      "close": 189.5
+      "close": 189.52
      },
      {
       "t": 1795680900,
@@ -90509,7 +90512,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:21.155Z",
+   "fetchedAt": "2026-11-29T15:04:45.561Z",
    "status": "ok"
   },
   "COST": {
@@ -90997,7 +91000,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:21.549Z",
+   "fetchedAt": "2026-11-29T15:04:45.914Z",
    "status": "ok"
   },
   "WMT": {
@@ -91116,7 +91119,7 @@
      },
      {
       "t": 1795445100,
-      "close": 127.03
+      "close": 127.02
      },
      {
       "t": 1795446000,
@@ -91485,7 +91488,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:21.941Z",
+   "fetchedAt": "2026-11-29T15:04:46.272Z",
    "status": "ok"
   },
   "IBE.MC": {
@@ -92140,7 +92143,7 @@
      },
      {
       "t": 1795788900,
-      "close": 23.08
+      "close": 23.07
      },
      {
       "t": 1795789800,
@@ -92181,7 +92184,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:22.339Z",
+   "fetchedAt": "2026-11-29T15:04:46.654Z",
    "status": "ok"
   },
   "REL.L": {
@@ -92877,7 +92880,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:22.736Z",
+   "fetchedAt": "2026-11-29T15:04:47.011Z",
    "status": "ok"
   },
   "OR.PA": {
@@ -92920,7 +92923,7 @@
      },
      {
       "t": 1795428000,
-      "close": 437.1
+      "close": 437.15
      },
      {
       "t": 1795428900,
@@ -92972,7 +92975,7 @@
      },
      {
       "t": 1795439700,
-      "close": 435.375
+      "close": 435.4
      },
      {
       "t": 1795440600,
@@ -93332,7 +93335,7 @@
      },
      {
       "t": 1795688100,
-      "close": 447.1
+      "close": 447
      },
      {
       "t": 1795689000,
@@ -93573,7 +93576,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:23.134Z",
+   "fetchedAt": "2026-11-29T15:04:47.366Z",
    "status": "ok"
   },
   "MUV2.DE": {
@@ -94269,7 +94272,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:23.532Z",
+   "fetchedAt": "2026-11-29T15:04:47.723Z",
    "status": "ok"
   },
   "INDA": {
@@ -94316,7 +94319,7 @@
      },
      {
       "t": 1795193100,
-      "close": 53.05
+      "close": 53.055
      },
      {
       "t": 1795194000,
@@ -94692,7 +94695,7 @@
      },
      {
       "t": 1795639500,
-      "close": 53.215
+      "close": 53.21
      },
      {
       "t": 1795789800,
@@ -94757,7 +94760,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:23.927Z",
+   "fetchedAt": "2026-11-29T15:04:48.074Z",
    "status": "ok"
   },
   "XLV": {
@@ -95245,7 +95248,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:24.320Z",
+   "fetchedAt": "2026-11-29T15:04:48.428Z",
    "status": "ok"
   },
   "SXR8.DE": {
@@ -95941,7 +95944,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:24.714Z",
+   "fetchedAt": "2026-11-29T15:04:48.782Z",
    "status": "ok"
   },
   "IBB": {
@@ -96429,7 +96432,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:25.124Z",
+   "fetchedAt": "2026-11-29T15:04:49.134Z",
    "status": "ok"
   },
   "VWCE.DE": {
@@ -96456,7 +96459,7 @@
      },
      {
       "t": 1795424400,
-      "close": 161.06
+      "close": 161.08
      },
      {
       "t": 1795425300,
@@ -97125,7 +97128,7 @@
     ]
    },
    "source": "Yahoo Finance",
-   "fetchedAt": "2026-11-28T17:04:25.532Z",
+   "fetchedAt": "2026-11-29T15:04:49.490Z",
    "status": "ok"
   }
  },

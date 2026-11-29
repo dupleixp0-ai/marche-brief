@@ -172,10 +172,11 @@ describe("EDGAR", () => {
     expect(sig[0].reason).not.toContain("premier achat");
   });
   it("disponibilité probable sur Trade Republic (place de cotation SEC)", () => {
-    const ex = parseExchangeMap(JSON.stringify({ fields: ["cik", "name", "ticker", "exchange"], data: [[1, "A", "AAA", "Nasdaq"], [2, "B", "BBB", "NYSE"], [3, "C", "CCC", "OTC"], [4, "D", "DDD", null], [5, "E", "BRK.B", "NYSE"]] }));
+    const ex = parseExchangeMap(JSON.stringify({ fields: ["cik", "name", "ticker", "exchange"], data: [[1, "A", "AAA", "Nasdaq"], [2, "B", "BBB", "NYSE"], [3, "C", "CCC", "OTC"], [4, "D", "DDD", null], [5, "E", "BRK.B", "NYSE"], [6, "F", "SUN", "TXSE"]] }));
     expect(ex["BRK-B"]).toBe("NYSE");
     expect(tradeRepublicAvailability("AAA", ex)).toBe("probable");
     expect(tradeRepublicAvailability("BBB", ex)).toBe("probable");
+    expect(tradeRepublicAvailability("SUN", ex)).toBe("probable"); // Bourse du Texas (souvent double cotation)
     expect(tradeRepublicAvailability("CCC", ex)).toBe("non"); // hors cote
     expect(tradeRepublicAvailability("DDD", ex)).toBe("non"); // aucune place de cotation
     expect(tradeRepublicAvailability("PBLSX", ex)).toBe("non"); // fonds absent du fichier

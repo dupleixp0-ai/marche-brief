@@ -32,7 +32,7 @@ export type BrokerAvailability = "probable" | "non" | "inconnue";
 
 /**
  * Disponibilité probable sur Trade Republic (aucune liste officielle publique : estimation à vérifier dans l'appli).
- * Règle : actions cotées sur une grande bourse américaine (Nasdaq, NYSE, Cboe) → probable ;
+ * Règle : actions cotées sur une grande bourse américaine (Nasdaq, NYSE, Cboe, Texas) → probable ;
  * hors cote (OTC), sans place de cotation ou absentes du fichier SEC (fonds, sociétés non cotées) → non.
  * Les valeurs déjà suivies (`known`) sont réputées disponibles.
  */
@@ -40,7 +40,7 @@ export function tradeRepublicAvailability(ticker: string, exchanges: Record<stri
   if (known?.has(ticker)) return "probable";
   if (!exchanges) return "inconnue";
   const ex = exchanges[ticker];
-  return ex && /^(nasdaq|nyse|cboe)/i.test(ex) ? "probable" : "non";
+  return ex && /^(nasdaq|nyse|cboe|txse)/i.test(ex) ? "probable" : "non";
 }
 
 export interface MarketScanOptions {

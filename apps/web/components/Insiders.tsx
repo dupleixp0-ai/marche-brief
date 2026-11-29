@@ -171,7 +171,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
         </div>
         <p className="mt-2 text-xs">Seuls les <b>achats sur le marché</b> comptent (attributions, exercices d&apos;options, retenues fiscales et plans programmés 10b5-1 sont exclus). Les déclarations arrivent jusqu&apos;à 2 jours ouvrés après l&apos;achat. Signal d&apos;information, jamais utilisé seul.</p>
         {d.market?.error && <p className="mt-1 text-[11px] text-amber-600">{d.market.error}</p>}
-        {broker === "tr" && <p className="mt-2 text-[11px] text-slate-500">{exchanges ? "Trade Republic : actions cotées au Nasdaq, au NYSE ou au Cboe (place déclarée à la SEC). Hors cote, fonds et sociétés non cotées exclus. Estimation sans liste officielle : vérifie dans l'appli." : "Places de cotation pas encore collectées (prochaine collecte du matin) : seules tes actions suivies sont affichées."}</p>}
+        {broker === "tr" && <p className="mt-2 text-[11px] text-slate-500">{exchanges ? "Trade Republic : actions cotées au Nasdaq, au NYSE, au Cboe ou à la Bourse du Texas (place déclarée à la SEC). Hors cote, fonds et sociétés non cotées exclus. Estimation sans liste officielle : vérifie dans l'appli." : "Places de cotation pas encore collectées (prochaine collecte du matin) : seules tes actions suivies sont affichées."}</p>}
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Période</span>{[7, 30, 90].map((w) => <button key={w} className={btn(win === w)} onClick={() => setWin(w)}>{w} j</button>)}</div>
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Niveau</span>

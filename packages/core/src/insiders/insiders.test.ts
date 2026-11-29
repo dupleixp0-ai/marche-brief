@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { parseForm4, insiderRole, type InsiderTx } from "./form4";
 import { scoreInsiders, isSignalBuy, fmtUsd, insiderMonthly, insiderSectorSignal, isPennyStock, isVisibleSignal } from "./score";
 import { form4Url, listForm4, parseTickerMap, collectInsiders } from "./edgar";
-import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals, marketSignals, isTradableTicker } from "./market";
+import { parseDailyIndex, dailyIndexUrl, scanDays, scanMarketInsiders, mergeInsiders, insiderBuySignals, marketSignals, isTradableTicker, parseExchangeMap, tradeRepublicAvailability } from "./market";
 
 const fx = (f: string) => readFileSync(new URL(`./fixtures/${f}`, import.meta.url), "utf8");
 const meta = { accession: "0000000001-26-000001", filedAt: "2026-11-22" };
@@ -137,6 +137,7 @@ describe("EDGAR", () => {
     // Soumission complète (.txt) : le XML est inclus dans l'enveloppe SGML.
     const wrap = (xml: string) => `<SEC-DOCUMENT>\n<TYPE>4\n<XML>\n${xml}\n</XML>\n</SEC-DOCUMENT>`;
     vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      if (url.endsWith("company_tickers_exchange.json")) return new Response(JSON.stringify({ fields: ["cik", "name", "ticker", "exchange"], data: [[1, "Exemple Corp", "EXMP", "Nasdaq"]] }));
       if (url.endsWith("form.20261125.idx")) return new Response(idx);
       if (url.includes("daily-index")) return new Response("", { status: 404 });
       if (url.endsWith("000001.txt")) return new Response(wrap(fx("form4-buy.xml")));
@@ -155,6 +156,7 @@ describe("EDGAR", () => {
     expect(r2.data!.buys).toHaveLength(1); // l'achat P du CEO ; la vente sous plan et la retenue fiscale sont ignorées
     expect(r2.data!.buys[0]).toMatchObject({ ticker: "EXMP", code: "P", company: "EXEMPLE CORP" });
     expect(r2.data!.signals[0]).toMatchObject({ ticker: "EXMP", buyers: 1 });
+    expect(r2.data!.exchanges).toEqual({ EXMP: "Nasdaq" });
     // Relance : rien de nouveau, pas de doublon.
     const r3 = await scanMarketInsiders(r2, { ...opt, maxRequests: 10 });
     expect(r3.data!.buys).toHaveLength(1);
@@ -168,6 +170,17 @@ describe("EDGAR", () => {
     expect(sig).toHaveLength(1);
     // Historique trop court : pas de bonus « premier achat » invérifiable.
     expect(sig[0].reason).not.toContain("premier achat");
+  });
+  it("disponibilité probable sur Trade Republic (place de cotation SEC)", () => {
+    const ex = parseExchangeMap(JSON.stringify({ fields: ["cik", "name", "ticker", "exchange"], data: [[1, "A", "AAA", "Nasdaq"], [2, "B", "BBB", "NYSE"], [3, "C", "CCC", "OTC"], [4, "D", "DDD", null], [5, "E", "BRK.B", "NYSE"]] }));
+    expect(ex["BRK-B"]).toBe("NYSE");
+    expect(tradeRepublicAvailability("AAA", ex)).toBe("probable");
+    expect(tradeRepublicAvailability("BBB", ex)).toBe("probable");
+    expect(tradeRepublicAvailability("CCC", ex)).toBe("non"); // hors cote
+    expect(tradeRepublicAvailability("DDD", ex)).toBe("non"); // aucune place de cotation
+    expect(tradeRepublicAvailability("PBLSX", ex)).toBe("non"); // fonds absent du fichier
+    expect(tradeRepublicAvailability("ZZZ", undefined)).toBe("inconnue");
+    expect(tradeRepublicAvailability("ZZZ", undefined, new Set(["ZZZ"]))).toBe("probable"); // valeur suivie
   });
   it("actions sous 1 $ : affichées seulement si l'achat est conséquent", () => {
     const tx = (ticker: string, shares: number, price: number) => ({ ticker, insider: "A", role: "CEO", rank: 3, date: "2026-11-20", code: "P", shares, price, valueUsd: shares * price, plan10b51: false, accession: ticker, filedAt: "2026-11-20" });

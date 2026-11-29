@@ -17,6 +17,30 @@ export interface MarketInsiders {
   buys: InsiderTx[];
   /** Signaux sur 30 jours des sociétés avec achats (pour l'e-mail). */
   signals: InsiderSignal[];
+  /** Place de cotation déclarée à la SEC par symbole (Nasdaq, NYSE, OTC, CBOE ; null si aucune). */
+  exchanges?: Record<string, string | null>;
+}
+
+/** Fichier officiel SEC company_tickers_exchange.json → symbole : place de cotation. */
+export function parseExchangeMap(json: string): Record<string, string | null> {
+  const o = JSON.parse(json) as { fields: string[]; data: (string | number | null)[][] };
+  const it = o.fields.indexOf("ticker"), ie = o.fields.indexOf("exchange");
+  return Object.fromEntries(o.data.filter((r) => typeof r[it] === "string").map((r) => [String(r[it]).toUpperCase().replace(".", "-"), (r[ie] as string | null) ?? null]));
+}
+
+export type BrokerAvailability = "probable" | "non" | "inconnue";
+
+/**
+ * Disponibilité probable sur Trade Republic (aucune liste officielle publique : estimation à vérifier dans l'appli).
+ * Règle : actions cotées sur une grande bourse américaine (Nasdaq, NYSE, Cboe) → probable ;
+ * hors cote (OTC), sans place de cotation ou absentes du fichier SEC (fonds, sociétés non cotées) → non.
+ * Les valeurs déjà suivies (`known`) sont réputées disponibles.
+ */
+export function tradeRepublicAvailability(ticker: string, exchanges: Record<string, string | null> | null | undefined, known?: Set<string>): BrokerAvailability {
+  if (known?.has(ticker)) return "probable";
+  if (!exchanges) return "inconnue";
+  const ex = exchanges[ticker];
+  return ex && /^(nasdaq|nyse|cboe)/i.test(ex) ? "probable" : "non";
 }
 
 export interface MarketScanOptions {
@@ -169,12 +193,21 @@ export async function scanMarketInsiders(previous: SourceResult<MarketInsiders> 
     else { partial = { date: day, seen: [...seen] }; break; }
   }
 
+  // Places de cotation (1 requête), pour le filtre « disponible sur Trade Republic ».
+  let exchanges = prev?.exchanges;
+  try {
+    const all = parseExchangeMap(await fetchText("https://www.sec.gov/files/company_tickers_exchange.json", 20_000, { ...headers, Accept: "application/json" }));
+    exchanges = Object.fromEntries([...new Set(buys.map((t) => t.ticker))].map((tk) => [tk, all[tk] ?? null]));
+  } catch (e) {
+    errors.push(`places de cotation : ${e instanceof Error ? e.message : e}`);
+  }
+
   const asOf = now.toISOString().slice(0, 10);
   buys.sort((a, b) => b.date.localeCompare(a.date));
   const missing = days.filter((d) => !done.has(d)).length;
   if (missing) errors.unshift(`${missing} jour(s) restant(s) à lire (suite à la prochaine collecte)`);
   return {
-    data: { generatedAt: now.toISOString(), daysDone: [...done].sort(), partial, buys, signals: marketSignals(buys, asOf, 30, [...done].sort()[0]).slice(0, 50) },
+    data: { generatedAt: now.toISOString(), daysDone: [...done].sort(), partial, buys, signals: marketSignals(buys, asOf, 30, [...done].sort()[0]).slice(0, 50), ...(exchanges ? { exchanges } : {}) },
     source: `SEC EDGAR (index quotidien, ${read} déclarations lues)`, fetchedAt: now.toISOString(),
     status: missing ? "fallback" : errors.length ? "fallback" : "ok",
     ...(errors.length ? { error: errors.slice(0, 4).join(" | ") } : {}),

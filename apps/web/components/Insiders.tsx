@@ -2,7 +2,7 @@
 // Menu « Initiés » : achats de dirigeants américains (SEC, Form 4), score par action, lecture par ETF.
 // Les calculs (score, agrégats) viennent de packages/core ; ce composant ne fait qu'afficher.
 import { Fragment, useEffect, useMemo, useState } from "react";
-import { insiderMonthly, insiderSectorSignal, insiderBuySignals, isPennyStock, mergeInsiders, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type MarketInsiders, type MergedInsider, type SourceResult } from "@marche-brief/core";
+import { insiderMonthly, insiderSectorSignal, insiderBuySignals, isPennyStock, mergeInsiders, tradeRepublicAvailability, fmtUsd, isSignalBuy, type InsiderLevel, type InsiderSignal, type InsidersData, type MarketInsiders, type MergedInsider, type SourceResult } from "@marche-brief/core";
 import type { WatchItem } from "../lib/types";
 import { StatusDot } from "./Badges";
 import { fmtDateTime, fmtRatio } from "../lib/format";
@@ -143,12 +143,16 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
   const [win, setWin] = useState(30);
   const [level, setLevel] = useState<"all" | "medium" | "strong">("all");
   const [scope, setScope] = useState<"watch" | "all">("all");
+  const [broker, setBroker] = useState<"all" | "tr">("all");
   const [open, setOpen] = useState<string | null>(null);
   const d = file && Object.keys(file.merged).length ? file : null;
   const watch = useMemo(() => new Set(watchStocks.map((s) => s.ticker)), [watchStocks]);
   // Seulement les sociétés où des initiés ont acheté sur la période.
   const signals = useMemo(() => (d ? insiderBuySignals(d.merged, d.asOf, win) : []), [d, win]);
-  const rows = signals.filter((s) => (scope === "all" || watch.has(s.ticker)) && (level === "all" || (level === "strong" ? s.level === "fort" : s.level !== "faible")));
+  const exchanges = d?.market?.data?.exchanges;
+  const tr = (tk: string) => tradeRepublicAvailability(tk, exchanges, watch);
+  const base = signals.filter((s) => (scope === "all" || watch.has(s.ticker)) && (broker === "all" || tr(s.ticker) === "probable"));
+  const rows = base.filter((s) => (level === "all" || (level === "strong" ? s.level === "fort" : s.level !== "faible")));
 
   if (file === undefined) return <div className="h-40 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />;
   if (!d) return (
@@ -167,6 +171,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
         </div>
         <p className="mt-2 text-xs">Seuls les <b>achats sur le marché</b> comptent (attributions, exercices d&apos;options, retenues fiscales et plans programmés 10b5-1 sont exclus). Les déclarations arrivent jusqu&apos;à 2 jours ouvrés après l&apos;achat. Signal d&apos;information, jamais utilisé seul.</p>
         {d.market?.error && <p className="mt-1 text-[11px] text-amber-600">{d.market.error}</p>}
+        {broker === "tr" && <p className="mt-2 text-[11px] text-slate-500">{exchanges ? "Trade Republic : actions cotées au Nasdaq, au NYSE ou au Cboe (place déclarée à la SEC). Hors cote, fonds et sociétés non cotées exclus. Estimation sans liste officielle : vérifie dans l'appli." : "Places de cotation pas encore collectées (prochaine collecte du matin) : seules tes actions suivies sont affichées."}</p>}
         <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Période</span>{[7, 30, 90].map((w) => <button key={w} className={btn(win === w)} onClick={() => setWin(w)}>{w} j</button>)}</div>
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Niveau</span>
@@ -174,6 +179,9 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
           </div>
           <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Actions</span>
             {([["all", "Toutes"], ["watch", "Mes actions"]] as const).map(([k, l]) => <button key={k} className={btn(scope === k)} onClick={() => setScope(k)}>{l}</button>)}
+          </div>
+          <div className="flex items-center gap-1"><span className="mr-1 text-[11px] text-slate-500">Courtier</span>
+            {([["all", "Tous"], ["tr", "Trade Republic"]] as const).map(([k, l]) => <button key={k} className={btn(broker === k)} onClick={() => setBroker(k)}>{l}</button>)}
           </div>
         </div>
       </section>
@@ -189,7 +197,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
                   <Fragment key={s.ticker}>
                     <tr onClick={() => setOpen(open === s.ticker ? null : s.ticker)} aria-expanded={open === s.ticker}
                       className="cursor-pointer border-t border-slate-100 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50">
-                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{isPennyStock(s) && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" title="Action cotée sous 1 $ : très spéculative">&lt; 1 $</span>}{watch.has(s.ticker) && <span className="ml-1 rounded bg-blue-100 px-1 text-[10px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">suivie</span>}<span className="block max-w-[10rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker] || d.merged[s.ticker]?.company, sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
+                      <td className="px-4 py-2"><span className="font-semibold">{s.ticker}</span>{isPennyStock(s) && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" title="Action cotée sous 1 $ : très spéculative">&lt; 1 $</span>}{exchanges && tr(s.ticker) === "non" && <span className="ml-1 rounded bg-slate-100 px-1 text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400" title="Hors cote ou non coté : probablement absent de Trade Republic">hors TR</span>}{watch.has(s.ticker) && <span className="ml-1 rounded bg-blue-100 px-1 text-[10px] text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">suivie</span>}<span className="block max-w-[10rem] truncate text-[10px] text-slate-500">{[nameOf[s.ticker] !== s.ticker && nameOf[s.ticker] || d.merged[s.ticker]?.company, sectorOf[s.ticker]].filter(Boolean).join(" · ")}</span></td>
                       <td><LevelBadge level={s.level} score={s.score} /></td>
                       <td className="text-right text-xs">{frDate(s.lastBuy)}</td>
                       <td className="text-right text-xs">{s.buyers || "—"}</td>
@@ -213,7 +221,7 @@ export function InsidersView({ etfs, watchStocks, sectorOf, nameOf, panel }: { e
             if (!sec.length) return (
               <li key={e.ticker} className="py-2"><span className="font-medium">{e.name ?? e.ticker}</span><span className="block text-[11px] text-slate-500">Non couvert : pas d&apos;actions américaines suivies dans ce thème.</span></li>
             );
-            const r = insiderSectorSignal(signals.filter((s) => scope === "all" || watch.has(s.ticker)), sectorOf, sec);
+            const r = insiderSectorSignal(base, sectorOf, sec);
             return (
               <li key={e.ticker} className="flex items-center justify-between gap-2 py-2">
                 <span className="min-w-0"><span className="block truncate font-medium">{e.name ?? e.ticker}</span>

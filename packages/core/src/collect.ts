@@ -63,6 +63,11 @@ export interface CollectOptions {
    * Actualités, brief Claude, découvertes et intraday du snapshot précédent sont conservés tels quels.
    */
   quotesOnly?: boolean;
+  /**
+   * Fear & Greed CNN plus récent que le snapshot (relevé toutes les 30 min par GitHub Actions, que CNN accepte,
+   * contrairement au relais Cloudflare). Utilisé seulement avec `quotesOnly`. Erreur ou null : valeur du snapshot.
+   */
+  liveFearGreed?: () => Promise<SourceResult<FearGreed> | null>;
   /** Nombre de cours téléchargés en parallèle (1 = séquentiel, défaut). */
   concurrency?: number;
   /** Statistiques de l'étude « moment d'entrée » (data/timing.json). Absent = celles du snapshot précédent. */
@@ -130,6 +135,11 @@ export function scoreSnapshot(
   return out;
 }
 
+/** Garde la valeur CNN la plus récente (jamais l'indice maison : échelles différentes). */
+export function newerFearGreed(current: SourceResult<FearGreed>, live: SourceResult<FearGreed> | null | undefined): SourceResult<FearGreed> {
+  return live?.data && !live.data.homemade && live.status !== "error" && live.fetchedAt > current.fetchedAt ? live : current;
+}
+
 /** Collecte complète. `previous` = dernier snapshot, utilisé comme valeur « périmée ». */
 export async function collectSnapshot(symbols: string[], previous?: Snapshot | null, opt: CollectOptions = {}): Promise<Snapshot> {
   const delayMs = opt.delayMs ?? 300;
@@ -150,7 +160,9 @@ export async function collectSnapshot(symbols: string[], previous?: Snapshot | n
   // On garde donc la valeur CNN du brief du matin telle quelle (avec sa date), sans la redemander ni la remplacer
   // par l'indice maison. Le job du matin (GitHub Actions) obtient bien CNN.
   const keepCnn = opt.quotesOnly && previous?.market?.fearGreed?.data && !previous.market.fearGreed.data.homemade;
-  const fearGreed = keepCnn ? { ...previous!.market.fearGreed } : await withFallback([cnnFetcher(), homemade], previous?.market.fearGreed);
+  const fearGreed = keepCnn
+    ? newerFearGreed({ ...previous!.market.fearGreed }, await opt.liveFearGreed?.().catch(() => null))
+    : await withFallback([cnnFetcher(), homemade], previous?.market.fearGreed);
   // Historique maison seulement si la valeur affichée est elle-même l'indice maison :
   // on ne mélange jamais une valeur CNN avec une courbe maison (échelles différentes).
   if (fearGreed.data?.homemade && !fearGreed.data.history?.length && vix.data && spx.data) {

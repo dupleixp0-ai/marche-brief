@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { collectSnapshot, type Snapshot } from "./collect";
+import { collectSnapshot, newerFearGreed, type Snapshot } from "./collect";
 import { setHttpRoute } from "./adapters/http";
 
 // Réponse Yahoo synthétique : 260 séances en hausse régulière.
@@ -42,6 +42,22 @@ describe("actualisation des cours (bouton « Actualiser »)", () => {
     expect(calls.some((c) => /cnn/i.test(decodeURIComponent(c)))).toBe(false);
     expect(calls.every((c) => c.startsWith("https://relais.test/proxy?url="))).toBe(true);
     expect(calls.some((c) => /finnhub|rss|federalreserve|ecb/i.test(decodeURIComponent(c)))).toBe(false);
+  });
+  it("Fear & Greed : valeur CNN plus récente relevée par GitHub Actions", async () => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      const m = decodeURIComponent(url).match(/chart\/([^?]+)/);
+      return m ? new Response(yahoo(decodeURIComponent(m[1]))) : new Response("non", { status: 404 });
+    }));
+    const live = { data: { value: 31, label: "Peur" }, source: "CNN", fetchedAt: "2026-11-27T15:30:00Z", status: "ok" as const };
+    const snap = await collectSnapshot(["NVDA"], previous, { quotesOnly: true, delayMs: 0, liveFearGreed: async () => live });
+    expect(snap.market.fearGreed).toMatchObject({ fetchedAt: "2026-11-27T15:30:00Z", data: { value: 31 } });
+    // Fichier en panne : valeur du matin conservée.
+    const off = await collectSnapshot(["NVDA"], previous, { quotesOnly: true, delayMs: 0, liveFearGreed: async () => { throw new Error("HTTP 404"); } });
+    expect(off.market.fearGreed.data?.value).toBe(15);
+    // Plus ancien, ou indice maison : ignoré.
+    const cur = previous.market.fearGreed;
+    expect(newerFearGreed(cur, { ...live, fetchedAt: "2026-11-26T15:00:00Z" })).toBe(cur);
+    expect(newerFearGreed(cur, { ...live, data: { ...live.data, homemade: true } })).toBe(cur);
   });
 });
 

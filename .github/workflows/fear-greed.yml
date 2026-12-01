@@ -1,0 +1,29 @@
+name: Fear & Greed en direct
+# Toutes les 30 minutes en semaine (7h–21h UTC : de l'ouverture européenne à la clôture de New York).
+# Publie seulement data/fear-greed.json sur la branche « live » (écrasée à chaque fois : pas de commit sur main,
+# pas de redéploiement). Le bouton « Actualiser » lit ce fichier.
+on:
+  schedule:
+    - cron: "*/30 7-21 * * 1-5"
+  workflow_dispatch:
+concurrency: { group: fear-greed, cancel-in-progress: true }
+jobs:
+  fear-greed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsx scripts/fear-greed.ts
+      - name: Publication sur la branche « live »
+        run: |
+          cd out-live
+          git init -q -b live
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fear-greed.json
+          git commit -qm "Fear & Greed $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" live

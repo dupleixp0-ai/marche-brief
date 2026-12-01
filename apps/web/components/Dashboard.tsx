@@ -23,6 +23,8 @@ import { fmtChange, fmtDateTime, fmtNum, fmtPct, fmtQuote, fmtRatio, fmtSignedAm
 
 const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const WORKER = process.env.NEXT_PUBLIC_WORKER_URL ?? "";
+/** Fear & Greed CNN relevé toutes les 30 min par GitHub Actions (branche « live », lisible directement par le navigateur). */
+const LIVE_FG = process.env.NEXT_PUBLIC_LIVE_FG_URL ?? "https://raw.githubusercontent.com/dupleixp0-ai/marche-brief/live/fear-greed.json";
 const CODE_KEY = "marche-brief:code";
 const AUTO_REFRESH_MS = 5 * 60_000;
 
@@ -269,7 +271,10 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
         const base = published.current ?? snap;
         const watch = [...data.watchlist.etfs, ...data.watchlist.stocks].map((v) => v.ticker);
         const symbols = [...new Set([...watch, ...heldTickers()])];
-        const next = await collectSnapshot(symbols, base, { quotesOnly: true, delayMs: 0, concurrency: 4, timingStats: data.timing?.stats });
+        const next = await collectSnapshot(symbols, base, {
+          quotesOnly: true, delayMs: 0, concurrency: 4, timingStats: data.timing?.stats,
+          liveFearGreed: () => fetch(`${LIVE_FG}?t=${Date.now()}`, { cache: "no-store" }).then((r) => (r.ok ? r.json() : null)),
+        });
         const ok = Object.values(next.prices).filter((p) => p.status === "ok").length;
         if (!ok) throw new Error("aucun cours récupéré");
         lastLive.current = Date.now();
@@ -431,11 +436,11 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
         {fg && <p className="text-center text-[10px] text-slate-500">{fg.source}{fg.data?.homemade ? " (indice maison)" : ""} · {fmtDateTime(fg.fetchedAt)} <StatusBadge status={fg.status} /></p>}
         <p className="mt-3 text-sm">{market.summary.sentence}</p>
       </Panel>
-      <Panel onClick={() => setMarketOpen("vix")} title={<>VIX — volatilité<InfoTip k="tipVix" /></>} right={<span className="text-[10px] text-slate-500">du {snap.market.vix.data?.bars.at(-1)?.date} <StatusDot status={snap.market.vix.status} /> · <span className="text-[10px] text-blue-600">Détails →</span></span>}>
+      <Panel onClick={() => setMarketOpen("vix")} title={<>VIX — volatilité<InfoTip k="tipVix" /></>} right={<span className="text-[10px] text-slate-500">du {snap.market.vix.data?.bars.at(-1)?.date} · relevé {fmtDateTime(snap.market.vix.fetchedAt)} <StatusDot status={snap.market.vix.status} /> · <span className="text-[10px] text-blue-600">Détails →</span></span>}>
         <p className="text-xs">Dernier <b>{market.summary.vix != null ? fmtNum(market.summary.vix) : "—"}</b> · MM50 {market.summary.vixMa50 != null ? fmtNum(market.summary.vixMa50) : "—"}</p>
         <PriceChart lines={market.vixLines} height={big ? 220 : 140} />
       </Panel>
-      <Panel onClick={() => setMarketOpen("spx")} className={big ? "lg:col-span-2" : ""} title={<>S&amp;P 500<InfoTip k="tipMa" /></>} right={<span className="text-[10px] text-slate-500">du {snap.market.spx.data?.bars.at(-1)?.date} <StatusDot status={snap.market.spx.status} /> · <span className="text-[10px] text-blue-600">Détails →</span></span>}>
+      <Panel onClick={() => setMarketOpen("spx")} className={big ? "lg:col-span-2" : ""} title={<>S&amp;P 500<InfoTip k="tipMa" /></>} right={<span className="text-[10px] text-slate-500">du {snap.market.spx.data?.bars.at(-1)?.date} · relevé {fmtDateTime(snap.market.spx.fetchedAt)} <StatusDot status={snap.market.spx.status} /> · <span className="text-[10px] text-blue-600">Détails →</span></span>}>
         <p className="text-xs">Dernier <b>{market.summary.spx != null ? fmtNum(market.summary.spx, 0) : "—"}</b> pts · MM125 {market.summary.spxMa125 != null ? fmtNum(market.summary.spxMa125, 0) : "—"} · indice en points (pas une devise)</p>
         <PriceChart lines={market.spxLines} height={big ? 280 : 140} />
       </Panel>

@@ -10,3 +10,4 @@ apps/web/public/data/
 .wrangler/
 tmp/
 *.tsbuildinfo
+out-live/

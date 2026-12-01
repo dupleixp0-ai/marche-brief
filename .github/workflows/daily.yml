@@ -1,9 +1,9 @@
-name: Collecte quotidienne (9h15 Berlin)
+name: Collecte quotidienne (8h15 Berlin)
 on:
   schedule:
-    # Lundi à vendredi, après l'ouverture de Xetra (9h00 Berlin).
-    - cron: "15 7 * * 1-5" # 9h15 heure d'été
-    - cron: "15 8 * * 1-5" # 9h15 heure d'hiver
+    # Lundi à vendredi à 8h15 (Berlin), avant l'ouverture de Xetra (9h00).
+    - cron: "15 6 * * 1-5" # 8h15 heure d'été
+    - cron: "15 7 * * 1-5" # 8h15 heure d'hiver
   workflow_dispatch:
     inputs:
       backtest: { description: "Recalculer aussi le backtest", type: boolean, default: false }
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Garde-fou : ne continue que s'il est ~9h15 à Berlin (ou lancement manuel).
+      # Garde-fou : ne continue que s'il est ~8h15 à Berlin (ou lancement manuel).
       - id: guard
         run: npm run should-run
         env: { FORCE: "${{ github.event_name == 'workflow_dispatch' }}" }

@@ -1,13 +1,13 @@
 // Garde-fou du job quotidien : GitHub Actions travaille en UTC.
-// Deux cron (07:15 et 08:15 UTC = 9h15 à Berlin en été / en hiver, après l'ouverture de Xetra à 9h00) ;
-// on ne lance la collecte que s'il est entre 9h et 11h à Berlin (tolère les retards de GitHub),
-// du lundi au vendredi, et qu'aucun snapshot n'a déjà été produit depuis 9h ce jour-là.
+// Deux cron (06:15 et 07:15 UTC = 8h15 à Berlin en été / en hiver) ;
+// on ne lance la collecte que s'il est entre 8h et 10h à Berlin (tolère les retards de GitHub),
+// du lundi au vendredi, et qu'aucun snapshot n'a déjà été produit depuis 8h ce jour-là.
 // FORCE=true (lancement manuel) contourne le garde-fou.
 import { readFileSync, existsSync, appendFileSync } from "node:fs";
 import { localDate, localHour } from "@marche-brief/core";
 
-/** Heure de Berlin à partir de laquelle la collecte du jour est lancée (cron à 9h15). */
-const START_HOUR = 9;
+/** Heure de Berlin à partir de laquelle la collecte du jour est lancée (cron à 8h15). */
+const START_HOUR = 8;
 const now = new Date();
 const hour = localHour(now, "Europe/Berlin");
 const today = localDate(now, "Europe/Berlin");

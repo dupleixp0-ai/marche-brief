@@ -125,7 +125,7 @@ export function MarketSheet({ kind, snap, outlook, onClose, loadIntraday }: {
             <p className="text-center text-[10px] text-slate-500">{fg.source}{fg.data?.homemade ? " (indice maison)" : ""} · {fmtDateTime(fg.fetchedAt)} <StatusBadge status={fg.status} /></p>
             {!fg.data?.homemade && Date.parse(snap.generatedAt) - Date.parse(fg.fetchedAt) > 30 * 60_000 && (
               <p className="mt-2 rounded-lg bg-slate-100 p-2 text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                Valeur CNN du brief du matin ({fmtDateTime(fg.fetchedAt)}). CNN refuse les demandes du relais « Actualiser » : elle est remise à jour chaque jour ouvrable à 9h15.
+                Valeur CNN du brief du matin ({fmtDateTime(fg.fetchedAt)}). Actualiser lit le dernier relevé CNN (toutes les 30 min en semaine, de 8h à 22h environ) ; appuie sur Actualiser pour la mettre à jour.
               </p>
             )}
             <div className="mt-3 grid grid-cols-5 gap-1 text-center text-[10px]">

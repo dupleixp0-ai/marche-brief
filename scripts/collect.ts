@@ -80,5 +80,5 @@ if (ins.status !== "ok") appendFileSync(path(`data/logs/${snap.generatedAt.slice
 const mk = await runMarketScan(Number(process.env.INSIDERS_BUDGET ?? 2500));
 if (mk.status !== "ok") appendFileSync(path(`data/logs/${snap.generatedAt.slice(0, 10)}.log`), `${snap.generatedAt} insiders-market ${mk.status} ${mk.error ?? ""}\n`);
 
-// E-mail de 9h15 (envoyé seulement si SEND_EMAIL=true : job quotidien).
+// E-mail de 8h15 (envoyé seulement si SEND_EMAIL=true : job quotidien).
 await sendDailyEmail(snap, previous);

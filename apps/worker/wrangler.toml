@@ -1,5 +1,4 @@
 # Cloudflare Worker : relais « Actualiser » (cours, VIX, Fear & Greed) — sans clé Claude.
-# Secret (jamais dans le dépôt) : npx wrangler secret put ACCESS_CODE
 name = "marche-brief-api"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"

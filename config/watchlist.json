@@ -109,6 +109,18 @@
       ]
     },
     {
+      "ticker": "USPY.DE",
+      "name": "Cyber Security USD (Acc)",
+      "fullName": "L&G Cyber Security UCITS ETF USD (Accumulating)",
+      "isin": "IE00BYPLS672",
+      "issuer": "L&G (Legal & General)",
+      "index": "ISE Cyber Security UCITS : entreprises mondiales de cybersécurité (logiciels, matériel, services)",
+      "exchange": "Xetra",
+      "insiderSectors": [
+        "Cybersécurité"
+      ]
+    },
+    {
       "ticker": "V9N.DE",
       "name": "Data Center REITs & Digital Infrastructure USD (Acc)",
       "fullName": "Global X Data Center REITs & Digital Infrastructure UCITS ETF USD (Accumulating)",

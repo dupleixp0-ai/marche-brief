@@ -2,11 +2,11 @@
 // (pas d'en-têtes CORS). Le Worker relaie ces requêtes ; tous les calculs (scores, marché, gains/pertes)
 // sont faits dans le navigateur avec le même code que le job quotidien (packages/core).
 // Aucune clé Claude ici : Claude ne sert qu'au brief du matin (GitHub Actions).
-// Protections : code d'accès, CORS limité au site, liste fermée de sources, limite par IP, cache de 5 minutes.
+// Protections : origine limitée au site (CORS, requêtes sans origine refusées), liste fermée de sources,
+// limite par IP, cache de 5 minutes. Pas de code d'accès : le relais ne sert que des données publiques.
 import { USER_AGENT } from "@marche-brief/core";
 
 interface Env {
-  ACCESS_CODE: string;
   ALLOWED_ORIGINS: string;
 }
 
@@ -29,14 +29,6 @@ function cors(origin: string | null, env: Env): Record<string, string> {
 
 const json = (body: unknown, status: number, headers: Record<string, string>) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", ...headers } });
-
-/** Comparaison à durée constante (évite de deviner le code caractère par caractère). */
-function sameCode(a: string, b: string): boolean {
-  if (!a || !b || a.length !== b.length) return false;
-  let d = 0;
-  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return d === 0;
-}
 
 function rateLimited(ip: string): boolean {
   const now = Date.now();
@@ -70,12 +62,11 @@ export default {
     const routes = ["/check", "/proxy"];
     if (req.method !== "GET" || !routes.includes(url.pathname)) return json({ error: "Introuvable" }, 404, h);
 
-    if (!h["Access-Control-Allow-Origin"] && req.headers.get("Origin")) return json({ error: "Origine non autorisée" }, 403, h);
-    if (!env.ACCESS_CODE) return json({ error: "Worker non configuré (ACCESS_CODE manquant)" }, 500, h);
-    if (!sameCode(req.headers.get("X-Access-Code") ?? "", env.ACCESS_CODE)) return json({ error: "Code d'accès invalide" }, 401, h);
+    // Seul le site (navigateur, qui envoie toujours son origine) peut utiliser le relais.
+    if (!h["Access-Control-Allow-Origin"]) return json({ error: "Origine non autorisée" }, 403, h);
     if (rateLimited(req.headers.get("CF-Connecting-IP") ?? "local")) return json({ error: "Trop de requêtes, réessayer dans une minute" }, 429, h);
 
-    // Vérification du code d'accès (avant une actualisation).
+    // Test de disponibilité du relais (les anciennes pages en cache l'appellent avec un code, désormais ignoré).
     if (url.pathname === "/check") return json({ ok: true }, 200, h);
 
     // Relais vers une source autorisée.

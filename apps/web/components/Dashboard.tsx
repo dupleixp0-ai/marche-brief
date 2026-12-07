@@ -25,7 +25,6 @@ const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const WORKER = process.env.NEXT_PUBLIC_WORKER_URL ?? "";
 /** Fear & Greed CNN relevé toutes les 30 min par GitHub Actions (branche « live », lisible directement par le navigateur). */
 const LIVE_FG = process.env.NEXT_PUBLIC_LIVE_FG_URL ?? "https://raw.githubusercontent.com/dupleixp0-ai/marche-brief/live/fear-greed.json";
-const CODE_KEY = "marche-brief:code";
 const AUTO_REFRESH_MS = 5 * 60_000;
 
 export const APP_NAME = "MarketPulse";
@@ -238,23 +237,11 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
       .finally(() => setLoading(false));
   }, [setSnap, data.timing]);
 
-  const accessCode = () => {
-    let code = localStorage.getItem(CODE_KEY);
-    if (!code) {
-      code = window.prompt("Code d'accès personnel (mémorisé sur cet appareil) :")?.trim() || null;
-      if (!code) throw new Error("code d'accès requis");
-      localStorage.setItem(CODE_KEY, code);
-    }
-    return code;
-  };
-
-  // Les sources (Yahoo, CNN…) passent par le relais du Worker : le navigateur ne peut pas les appeler directement.
+  // Les sources (Yahoo…) passent par le relais du Worker : le navigateur ne peut pas les appeler directement.
+  // Pas de code d'accès : le relais ne sert que des cours publics (aucune clé Claude) ; il est protégé
+  // par l'origine du site, une liste fermée de sources, une limite par minute et un cache de 5 minutes.
   const connectRelay = async () => {
-    const code = accessCode();
-    const res = await fetch(`${WORKER}/check`, { headers: { "X-Access-Code": code } });
-    if (res.status === 401) { localStorage.removeItem(CODE_KEY); throw new Error("code d'accès invalide"); }
-    if (!res.ok) throw new Error(((await res.json().catch(() => null)) as { error?: string } | null)?.error ?? `HTTP ${res.status}`);
-    setHttpRoute((u) => ({ url: `${WORKER}/proxy?url=${encodeURIComponent(u)}`, headers: { "X-Access-Code": code } }));
+    setHttpRoute((u) => ({ url: `${WORKER}/proxy?url=${encodeURIComponent(u)}` }));
   };
 
   // Actualiser : cours actuels, VIX, Fear & Greed et scores recalculés dans le navigateur (sans Claude :
@@ -297,11 +284,10 @@ function Inner({ data, snap, setSnap }: { data: DashboardData; snap: Snapshot | 
 
   // Cours actualisés automatiquement à l'ouverture de l'app et au retour dans l'app s'ils datent
   // de plus de 5 minutes (et au déverrouillage de Perso si une valeur détenue n'a pas encore de cours).
-  // Seulement si le code d'accès est déjà mémorisé (aucune fenêtre ne s'ouvre d'elle-même).
   const refreshRef = useRef(refresh);
   refreshRef.current = refresh;
   const autoRefresh = useCallback((force = false) => {
-    if (!WORKER || !localStorage.getItem(CODE_KEY) || busy.current) return;
+    if (!WORKER || busy.current) return;
     if (force || Date.now() - lastLive.current > AUTO_REFRESH_MS) refreshRef.current();
   }, []);
   useEffect(() => {

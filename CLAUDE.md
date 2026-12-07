@@ -37,7 +37,7 @@ GitHub Pages ne sert que des fichiers statiques : il ne peut pas lancer de calcu
 │ GitHub Actions (cron)    │        │ Cloudflare Worker (gratuit) │
 │ lun.–ven. à 8h15         │        │ Relais « Actualiser »       │
 │ - collecte les données   │        │ - Yahoo, CNN, Stooq, FRED   │
-│ - calcule les scores     │        │ - code d'accès, CORS        │
+│ - calcule les scores     │        │ - CORS, limite par minute   │
 │ - résumé Claude          │        │ - cache 5 min               │
 │ - écrit data/snapshot.json│       │ - aucune clé Claude         │
 │ - envoie l'e-mail        │        └──────────────▲─────────────┘
@@ -195,7 +195,7 @@ Le bouton **Actualiser** :
 
 **Technique**
 - **Cache** de 5 minutes sur le Worker : plusieurs « Actualiser » rapprochés ne multiplient pas les appels.
-- **Protection du Worker** : la page GitHub Pages est publique, donc l'API doit l'être aussi. Prévoir un code d'accès personnel (saisi une fois, mémorisé sur le téléphone), une limite de requêtes par minute et une restriction d'origine (CORS) à ton domaine GitHub Pages. Sans cela, n'importe qui pourrait consommer le crédit de l'API Claude.
+- **Protection du Worker** : la page GitHub Pages est publique, donc l'API doit l'être aussi. Le Worker ne relaie que des données publiques (aucune clé Claude) : pas de code d'accès (décision de Dupleix, décembre 2026, pour qu'« Actualiser » marche sur tout appareil sans saisie). Protections : restriction d'origine (CORS, requêtes sans origine refusées), liste fermée de sources, limite de requêtes par minute et cache de 5 minutes.
 - **Confidentialité** : ne jamais mettre dans le dépôt public tes positions, montants ou adresse e-mail. Seuls les symboles suivis y figurent. Secrets uniquement dans GitHub Secrets et variables du Worker.
 - **Heure de 8h15** : GitHub Actions travaille en UTC. Deux cron (06:15 et 07:15 UTC, du lundi au vendredi) et un garde-fou qui ne s'exécute que s'il est entre 8h et 10h à Berlin (gère l'heure d'été/hiver et les retards).
 - **Retards GitHub** : les tâches planifiées peuvent démarrer avec quelques minutes de retard, c'est normal. L'e-mail indique l'heure réelle de la collecte.
@@ -238,7 +238,7 @@ Méthode : petites étapes. À la fin de chaque étape, Claude Code explique com
 2. **Moteur de score + backtest** : package `core` testé ; premiers résultats de fiabilité. **Étape décisive** : on regarde les chiffres avant de continuer.
 3. **Dashboard** : interface mobile complète à partir d'un snapshot de test.
 4. **Job quotidien** : GitHub Actions, snapshot automatique à 8h15, redéploiement.
-5. **Actualisation à la demande** : Cloudflare Worker, bouton, cache, code d'accès.
+5. **Actualisation à la demande** : Cloudflare Worker, bouton, cache, protection par origine.
 6. **Actualités + résumés Claude** : brief du jour, sentiment, explications.
 7. **Découvertes** : sélection quotidienne d'actions et d'ETF du monde entier avec explications. Commencer par les États-Unis et l'Europe, puis ajouter l'Asie-Pacifique, puis les autres régions une fois les données vérifiées.
 8. **E-mail de 8h15** : contenu essentiel et alertes de changement de recommandation.

@@ -21,15 +21,14 @@ afterEach(() => { vi.unstubAllGlobals(); setHttpRoute(null); });
 describe("actualisation des cours (bouton « Actualiser »)", () => {
   it("met à jour les cours via le relais, sans actualités ni Claude", async () => {
     const calls: string[] = [];
-    vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
       calls.push(url);
-      expect((init?.headers as Record<string, string>)["X-Access-Code"]).toBe("code");
       const target = decodeURIComponent(new URL(url).searchParams.get("url")!);
       const m = target.match(/chart\/([^?]+)/);
       if (m) return new Response(yahoo(decodeURIComponent(m[1])));
       return new Response("non", { status: 404 });
     }));
-    setHttpRoute((u) => ({ url: `https://relais.test/proxy?url=${encodeURIComponent(u)}`, headers: { "X-Access-Code": "code" } }));
+    setHttpRoute((u) => ({ url: `https://relais.test/proxy?url=${encodeURIComponent(u)}` }));
 
     const snap = await collectSnapshot(["NVDA", "EUNL.DE"], previous, { quotesOnly: true, delayMs: 0, concurrency: 4 });
     expect(snap.prices.NVDA.status).toBe("ok");

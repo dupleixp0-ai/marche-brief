@@ -1,0 +1,145 @@
+{
+ "generatedAt": "2026-12-09T07:57:14.093Z",
+ "recommendations": {
+  "EUNL.DE": {
+   "score": 59,
+   "decision": "Attendre",
+   "confidence": "moyenne",
+   "asOf": "2026-12-08",
+   "close": 128.395
+  },
+  "IS3N.DE": {
+   "score": 26,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 44.171
+  },
+  "HNSC.MI": {
+   "score": 13,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 28.155
+  },
+  "VVSM.DE": {
+   "score": 12,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 72.92
+  },
+  "L0CK.DE": {
+   "score": 86,
+   "decision": "Acheter",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 12.968
+  },
+  "USPY.DE": {
+   "score": 86,
+   "decision": "Acheter",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 52.58
+  },
+  "V9N.DE": {
+   "score": 18,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 19.422
+  },
+  "8PSG.DE": {
+   "score": 24,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-07",
+   "close": 332.55999755859375
+  },
+  "NVDA": {
+   "score": 7,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 129.86000061035156
+  },
+  "AVGO": {
+   "score": 14,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 312.0400085449219
+  },
+  "AMD": {
+   "score": 13,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 418.9599914550781
+  },
+  "MU": {
+   "score": 10,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 665.1500244140625
+  },
+  "MSFT": {
+   "score": 53,
+   "decision": "Attendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 476.8800048828125
+  },
+  "GOOGL": {
+   "score": 16,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 284.54998779296875
+  },
+  "AMZN": {
+   "score": 66,
+   "decision": "Attendre",
+   "confidence": "faible",
+   "asOf": "2026-12-08",
+   "close": 259.42999267578125
+  },
+  "META": {
+   "score": 65,
+   "decision": "Attendre",
+   "confidence": "faible",
+   "asOf": "2026-12-08",
+   "close": 660.6199951171875
+  },
+  "PANW": {
+   "score": 84,
+   "decision": "Acheter",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 471.1099853515625
+  },
+  "CRWD": {
+   "score": 79,
+   "decision": "Acheter",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 257.2300109863281
+  },
+  "EQIX": {
+   "score": 40,
+   "decision": "Attendre",
+   "confidence": "faible",
+   "asOf": "2026-12-08",
+   "close": 993.5599975585938
+  },
+  "DLR": {
+   "score": 22,
+   "decision": "Vendre",
+   "confidence": "élevée",
+   "asOf": "2026-12-08",
+   "close": 166.61000061035156
+  }
+ }
+}

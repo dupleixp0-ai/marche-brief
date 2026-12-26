@@ -197,8 +197,8 @@ Le bouton **Actualiser** :
 - **Cache** de 5 minutes sur le Worker : plusieurs « Actualiser » rapprochés ne multiplient pas les appels.
 - **Protection du Worker** : la page GitHub Pages est publique, donc l'API doit l'être aussi. Le Worker ne relaie que des données publiques (aucune clé Claude) : pas de code d'accès (décision de Dupleix, décembre 2026, pour qu'« Actualiser » marche sur tout appareil sans saisie). Protections : restriction d'origine (CORS, requêtes sans origine refusées), liste fermée de sources, limite de requêtes par minute et cache de 5 minutes.
 - **Confidentialité** : ne jamais mettre dans le dépôt public tes positions, montants ou adresse e-mail. Seuls les symboles suivis y figurent. Secrets uniquement dans GitHub Secrets et variables du Worker.
-- **Heure de 8h15** : GitHub Actions travaille en UTC. Deux cron (06:15 et 07:15 UTC, du lundi au vendredi) et un garde-fou qui ne s'exécute que s'il est entre 8h et 10h à Berlin (gère l'heure d'été/hiver et les retards).
-- **Retards GitHub** : les tâches planifiées peuvent démarrer avec quelques minutes de retard, c'est normal. L'e-mail indique l'heure réelle de la collecte.
+- **Heure de 8h15** : GitHub Actions travaille en UTC. Un cron chaque heure de 00:15 à 07:15 UTC (lundi au vendredi) et un garde-fou (`shouldRunDaily`) : la première exécution entre 8h et 21h à Berlin fait la collecte, une seule fois par jour.
+- **Retards GitHub** : les tâches planifiées démarrent souvent en retard, parfois de 5 à 7 heures (constaté du 18 au 25/12/2026, d'où les départs multiples et la fenêtre large). L'e-mail indique l'heure réelle de la collecte.
 - **Jours fériés et week-ends** : le job détecte que le marché est fermé et le dit (« cours du vendredi »).
 - **Quotas** : surveiller les limites gratuites (Finnhub, Resend, Cloudflare, Claude) et afficher un message clair si une limite est atteinte.
 - **Tests automatiques** sur les calculs (RSI, moyennes mobiles, score) avec des données figées, exécutés à chaque modification.

@@ -2,8 +2,10 @@ name: Collecte quotidienne (8h15 Berlin)
 on:
   schedule:
     # Lundi à vendredi à 8h15 (Berlin), avant l'ouverture de Xetra (9h00).
-    - cron: "15 6 * * 1-5" # 8h15 heure d'été
-    - cron: "15 7 * * 1-5" # 8h15 heure d'hiver
+    # GitHub retarde parfois ces tâches de 5 à 7 h : des départs sont donc programmés chaque heure dès la nuit.
+    # Le garde-fou ignore ceux d'avant 8h et ne lance la collecte (et l'e-mail) qu'une fois par jour.
+    # 6h15 UTC = 8h15 en été, 7h15 UTC = 8h15 en hiver.
+    - cron: "15 0-7 * * 1-5"
   workflow_dispatch:
     inputs:
       backtest: { description: "Recalculer aussi le backtest", type: boolean, default: false }
@@ -14,11 +16,13 @@ jobs:
     permissions: { contents: write }
     outputs: { run: "${{ steps.guard.outputs.run }}" }
     steps:
+      # ref = branche : une exécution mise en attente voit ainsi le snapshot de la précédente (pas de 2e e-mail).
       - uses: actions/checkout@v4
+        with: { ref: "${{ github.ref_name }}" }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: npm ci
-      # Garde-fou : ne continue que s'il est ~8h15 à Berlin (ou lancement manuel).
+      # Garde-fou : première exécution du jour à partir de 8h à Berlin (ou lancement manuel).
       - id: guard
         run: npm run should-run
         env: { FORCE: "${{ github.event_name == 'workflow_dispatch' }}" }

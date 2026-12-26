@@ -15,6 +15,7 @@ export * from "./scoring/score";
 export * from "./backtest/backtest";
 export * from "./market/summary";
 export * from "./market/session";
+export * from "./market/schedule";
 export * from "./news/types";
 export * from "./news/rss";
 export * from "./news/finnhub";

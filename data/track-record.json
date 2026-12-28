@@ -1,8 +1,8 @@
 {
- "generatedAt": "2026-12-17T07:06:59.015Z",
+ "generatedAt": "2026-12-28T16:29:09.794Z",
  "horizon": 21,
- "since": null,
- "evaluated": 0,
+ "since": "2026-11-25",
+ "evaluated": 12,
  "byDecision": {
   "Acheter": {
    "n": 0,
@@ -12,18 +12,18 @@
    "beatSpy": null
   },
   "Attendre": {
-   "n": 0,
+   "n": 4,
    "hits": 0,
    "hitRate": null,
-   "avgReturn": null,
+   "avgReturn": 0.18877307365797538,
    "beatSpy": null
   },
   "Vendre": {
-   "n": 0,
-   "hits": 0,
-   "hitRate": null,
-   "avgReturn": null,
-   "beatSpy": null
+   "n": 8,
+   "hits": 1,
+   "hitRate": 0.125,
+   "avgReturn": 0.11879124822687905,
+   "beatSpy": 0.125
   }
  }
 }
